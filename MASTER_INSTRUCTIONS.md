@@ -510,6 +510,29 @@ Choose the simplest compliant architecture and explain it.
 
 Do not introduce excessive use cases, interfaces, factories, or abstractions without a clear need.
 
+#### Approved Project Structure (project-owner organization, D-31)
+
+```
+lib/
+  main.dart                    # composition root: the only file outside a feature's data/ that wires it in
+  app/                         # app-level: app.dart, router.dart, localization.dart, theme/, settings/
+  core/                        # only code with a genuine cross-feature responsibility
+    storage/                   # shared platform storage providers (SharedPreferences)
+    network/                   # HTTP infrastructure (connectivity interceptor, Dio error mapping)
+    errors/                    # user-safe failure types (AppFailure)
+  features/<name>/
+    domain/                    # entities/, repositories/ (contracts + overridable providers), other contracts
+    data/                      # models/ (DTOs), datasources/ (local/, mock/), repositories/ (implementations), <name>_data_module.dart (wiring)
+    presentation/              # controllers/ (Riverpod state), screens, widgets/
+```
+
+Rules:
+
+- `presentation/` imports only `domain/`, `core/` and `app/`, never `data/`. `domain/` imports neither `data/` nor `presentation/`. `test/architecture_test.dart` enforces both.
+- The data layer reaches the app only through domain providers that `main.dart` overrides.
+- Add `core/constants/`, `core/utils/` or `core/widgets/` only when at least two features, or the app shell and a feature, genuinely share the code. Do not create empty folders or speculative abstractions.
+- Generated files (`*.g.dart`, `*.freezed.dart`) sit next to their sources and are committed.
+
 ### Localization
 
 Implement Bangla and English using `easy_localization`.

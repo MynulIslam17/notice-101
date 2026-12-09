@@ -8,15 +8,15 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21; built after mandatory mobile verification).
 
-_Last updated: 2026-12-09 (Prompt 10: foundation verified, awaiting owner review)_
+_Last updated: 2026-12-09 (Prompt 12: data layer verified, awaiting owner review)_
 
 ---
 
 ## 1. Current phase
 
-**Phase 2: Foundation. DONE and verified (mobile).** Commit 1 is made and pushed (see §3). **Waiting for owner review before Phase 3 (data layer).**
-Tablet: nothing to verify for the foundation (the tablet layout is a later phase, D-19).
-Gate: the owner reviews the verified foundation before Phase 3 (data layer).
+**Phase 3: Data layer + state. DONE and verified by automated tests.** Waiting for owner review before Phase 4 (mandatory UI).
+Phase 2 (foundation): DONE, owner-approved (Prompt 12).
+Not verifiable until the UI exists (Phase 4): on-screen loading/empty/error states, real-device offline + Retry, app-restart persistence of reads, the debug switch UI.
 
 ## 2. Feature status
 
@@ -29,16 +29,16 @@ Gate: the owner reviews the verified foundation before Phase 3 (data layer).
 | Project-pinned Flutter 3.50.2 | M-21 | DONE | n/a | n/a | n/a | n/a | Test PASS (§3). `.fvmrc` = 3.50.2. |
 | Git repo, `.gitignore`, remote | S-01, D-17, D-23 | DONE | n/a | n/a | n/a | n/a | Test PASS (§3). Commit 1 pushed (§3). |
 | Dependencies + codegen | M-22–M-26 | DONE | n/a | n/a | n/a | n/a | Test PASS (versions + build_runner, §3). freezed/json/dio/connectivity are verified in Phase 3. |
-| Feature-first structure, import rule | M-27, M-28 | IN PROGRESS | n/a | n/a | n/a | n/a | `data/` and `domain/` come in Phase 3 |
+| Feature-first structure, import rule, folder organization | M-27, M-28, D-31 | DONE | n/a | n/a | n/a | n/a | Test PASS: `architecture_test.dart` (3 tests) |
 | Design system: theme light/dark, spacing | M-29 | DONE (foundation) | — | PASS (widget test + emulator light/dark, §3) | — | NOT TESTED | D-25 small-text colour, D-20 breakpoints and K-07 polish come with the Phase 4 UI |
 | Theme mode selection (persisted) | M-29, D-12 | DONE | — | PASS (widget test + survives restart on the emulator) | — | NOT TESTED | |
 | Localization EN/BN setup | M-26 | DONE | — | PASS (tests + emulator: live switch, Bangla rendering, survives restart) | — | NOT TESTED | D-27, D-28 |
 | Router (single route) | M-01, M-23 | DONE | — | PASS (app boots to the board in tests) | — | NOT TESTED | |
 | Board screen shell + menu | M-01, D-12 | DONE | DONE | PASS (widget tests + emulator) | NOT STARTED | NOT TESTED | K-07 polish open (Phase 4) |
 | README (foundation version) | S-04 | IN PROGRESS | n/a | n/a | n/a | n/a | Run steps executed and work (§3). Decisions / cut / more time: TBD. |
-| Mock data (12 notices) | M-19, M-32 | NOT STARTED | n/a | n/a | n/a | n/a | Phase 3. Content approved. |
-| Mock API, persistence, debug switches, offline | M-02, M-04, M-05, M-17, M-18, M-20, M-31 | NOT STARTED | n/a | n/a | n/a | n/a | Phase 3 |
-| Repository + controller state | M-02, M-14–M-16, D-22 | NOT STARTED | n/a | n/a | n/a | n/a | Phase 3 |
+| Mock data (12 notices) | M-19, M-32 | DONE | n/a | n/a | n/a | n/a | Test PASS: `notices_seed_test.dart` (5 tests). Rendering pending Phase 4. |
+| Mock API, persistence, debug switches, offline | M-02, M-04, M-05, M-17, M-18, M-20, M-31 | DONE (data) | n/a | n/a | n/a | n/a | Test PASS: `fake_notice_server_test.dart` (13) + `notice_repository_test.dart` (14). Device-level offline/restart/debug UI pending Phase 4. |
+| Repository + controller state | M-02, M-14–M-16, D-08, D-13, D-22, D-30, D-33 | DONE | n/a | n/a | n/a | n/a | Test PASS: `notice_board_controller_test.dart` (13). Shared by both layouts. |
 | Loading / empty / error / caught-up views | M-03–M-06, M-12 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
 | Cards, unread distinction, in-place expansion | M-07, M-08 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
 | Optimistic read, rollback, snackbar Retry | M-09, M-10, M-14 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
@@ -77,6 +77,15 @@ Gate: the owner reviews the verified foundation before Phase 3 (data layer).
 | 2026-12-09 | Manual: switch to Bangla | same | Heading became "নোটিশ" immediately (K-05 fix confirmed on device), no clipping (`03_bn_light.png`, `04_menu_bn.png`) |
 | 2026-12-09 | Manual: dark mode | same | Dark `#0F2530` surface, light text, check on ডার্ক (`05_bn_dark.png`, `06_menu_bn_dark.png`) |
 | 2026-12-09 | Manual: restart persistence | `am force-stop` + relaunch | Bangla + dark retained (`07_after_restart.png`) |
+| 2026-12-09 | Pre-commit checks | analyze / format / test | No issues / 0 changed / 4 of 4 passed |
+| 2026-12-09 | Staging review | `git status`, `git check-ignore` | Caught build artifact `android/build/reports/…` → unstaged; `android/build/` added to `.gitignore`. 96 files committed, 0 PDFs. |
+| 2026-12-09 | Commit 1 + push | `git commit`, `git push -u origin main`, `git ls-remote` | `fa293aa` "Set up project foundation on Flutter 3.50.2" on `origin/main` (PRIVATE) |
+| 2026-12-09 | Data layer: codegen | `build_runner build` | 17 outputs; 10 generated files (`.g.dart`/`.freezed.dart`) |
+| 2026-12-09 | Data layer: analyze (1st) | `flutter analyze` | 1 info (`<name>` in a test doc comment) → fixed → **No issues** |
+| 2026-12-09 | Data layer: tests (1st) | `flutter test` | 51 pass / 1 fail: the "no automatic retry" assertion counted the setUp container's fetch (test bug; Riverpod retry config confirmed correct in generated code + riverpod source) → fixed |
+| 2026-12-09 | Data layer: tests | `flutter test` | **52 of 52 passed**: seed 5, server contract 13, repository chain 14, controller 13, architecture 3, foundation 4 (unchanged, still passing) |
+| 2026-12-09 | Mutation check | Temporarily re-enabled auto-retry; temporarily removed the storage write | Retry mutation → 1 controller test fails. Persistence mutation → 8 data tests fail. Code restored → 52 of 52 pass. |
+| 2026-12-09 | Emulator boot with data layer | `fvm flutter run -d emulator-5554` + `adb logcat` | Builds and starts. 0 errors in the run log, no Flutter exceptions/FATAL in logcat (seed asset + connectivity_plus plugin load) |
 | 2026-12-09 | README run steps | `fvm install`, `fvm flutter pub get` (+ analyze/format/test/run above) | All work as written |
 
 ## 4. Known issues, blockers & regression risks
@@ -93,6 +102,8 @@ Gate: the owner reviews the verified foundation before Phase 3 (data layer).
 | K-04 | Issue | If the GitHub repo is public, `MASTER_INSTRUCTIONS.md` and `docs/INITIAL_ANALYSIS.md` restate parts of the brief (API table, starter JSON, wireframe descriptions), although the PDF itself is excluded | RESOLVED (D-26): repo is PRIVATE, scan clean, push approved after commit 1 (Prompt 10). |
 | R-01 | Regression risk | Adding breakpoints and tablet layouts (Phase 4b) touches the shared screen, cards and state | When implemented: retest all mobile rows (§2) |
 | R-02 | Regression risk | A K-01 colour change touches the theme | Retest theme rows in both modes |
+| R-03 | Regression risk | Moving `shared_preferences_provider` to `core/storage/` touched main, the theme controller and app_test | Retested: foundation tests 4 of 4 PASS; emulator boot OK |
+| R-04 | Note | The offline check runs before the mock delay, so offline loads fail immediately (no 5 s skeleton) | Acceptable (D-32). Revisit in Phase 4 if the error state flashes too quickly. |
 
 ## 5. Pending decisions & owner actions
 
@@ -103,14 +114,13 @@ Gate: the owner reviews the verified foundation before Phase 3 (data layer).
 
 Resolved in Prompts 9–10 (no longer open): prebuilt SDK (D-24), small-text colour (D-25), tablet design (D-21), repo visibility and push (D-26).
 
-## 6. Next phase (after owner review): Phase 3, data layer
+## 6. Next phase (after owner review): Phase 4, mandatory UI (mobile layout first)
 
-Mock data (12 approved notices) → fake server + Dio adapter + connectivity interceptor (D-02, D-05) → read-state store (D-07) → repository → controller (D-08, D-13, D-22) → unit tests. freezed/json_serializable/dio/connectivity_plus get verified here.
+Board screen on `noticeBoardControllerProvider`: skeleton (5 s), empty, error + Retry, "You're all caught up"; cards with "New" + typography (D-25 colour), in-place expansion, rollback snackbar + Retry, All/Unread chips + badge (D-11), Mark all read, pull to refresh, debug menu (D-12), localized categories/times (D-10). Then device checks: offline/reconnect, restart persistence, EN/BN, light/dark, K-07 polish. Tablet layout (D-21) after mobile verification.
 Owner action (K-03): point the IDE's Flutter SDK at `.fvm/flutter_sdk`.
 
 ## 7. Last relevant change & next steps
 
-- **Foundation checks (after Prompt 10):** project SDK verified (D-24 outcome); dependencies added and `cupertino_icons` removed; codegen; migrated to `material_ui` (D-27); `context.tr` (D-28, K-05); test-harness fixes; Android tooling aligned (D-29, K-06); emulator verification with screenshots in `docs/evidence/foundation/`; README steps executed; commit 1 + push.
-- **Prompt 9–10:** decisions D-21, D-24–D-26; push approved.
-- **Prompt 8:** remote, adaptive rules, tracker restructure.
-- **Next:** owner review of the foundation → Phase 3 (§6).
+- **Prompt 12 (data layer):** moved the SharedPreferences provider to `core/storage/`; added `core/errors/` (AppFailure) and `core/network/` (connectivity interceptor, Dio error mapping); notice domain (entity, repository + debug-controls contracts); data (12-notice JSON, DTO, read-state store, mock config/server/adapter, repository, `NoticeDataLayer` wiring in `main.dart`); `NoticeBoardController` + state; 49 new tests; MASTER §11 *Approved Project Structure* + CLAUDE.md reference; D-30–D-34; matrix statuses.
+- **Foundation (Prompts 10–11):** commit `fa293aa`.
+- **Next:** owner review of the data layer → Phase 4 (§6).

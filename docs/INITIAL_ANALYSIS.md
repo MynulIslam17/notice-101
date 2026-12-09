@@ -149,6 +149,8 @@ See `docs/REQUIREMENTS_TRACEABILITY.md`.
 
 ## 12. Proposed architecture (minimal, feature-first)
 
+> **Superseded (Prompt 12):** the current folder organization is D-31 / `MASTER_INSTRUCTIONS.md` §11 *Approved Project Structure*. The tree below is the original proposal.
+
 ```
 lib/
   main.dart                          # bootstrap: easy_localization, SharedPreferences, ProviderScope overrides (composition root)

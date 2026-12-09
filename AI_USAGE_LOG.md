@@ -275,3 +275,35 @@ is the app running on the emulator yet?
 
 - **Resulting changes (foundation checks, Prompts 10–11):** Verified the project SDK (D-24 outcome). Added dependencies and removed `cupertino_icons`. Ran codegen. Migrated to `material_ui` (D-27). Switched widgets to `context.tr` (D-28, bug K-05). Fixed the test tap targets and timing. Aligned the Android tooling with the 3.50.2 template (D-29, bug K-06). Did the emulator verification and saved screenshots to `docs/evidence/foundation/`. Executed the README steps. Commit 1 + push to the private `origin`.
 - **Verification performed:** `flutter analyze` (no issues), `dart format --set-exit-if-changed` (clean), `flutter test` (4/4), emulator: EN/BN, light/dark, restart persistence; 0 runtime exceptions in the run log.
+
+---
+
+## Prompt 12
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Foundation approved; data-layer milestone with refined folder organization
+
+```text
+The foundation looks good. As you proceed with the approved data layer milestone, I'd also like to refine the folder organization so the project remains clean and maintainable as it grows.
+
+Review the existing architecture guidelines and keep the feature-first structure required by the assessment.
+
+- Organize the shared preferences provider under core/storage/ and update the relevant imports and generated files.
+- Introduce core/network/, core/errors/, constants, utilities and shared widgets only where they have a genuine shared responsibility.
+- Keep feature-specific models, data sources and repository implementations inside features/notices/data/.
+- Keep entities and repository contracts inside features/notices/domain/.
+- Ensure the presentation layer never directly imports the data layer.
+- Preserve the existing app-level theme, routing, localization and settings structure.
+
+Continue with the 12 approved bilingual notices, mock API, deterministic failure controls, offline error handling and persistent read state according to our existing plan.
+
+Avoid unnecessary abstractions, empty folders or unrelated refactoring. Update the architecture guidelines if needed so future development follows the same organization.
+
+Run the relevant data-layer tests, regenerate code where necessary, and make sure all existing foundation tests still pass. Keep the tracker, decision log and AI usage log updated.
+
+Use concise, meaningful commit messages. Let me review the completed and verified data layer before moving on to the next milestone.
+```
+
+- **Resulting changes:** Moved the SharedPreferences provider to `core/storage/`; added `core/errors/` and `core/network/`; added the notices domain, data layer (12 approved notices, mock API, fail-once debug flags, empty response, offline handling, persisted read state) and board controller/state; added 49 tests (52 total); documented MASTER §11 *Approved Project Structure* + a CLAUDE.md reference; decisions D-30–D-34; updated the matrix and tracker.
+- **Verification performed:** codegen; `flutter analyze` (no issues after one doc-comment fix); `dart format`; `flutter test` 52 of 52 (after fixing one test-counting bug); mutation checks of the retry and persistence tests; emulator boot with a clean run log and logcat.

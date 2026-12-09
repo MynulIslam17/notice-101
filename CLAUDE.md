@@ -80,7 +80,7 @@ A requirement is not VERIFIED until sufficient evidence exists.
 
 - Complete mandatory requirements before optional features.
 - Follow the required Flutter technology stack.
-- Follow the required feature-first architecture.
+- Follow the required feature-first architecture and the approved folder organization in `MASTER_INSTRUCTIONS.md` §11 *Approved Project Structure*.
 - Preserve the specified mock API contracts.
 - Follow the company's UI/UX requirements and wireframes.
 - Preserve existing working functionality.
