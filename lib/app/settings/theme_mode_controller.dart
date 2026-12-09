@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../core/shared_preferences_provider.dart';
+import '../../core/storage/shared_preferences_provider.dart';
 
 part 'theme_mode_controller.g.dart';
 
