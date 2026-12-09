@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "Notice 101"
+  },
+  "notices": {
+    "title": "Notices"
+  },
+  "menu": {
+    "tooltip": "Settings",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "theme": {
+    "system": "System default",
+    "light": "Light",
+    "dark": "Dark"
+  }
+}

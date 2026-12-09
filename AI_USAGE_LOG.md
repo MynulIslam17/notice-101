@@ -1,0 +1,277 @@
+# AI Usage Log — Notice 101
+
+This file meets the brief's deliverable: "AI usage log in the README: All prompts in a file one by one" (Assessment Brief.pdf, p.3, *Deliverables*). `README.md` will link to this file.
+
+## Rules for this log
+
+- Each prompt the project owner submitted to an AI tool is copied **verbatim**, in chronological order.
+- Prompts are never summarised, rewritten or reconstructed. Any metadata (tool, date, outcome) sits outside the quoted prompt.
+- Any security redaction is marked explicitly as `[REDACTED: reason]`.
+
+## Known gaps in history (disclosure)
+
+The following existed before Prompt 1 below. Their originating prompts (if any) are **not available** to the AI in this session and are **not** reproduced here:
+
+- `MASTER_INSTRUCTIONS.md` and `CLAUDE.md`: project-owner instruction files. These may have been written with AI help in another tool or conversation. Claude Code loads `CLAUDE.md` automatically each session, and that file tells it to read `MASTER_INSTRUCTIONS.md`. Both files are kept in the repository as the standing instructions.
+- The Flutter starter project (`flutter create` output) was already present.
+
+**Owner confirmation (Prompt 3):** the project instruction files were prepared with **ChatGPT's** assistance. The owner will supply the original ChatGPT prompts separately.
+
+**PENDING:** ChatGPT prompts used to prepare `MASTER_INSTRUCTIONS.md` / `CLAUDE.md`. They will be added verbatim when supplied, in their own section. They are **not** reconstructed here. Until then this log is **not claimed to be complete**.
+
+---
+
+## Prompt 1
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Initial requirements analysis and planning (no application code changes)
+
+```text
+Let's start by reviewing the assessment brief and our project instructions.
+
+Read Assessment Brief.pdf, CLAUDE.md, and MASTER_INSTRUCTIONS.md carefully, including the wireframes and mock API specifications.
+
+I'd like to understand the full requirements before we start coding. Identify the mandatory features, optional features, technical constraints, and submission requirements. Flag anything ambiguous or contradictory in the brief.
+
+Review the existing Flutter project and suggest a simple, maintainable architecture that meets the assessment requirements without overengineering.
+
+Provide a phased implementation plan and explain the key technical decisions.
+
+Also, initialize the AI usage log and record this prompt verbatim.
+
+For now, let's focus on analysis and planning. Don't modify the application code or install dependencies until we've reviewed the plan.
+```
+
+- **Resulting changes:** Created `AI_USAGE_LOG.md`, `docs/INITIAL_ANALYSIS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/DECISION_LOG.md`. No application code, dependencies or Git state changed.
+- **Verification performed:** Read all 4 PDF pages, including the rendered page images. Inspected the project files. Ran `flutter --version` and `flutter upgrade --verify-only`.
+
+---
+
+## Prompt 2 (owner-reported; not visible in the Claude Code session transcript)
+
+- **Date:** 2026-12-09 (after Prompt 1, per the owner)
+- **Tool:** Claude Code (per the owner)
+- **Note:** The owner states in Prompt 3 that they "previously replied with 'ok'". The current session's transcript does not contain this message. The wording below is as given by the owner. No implementation resulted from it (verified by file inspection in Prompt 3).
+
+```text
+ok
+```
+
+---
+
+## Prompt 3
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Resolve the planning decisions, review the notice data, create the development tracker
+
+```text
+Thanks, the overall plan looks good. Before we start, I have a few points I'd like to clarify.
+
+- Q1: Please verify the latest stable Flutter version from the official source. I have other Flutter projects on this machine, so I'd prefer a project-specific SDK rather than upgrading globally.
+- Q2: Agreed. Keep the loading delay at 5 seconds and the save delay at 500ms, with both configurable.
+- Q3: Can we handle the offline testing requirement without relying on an external DNS lookup? I'd like to keep the mock API self-contained and the solution reliable.
+- Q4: Agreed. Keep both the empty-response testing option and the debug toggle.
+- Q5 and Q6: Show me all 12 notices, including the original five, so I can review the English and Bangla content before we finalize it.
+- Q7: Agreed. Client-side filtering is fine as long as the unread endpoint is implemented and tested. Make sure a notice doesn't disappear while the student is reading it.
+- Q8: Agreed. Keep the assessment PDF out of the public repository.
+
+The other UI decisions look reasonable. Keep the implementation simple and consistent with the brief.
+
+The project instructions were prepared with ChatGPT's assistance. I'll provide the original prompts for the AI usage log separately. Please keep that as a pending task rather than reconstructing the prompts.
+
+I'd also like to keep track of our development progress. Create a simple docs/DEVELOPMENT_TRACKER.md covering:
+
+- Completed, ongoing and pending features.
+- Implementation and testing status separately.
+- Actual test results and supporting evidence.
+- Known bugs and pending decisions.
+- Last relevant code change and next steps.
+
+Use the existing requirement IDs and documentation so we don't duplicate information.
+
+Before starting a task, check whether it's already been completed or tested. If a new change affects a previously working feature, retest the affected functionality and update its status.
+
+Add a short instruction to CLAUDE.md so the tracker is reviewed at the beginning of each session and updated as we progress.
+
+Since I previously replied with "ok", check whether any implementation has already started. Preserve completed work and don't upgrade the global Flutter SDK without explicit approval.
+
+For now, let's resolve the remaining decisions, review the notice data and set up the tracker before continuing with the foundation.
+
+Please record this prompt in the AI usage log.
+```
+
+- **Resulting changes:** Created `docs/DEVELOPMENT_TRACKER.md`. Updated `docs/DECISION_LOG.md` (approvals; D-05 and D-15 revised; D-18 added), `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/INITIAL_ANALYSIS.md` (revision notes), `CLAUDE.md` (§13 tracker instruction) and this log. No application code, dependencies or SDK changes.
+- **Verification performed:** Confirmed that no implementation had started (file inspection, `git status`: not a repo). Fetched the official Flutter release manifest: stable is 3.50.2 / Dart 3.14.2 (2026-12-04).
+
+---
+
+## Prompt 4
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Approve FVM, connectivity_plus and the 12 notices; implement the foundation milestone
+
+```text
+Let's use FVM to pin the Flutter version without changing my global SDK. I'm also happy with connectivity_plus for offline testing, and the 12 notices look good to me.
+
+Go ahead with the foundation milestone. Keep the setup simple, follow the approved plan, and update the development tracker with the actual changes and test results.
+
+Once the foundation is complete, let me review it before we move on to the data layer.
+```
+
+- **Outcome:** The owner interrupted the session at the FVM install step (`brew install fvm`, rejected before it ran). Nothing was installed. Prompt 5 followed.
+
+---
+
+## Prompt 5
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Make the tracker rules in CLAUDE.md permanent; implement the foundation milestone
+
+```text
+Let's use FVM to pin the Flutter version without changing my global SDK. I'm happy with connectivity_plus for offline testing, and the 12 notices look good to me.
+
+Before starting, check the existing tracker instructions in CLAUDE.md. Make sure they permanently cover the following:
+
+- Review DEVELOPMENT_TRACKER.md before starting any task.
+- Check existing implementation and test results to avoid repeating completed work.
+- Update the tracker whenever a feature is implemented, modified, tested, or fixed.
+- Track implementation and testing statuses separately.
+- Record actual test results, known issues, blockers, and pending work.
+- When a change affects previously verified functionality, mark the affected tests for regression testing.
+- Keep the tracker updated before ending a session or moving to another milestone.
+- Resume from the tracker after a new session or context compaction.
+
+Keep these rules concise and avoid duplicating existing instructions. I shouldn't need to remind you to maintain the tracker in future prompts.
+
+Go ahead with the foundation milestone, following the approved plan and assessment brief. Run the relevant checks and update the tracker.
+
+Let me review the foundation before moving on to the data layer.
+```
+
+- **Note (automated continuation):** While the SDK downloaded, Claude Code scheduled its own wake-up with the text "Continue the foundation milestone: check the FVM 3.50.2 install, then pub add dependencies, codegen, analyze, format, test, update tracker, commit." That text was **written by the AI, not by the owner**. It is noted here for transparency and is not counted as an owner prompt.
+
+---
+
+## Prompt 6
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+
+```text
+is the FVM download done yet?
+```
+
+---
+
+## Prompt 7
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Continue SDK-independent work while the FVM download runs
+
+```text
+While the SDK is downloading, let's continue with tasks that don't depend on it. Review the tracker and identify what we can safely complete in parallel. Keep track of anything that still needs code generation or testing once the SDK is ready. Don't repeat completed work or mark untested features as verified.
+```
+
+---
+
+## Prompt 8
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Git remote setup, adaptive (mobile/tablet) design rules, tracker rules, planning
+
+```text
+While the Flutter SDK is downloading, let's take care of a few things that don't depend on it.
+
+I've created the GitHub repository:
+
+https://github.com/MynulIslam17/notice-101.git
+
+Check the current local Git status and connect the remote if it hasn't already been configured. Review .gitignore before committing or pushing, especially for the assessment PDF, local SDK files, credentials and build artifacts. Preserve any existing commits and continue with meaningful commits as we complete each milestone.
+
+I'd also like the app to have a proper adaptive layout for mobile and tablets, including iPad, rather than simply stretching the mobile UI on larger screens.
+
+For the design, I'd prefer:
+
+- A mobile layout that closely follows the assessment wireframes.
+- A dedicated adaptive tablet layout that makes good use of the available screen space.
+- Shared widgets, Riverpod state, repositories and business logic across both layouts.
+- Consistent typography, colours, spacing and component styling through a shared design system.
+- Layout selection based on available screen width rather than device names.
+- Proper support for portrait and landscape orientations, both languages and both themes.
+- Readable text, accessible touch targets and no layout overflow.
+
+Both layouts should preserve the required single-screen structure, in-place notice expansion and all other interactions specified in the brief.
+
+Before updating the instructions, review the current CLAUDE.md, MASTER_INSTRUCTIONS.md, decision log, development tracker and original assessment PDF.
+
+Integrate the detailed adaptive design guidelines into the appropriate existing section of MASTER_INSTRUCTIONS.md and add a concise reference in CLAUDE.md so they remain part of our permanent development rules. Don't blindly append instructions or duplicate existing rules. Check for conflicts and preserve previously approved decisions.
+
+Tablet support is an additional quality improvement, not an explicit company requirement. The mandatory assessment functionality should still come first.
+
+Also review the existing tracker instructions and make sure the tracker is consistently maintained without needing reminders. It should reflect actual implementation progress, feature changes, bug fixes, test results, regression risks and pending tasks. Track mobile and tablet implementation and testing separately.
+
+For now, focus on the Git setup, instruction updates and development planning. Don't start implementing the tablet UI yet or interfere with the SDK installation.
+
+Continue the remaining foundation checks once the SDK is ready. Avoid repeating completed work, keep the AI usage log up to date, and let me review the verified foundation before moving on to the data layer.
+```
+
+- **Resulting changes:** Added Git remote `origin`. Added secret-file patterns to `.gitignore`. Integrated the adaptive-layout rules into `MASTER_INSTRUCTIONS.md` §11 (new subsection), §19, §20 and §24. Added the CLAUDE.md §6 reference and strengthened the §13 tracker rules. Added D-19–D-23 to the decision log and PO-01 to the matrix. Restructured the tracker (mobile/tablet columns, regression risks). No application code changes, no commits, and the SDK install was not touched.
+- **Verification performed:** `git status`, `git ls-remote` (remote empty), `git check-ignore`, a `git add -n` dry run, and an inspection of the iOS iPad and orientation settings.
+
+---
+
+## Prompt 9
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Approve D-21, the prebuilt SDK and #0E7490; check repo visibility and content before any push; continue the foundation checks
+
+```text
+I'm happy with the proposed adaptive layout in D-21. Let's use that approach while preserving all the required notice interactions and in-place expansion.
+
+Keep the assessment PDF excluded from Git. Before pushing, confirm the repository visibility and check whether our internal instruction files and documentation contain anything that should not be shared publicly. Don't push anything until this is resolved.
+
+I've also approved switching to the official prebuilt Flutter package and using #0E7490 for small text where better contrast is needed. Please record these as approved decisions so they don't remain open in future reports.
+
+Continue the remaining foundation checks, maintain the tracker and AI usage log, and avoid repeating completed work. Let me review the verified foundation before starting the data layer.
+```
+
+- **Resulting changes:** Recorded D-21 (approved), D-24, D-25 and D-26. Stopped the slow FVM GitHub clone and started downloading the official prebuilt 3.50.2 package. Checked visibility (PRIVATE) and scanned the commit candidates (clean). No push.
+
+---
+
+## Prompt 10
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Approve the push to the private repo after the foundation checks; keep the identifiers unchanged
+
+```text
+Yes, you can push to the private GitHub repository after the foundation checks pass and the first meaningful commit is created. You can include the existing instruction files and documentation, but keep the original assessment PDF, credentials and sensitive files excluded.
+
+Keep the current GitHub username and com.yahya bundle prefix unchanged.
+
+Continue with the approved plan, maintain the tracker and AI usage log, and let me review the verified foundation before starting the data layer.
+```
+
+- **Note (automated continuations):** While waiting on long-running builds, Claude Code scheduled its own wake-ups with the texts "Continue the foundation milestone: check the FVM 3.50.2 install, then pub add dependencies, codegen, analyze, format, test, update tracker, commit." and "Continue foundation step 7: once the app runs on emulator-5554, capture screenshots (EN/BN, light/dark), then run README steps, update tracker, commit 1, push to origin main, and stop for owner review." These were **written by the AI, not by the owner**, and are not counted as owner prompts.
+
+---
+
+## Prompt 11
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+
+```text
+is the app running on the emulator yet?
+```
+
+- **Resulting changes (foundation checks, Prompts 10–11):** Verified the project SDK (D-24 outcome). Added dependencies and removed `cupertino_icons`. Ran codegen. Migrated to `material_ui` (D-27). Switched widgets to `context.tr` (D-28, bug K-05). Fixed the test tap targets and timing. Aligned the Android tooling with the 3.50.2 template (D-29, bug K-06). Did the emulator verification and saved screenshots to `docs/evidence/foundation/`. Executed the README steps. Commit 1 + push to the private `origin`.
+- **Verification performed:** `flutter analyze` (no issues), `dart format --set-exit-if-changed` (clean), `flutter test` (4/4), emulator: EN/BN, light/dark, restart persistence; 0 runtime exceptions in the run log.

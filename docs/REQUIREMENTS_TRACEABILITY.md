@@ -1,0 +1,81 @@
+# Requirements Traceability Matrix — Notice 101
+
+An internal development control set by the project owner. It is **not** a company deliverable.
+Source: `Assessment Brief.pdf`. Wording is quoted from the PDF. Statuses: NOT STARTED · IN PROGRESS · IMPLEMENTED — NOT VERIFIED · VERIFIED · BLOCKED · NON-COMPLIANT · OPTIONAL — OMITTED.
+Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-09 (Prompt 3; planning, no code yet). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
+
+## Mandatory — functional, states, UI/UX, data
+
+| ID | Original wording (PDF) | Ref | Class | Expected behaviour / approach | Status | Open issues |
+|---|---|---|---|---|---|---|
+| M-01 | "A small notice board on a single screen" / "There is no separate detail screen" | p.1 Goal; p.3 Must have | Mandatory | One route `/`. Expansion happens in place. | NOT STARTED | |
+| M-02 | "Fetch notices through a repository from a mock API (the local JSON file, answered after 5sec delay)" | p.3 Must have | Mandatory | Controller → repository → Dio → mock adapter → `assets/data/notices.json` | NOT STARTED | A-01 delay (Q2) |
+| M-03 | "Display skeleton placeholders. Keep the Mock API call enabled with a 5-second delay. Verify that skeleton loading remains visible during those 5 seconds." | p.2 Loading | Mandatory | Skeleton list (wireframe 4) while GET is pending (5 s) | NOT STARTED | A-01 |
+| M-04 | "Comment out the Mock API response to trigger the empty state. Verify that the empty-state UI appears correctly." | p.2 Empty | Mandatory | Empty view "No notices yet…" when the list is empty | NOT STARTED | A-04 (Q4) |
+| M-05 | "Display error message with a Retry action. Turn off the internet connection to see this state. Verify that the error state appears and Retry works after reconnecting." | p.2 Error | Mandatory | Error view plus Retry. Offline triggers it. | NOT STARTED | A-03, D-05 revised (connectivity_plus), pending |
+| M-06 | "All three states (Loading, Empty, and Error) should be properly implemented and visually verified." | p.2 | Mandatory | Screenshots / manual evidence | NOT STARTED | |
+| M-07 | "Unread is obvious without colour alone" | p.2 UI/UX | Mandatory | "New" text label, bold title vs faded read card | NOT STARTED | |
+| M-08 | "Tapping a notice opens it in place (the card expands to show the full text) and marks it read instantly." | p.2 UI/UX; p.1 Goal | Mandatory | AnimatedSize expansion showing the full localised body. Optimistic read. | NOT STARTED | A-11, A-13 |
+| M-09 | "The unread badge counts down at once." | p.2 UI/UX | Mandatory | Badge derived from state, updated before the POST | NOT STARTED | A-06 |
+| M-10 | "A failed save rolls back kindly: the item becomes unread again and a snackbar offers Retry. No raw error." | p.2 UI/UX; p.1 Goal | Mandatory | Revert, snackbar "Couldn't mark as read" + Retry | NOT STARTED | A-12 |
+| M-11 | "Pull to refresh and skeletons." | p.2 UI/UX; p.3 Must have | Mandatory | RefreshIndicator → GET via repository | NOT STARTED | A-15 |
+| M-12 | "The Unread filter shows a friendly empty view ("You're all caught up")." | p.2 UI/UX | Mandatory | Distinct view, localised EN/BN | NOT STARTED | |
+| M-13 | "List with All / Unread filter chips and an unread count badge." | p.3 Must have | Mandatory | Two chips. Count on the Unread chip. | NOT STARTED | A-06, A-10 (Q7) |
+| M-14 | "Optimistic mark-as-read (on open) … with rollback if the mock save fails." | p.3 Must have | Mandatory | Controller optimistic update and revert | NOT STARTED | |
+| M-15 | "… and Mark all read, both with rollback if the mock save fails." | p.3 Must have | Mandatory | Snapshot of the unread ids, restore it on failure | NOT STARTED | |
+| M-16 | "Protect against double taps." | p.3 Must have | Mandatory | In-flight id set, mark-all in-flight flag | NOT STARTED | |
+| M-17 | "Read state survives an app restart (local storage)." / "Also save the read flags in local storage, so they survive an app restart." | p.3 Must have; p.4 | Mandatory | shared_preferences written after a successful save. The server re-seeds from it on start. | NOT STARTED | A-19 |
+| M-18 | "Keep the read flags in memory inside the mock API. After a successful read, the next GET returns the new state." | p.4 | Mandatory | FakeNoticeServer in-memory map | NOT STARTED | |
+| M-19 | "Mock JSON with 12 notices in English and Bangla (category, time, read flag)." | p.3 Data; p.4 | Mandatory | 5 starter + 7 added records, same schema | NOT STARTED | A-02 (Q5), Bangla transcription (Q6) |
+| M-20 | "There are no random errors: a small debug switch makes the next load or save fail once" | p.3 Data | Mandatory | Debug menu: fail-next-load, fail-next-save. Each resets after one use. | NOT STARTED | A-08 |
+| M-31 | Mock API contract table (4 calls, 200, shapes) | p.3 Mock API | Mandatory | See INITIAL_ANALYSIS §7 | NOT STARTED | D-09 unspecified details |
+| M-32 | "All data is fictional." | p.4 | Mandatory | No real people or data | NOT STARTED | |
+
+## Mandatory — stack & architecture
+
+| ID | Original wording | Ref | Class | Approach | Status | Open issues |
+|---|---|---|---|---|---|---|
+| M-21 | "Latest stable Flutter, Dart 3." | p.3 Stack | Mandatory | Installed 3.47.9 / Dart 3.13.7. Latest stable is **3.50.2 / Dart 3.14.2** (official release manifest, 2026-12-09). Will use a project-specific SDK; global stays as is (D-15) | NOT STARTED | Q1b SDK mechanism |
+| M-22 | "flutter_riverpod with riverpod_annotation codegen" | p.3 | Mandatory | `@riverpod` providers + riverpod_generator | NOT STARTED | |
+| M-23 | "go_router" | p.3 | Mandatory | Single-route router | NOT STARTED | |
+| M-24 | "dio" | p.3 | Mandatory | Dio + custom HttpClientAdapter | NOT STARTED | A-09 |
+| M-25 | "freezed" | p.3 | Mandatory | Notice model, board state | NOT STARTED | |
+| M-26 | "Bangla and English with easy_localization. No hard-coded user text." | p.3 | Mandatory | en.json / bn.json. All UI strings are keys. | NOT STARTED | A-18, A-20 |
+| M-27 | "Folders per feature: features/<name>/{data,domain,presentation}" | p.3 | Mandatory | `lib/features/notices/...` | NOT STARTED | |
+| M-28 | "Screens never import the data layer." | p.3 | Mandatory | Domain providers overridden in main. Grep check. | NOT STARTED | |
+| M-29 | "Colours and spacing from the theme. Light and dark mode." | p.3 | Mandatory | ColorScheme + spacing ThemeExtension | NOT STARTED | |
+| M-30 | "Mock data only. No real API keys." | p.3 | Mandatory | No backend or keys. The DNS reachability probe is disclosed. | NOT STARTED | A-03 |
+
+## Submission deliverables
+
+| ID | Original wording | Ref | Status | Notes |
+|---|---|---|---|---|
+| S-01 | "Git repo with at least 3 meaningful commits." | p.3 Deliverables | NOT STARTED | Project is not yet a Git repo |
+| S-02 | "flutter analyze clean" | p.3 | NOT STARTED | |
+| S-03 | "code formatted" | p.3 | NOT STARTED | |
+| S-04 | "README: how to run, key decisions, what you cut, and what you would do with more time." | p.3 | NOT STARTED | README is the template text |
+| S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | IN PROGRESS | `AI_USAGE_LOG.md` has Prompts 1–7. ChatGPT prompts for the instruction files are pending from the owner. README link pending. |
+| S-06 | "Screenshots of every screen on one phone" | p.3 | NOT STARTED | A-17 |
+| S-07 | "plus a 30-second screen recording." | p.3 | NOT STARTED | |
+
+## Optional (Bonus)
+
+| ID | Wording | Ref | Status |
+|---|---|---|---|
+| O-01 | "Category filter chips." | p.3 Bonus (also drawn on p.1) | NOT STARTED (Phase 6 candidate) |
+| O-02 | "Swipe to mark read or unread with undo." | p.3 Bonus | NOT STARTED |
+| O-03 | "Show an attachment chip when a notice has a link." | p.3 Bonus | NOT STARTED (would extend the schema, needs approval) |
+
+## Suggested guidance
+
+| ID | Wording | Ref | Notes |
+|---|---|---|---|
+| G-01 | "Suggested palette: #0891B2 #E6F6FA #0F2530 #E5484D" | p.1 | Used as theme seed colours. Dark-mode variants derived for contrast. |
+| G-02 | "Mood: Calm, clear and scannable. Unread items are obvious at a glance and read items fade back." | p.1 | |
+| G-03 | Wireframes 1–6 (layout, icons, copy) | p.1–2 | Visual reference. Placeholder titles are not reproduced. |
+
+## Project-owner quality goals (not company requirements)
+
+| ID | Goal | Source | Status |
+|---|---|---|---|
+| PO-01 | Adaptive layout: mobile follows the wireframes; a dedicated tablet layout (iPad / Android tablets) chosen by width; shared widgets, state and design system; portrait + landscape; EN/BN; light/dark; 48 dp targets; no overflow. Must keep M-01 (single screen) and M-08 (in-place expansion). | Owner, Prompt 8; `MASTER_INSTRUCTIONS.md` §11; D-19–D-22 | NOT STARTED (after mandatory mobile verification) |

@@ -1,0 +1,116 @@
+# Development Tracker — Notice 101
+
+A project-owner progress dashboard (not a company deliverable). It **references** IDs rather than repeating them:
+requirements → `docs/REQUIREMENTS_TRACEABILITY.md` (M-/S-/O-/G-/PO-) · decisions → `docs/DECISION_LOG.md` (D-) · ambiguities → `docs/INITIAL_ANALYSIS.md` §9 (A-) · prompts → `AI_USAGE_LOG.md`.
+
+Working rules: see `CLAUDE.md` §13.
+
+Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
+**Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21; built after mandatory mobile verification).
+
+_Last updated: 2026-12-09 (Prompt 10: foundation verified, awaiting owner review)_
+
+---
+
+## 1. Current phase
+
+**Phase 2: Foundation. DONE and verified (mobile).** Commit 1 is made and pushed (see §3). **Waiting for owner review before Phase 3 (data layer).**
+Tablet: nothing to verify for the foundation (the tablet layout is a later phase, D-19).
+Gate: the owner reviews the verified foundation before Phase 3 (data layer).
+
+## 2. Feature status
+
+| Area | Req IDs | Impl (shared) | Mobile impl | Mobile test | Tablet impl | Tablet test | Notes |
+|---|---|---|---|---|---|---|---|
+| Requirements analysis, matrix, decisions | — | DONE | n/a | n/a | n/a | n/a | |
+| AI usage log | S-05 | IN PROGRESS | n/a | n/a | n/a | n/a | Prompts 1–10. ChatGPT prompts pending from the owner. |
+| Permanent rules (tracker, adaptive) | — | DONE | n/a | n/a | n/a | n/a | CLAUDE.md §6, §13; MASTER §11/§19/§20/§24 (Prompt 8) |
+| FVM | M-21 | DONE | n/a | n/a | n/a | n/a | Test PASS: `fvm --version` 4.3.2 |
+| Project-pinned Flutter 3.50.2 | M-21 | DONE | n/a | n/a | n/a | n/a | Test PASS (§3). `.fvmrc` = 3.50.2. |
+| Git repo, `.gitignore`, remote | S-01, D-17, D-23 | DONE | n/a | n/a | n/a | n/a | Test PASS (§3). Commit 1 pushed (§3). |
+| Dependencies + codegen | M-22–M-26 | DONE | n/a | n/a | n/a | n/a | Test PASS (versions + build_runner, §3). freezed/json/dio/connectivity are verified in Phase 3. |
+| Feature-first structure, import rule | M-27, M-28 | IN PROGRESS | n/a | n/a | n/a | n/a | `data/` and `domain/` come in Phase 3 |
+| Design system: theme light/dark, spacing | M-29 | DONE (foundation) | — | PASS (widget test + emulator light/dark, §3) | — | NOT TESTED | D-25 small-text colour, D-20 breakpoints and K-07 polish come with the Phase 4 UI |
+| Theme mode selection (persisted) | M-29, D-12 | DONE | — | PASS (widget test + survives restart on the emulator) | — | NOT TESTED | |
+| Localization EN/BN setup | M-26 | DONE | — | PASS (tests + emulator: live switch, Bangla rendering, survives restart) | — | NOT TESTED | D-27, D-28 |
+| Router (single route) | M-01, M-23 | DONE | — | PASS (app boots to the board in tests) | — | NOT TESTED | |
+| Board screen shell + menu | M-01, D-12 | DONE | DONE | PASS (widget tests + emulator) | NOT STARTED | NOT TESTED | K-07 polish open (Phase 4) |
+| README (foundation version) | S-04 | IN PROGRESS | n/a | n/a | n/a | n/a | Run steps executed and work (§3). Decisions / cut / more time: TBD. |
+| Mock data (12 notices) | M-19, M-32 | NOT STARTED | n/a | n/a | n/a | n/a | Phase 3. Content approved. |
+| Mock API, persistence, debug switches, offline | M-02, M-04, M-05, M-17, M-18, M-20, M-31 | NOT STARTED | n/a | n/a | n/a | n/a | Phase 3 |
+| Repository + controller state | M-02, M-14–M-16, D-22 | NOT STARTED | n/a | n/a | n/a | n/a | Phase 3 |
+| Loading / empty / error / caught-up views | M-03–M-06, M-12 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
+| Cards, unread distinction, in-place expansion | M-07, M-08 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
+| Optimistic read, rollback, snackbar Retry | M-09, M-10, M-14 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
+| Chips + badge, Mark all read, double taps | M-13, M-15, M-16 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
+| Pull to refresh | M-11 | NOT STARTED | NOT STARTED | NOT TESTED | NOT STARTED | NOT TESTED | Phase 4 |
+| Adaptive layout switch + state preservation | PO-01, D-20–D-22 | NOT STARTED | n/a | n/a | NOT STARTED | NOT TESTED | After mobile verification. D-21 approved. |
+| Screenshots (phone set) / 30 s recording | S-06, S-07 | NOT STARTED | — | — | — | — | Tablet screenshots supplementary only |
+| Optional O-01–O-03 | O-01–O-03 | NOT STARTED | — | — | — | — | Phase 6 |
+
+## 3. Test results & evidence (actual runs only)
+
+| Date | Check | Command / method | Result |
+|---|---|---|---|
+| 2026-12-09 | Global SDK | `flutter --version` | 3.47.9 / Dart 3.13.7 (unchanged) |
+| 2026-12-09 | Latest stable | Official release manifest | 3.50.2 / Dart 3.14.2 (2026-12-04) |
+| 2026-12-09 | FVM installed | `fvm --version` | 4.3.2 |
+| 2026-12-09 | Translation JSON | Python parse + key flatten | Valid. en/bn 10 keys each, identical. |
+| 2026-12-09 | Palette contrast | Python (WCAG formula) | `#0891B2`/white 3.68:1 · `#0F2530`/white 15.82:1 · `#E5484D`/white 3.91:1 · `#E6F6FA`/`#0F2530` 14.26:1 · `#0E7490`/white 5.36:1 |
+| 2026-12-09 | Remote | `git ls-remote origin` → no refs; `git remote -v` | Remote repo is empty; `origin` configured |
+| 2026-12-09 | Ignore rules | `git check-ignore -v` | Ignored: PDF, `build/`, `.dart_tool/`, `.idea/`, `*.iml`, `android/local.properties`. Patterns present for `.fvm/`, keystores, `key.properties`, `.env*`, `*.pem/p12/p8`, `.mobileprovision`. |
+| 2026-12-09 | Commit contents (dry run) | `git add -n .` | 26 project files + 59 android/ios template files. No secrets, build output or the PDF. |
+| 2026-12-09 | iOS iPad / orientation config | `project.pbxproj`, `Info.plist` | `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone + iPad). iPad: all 4 orientations. iPhone: portrait + both landscapes. |
+
+| 2026-12-09 | Project SDK | `fvm flutter --version`; SDK `git rev-parse HEAD`, `git describe --exact-match`, `git status`, `git fsck` | Flutter 3.50.2 / Dart 3.14.2; HEAD `7ba05ddf9b7a…` = official manifest hash; tag 3.50.2; clean; fsck OK. Global still 3.47.9. |
+| 2026-12-09 | Dependencies | `fvm flutter pub add …`; `pub outdated` | flutter_riverpod 3.5.0, riverpod_annotation 4.0.8, go_router 18.2.0, dio 5.11.1, freezed_annotation 3.1.0, json_annotation 4.12.0, easy_localization 3.0.8, shared_preferences 2.5.6, connectivity_plus 7.3.2, intl 0.20.3, material_ui 1.13.0. Dev: build_runner 2.17.1, riverpod_generator 4.0.10, freezed 4.0.3, json_serializable 6.15.2, flutter_lints 6.0.0. All direct deps are at their latest versions. `cupertino_icons` removed (unused). |
+| 2026-12-09 | Codegen | `fvm dart run build_runner build --delete-conflicting-outputs` | 3 `.g.dart` files generated (`sharedPreferencesProvider`, `themeModeControllerProvider`, `appRouterProvider`) |
+| 2026-12-09 | Analyze (1st run) | `fvm flutter analyze` | 7 infos: `material.dart` deprecated → fixed by D-27 |
+| 2026-12-09 | Analyze (after D-27/D-28) | `fvm flutter analyze` | **No issues found** |
+| 2026-12-09 | Format | `fvm dart format --set-exit-if-changed .` | 0 changed, exit 0 |
+| 2026-12-09 | Tests (1st run) | `fvm flutter test` | 3 pass / 1 fail (Bangla switch) + hit-test warnings → test tap targets fixed; real bug K-05 found |
+| 2026-12-09 | Tests (after fixes) | `fvm flutter test` | **All 4 passed**; no warnings or errors in the output |
+| 2026-12-09 | Android build (1st) | `fvm flutter run -d emulator-5554` (Pixel 10 Pro XL AVD) | FAILED: AGP 9.1.0 < required 9.1.1 (K-06) → D-29 |
+| 2026-12-09 | Android build (after D-29) | same | Built and launched. Run log: 0 exceptions / overflow errors. |
+| 2026-12-09 | Manual: EN light | Emulator (Pixel 10 Pro XL, Android, 1344×2992, font scale 1.0) | Heading "Notices", menu icon. Evidence: `docs/evidence/foundation/01_en_light.png` |
+| 2026-12-09 | Manual: menu EN | same | Language/Theme sections, checks on English + System default (`02_menu_en.png`) |
+| 2026-12-09 | Manual: switch to Bangla | same | Heading became "নোটিশ" immediately (K-05 fix confirmed on device), no clipping (`03_bn_light.png`, `04_menu_bn.png`) |
+| 2026-12-09 | Manual: dark mode | same | Dark `#0F2530` surface, light text, check on ডার্ক (`05_bn_dark.png`, `06_menu_bn_dark.png`) |
+| 2026-12-09 | Manual: restart persistence | `am force-stop` + relaunch | Bangla + dark retained (`07_after_restart.png`) |
+| 2026-12-09 | README run steps | `fvm install`, `fvm flutter pub get` (+ analyze/format/test/run above) | All work as written |
+
+## 4. Known issues, blockers & regression risks
+
+| ID | Type | Issue | Status |
+|---|---|---|---|
+| B-01 | Blocker | The FVM GitHub clone was too slow | RESOLVED: the clone had completed; verified as the official release (D-24 outcome) |
+| K-01 | Issue | `#0891B2` is 3.68:1 on white, below AA 4.5:1 for small text | RESOLVED by decision D-25 (`#0E7490` for small text). Implemented with the Phase 4 UI. |
+| K-02 | Bug | `BoardMenu` used the disposed popup context for `setLocale` | FIXED; covered by the `app_test` Bangla switch (PASS) |
+| K-05 | Bug | The heading stayed English after switching to Bangla: context-free `.tr()` does not subscribe to locale changes and the router page is cached | FIXED (D-28); the test failed before and passes after |
+| K-06 | Bug | Android build failed: android/ generated by 3.47.9 has AGP 9.1.0 (< 9.1.1 required by 3.50.2) | FIXED (D-29); confirmed by a successful emulator build |
+| K-07 | Issue (minor) | Menu section headers ("Language", "Theme") are rendered as disabled items, so they look faded with likely low contrast. The menu surface is neutral grey, not palette-tinted. | OPEN. Polish with the Phase 4 design-system work; retest the menu in both themes (R-02). |
+| K-03 | Info | The IDE was seen building with the global 3.47.9 SDK | Owner: point the IDE's Flutter SDK path at `.fvm/flutter_sdk` |
+| K-04 | Issue | If the GitHub repo is public, `MASTER_INSTRUCTIONS.md` and `docs/INITIAL_ANALYSIS.md` restate parts of the brief (API table, starter JSON, wireframe descriptions), although the PDF itself is excluded | RESOLVED (D-26): repo is PRIVATE, scan clean, push approved after commit 1 (Prompt 10). |
+| R-01 | Regression risk | Adding breakpoints and tablet layouts (Phase 4b) touches the shared screen, cards and state | When implemented: retest all mobile rows (§2) |
+| R-02 | Regression risk | A K-01 colour change touches the theme | Retest theme rows in both modes |
+
+## 5. Pending decisions & owner actions
+
+| Item | Ref | Owner action |
+|---|---|---|
+| Original ChatGPT prompts for the instruction files | `AI_USAGE_LOG.md` | Supply verbatim |
+| **Foundation review** | Gate | **Ready now.** Review before Phase 3. |
+
+Resolved in Prompts 9–10 (no longer open): prebuilt SDK (D-24), small-text colour (D-25), tablet design (D-21), repo visibility and push (D-26).
+
+## 6. Next phase (after owner review): Phase 3, data layer
+
+Mock data (12 approved notices) → fake server + Dio adapter + connectivity interceptor (D-02, D-05) → read-state store (D-07) → repository → controller (D-08, D-13, D-22) → unit tests. freezed/json_serializable/dio/connectivity_plus get verified here.
+Owner action (K-03): point the IDE's Flutter SDK at `.fvm/flutter_sdk`.
+
+## 7. Last relevant change & next steps
+
+- **Foundation checks (after Prompt 10):** project SDK verified (D-24 outcome); dependencies added and `cupertino_icons` removed; codegen; migrated to `material_ui` (D-27); `context.tr` (D-28, K-05); test-harness fixes; Android tooling aligned (D-29, K-06); emulator verification with screenshots in `docs/evidence/foundation/`; README steps executed; commit 1 + push.
+- **Prompt 9–10:** decisions D-21, D-24–D-26; push approved.
+- **Prompt 8:** remote, adaptive rules, tracker restructure.
+- **Next:** owner review of the foundation → Phase 3 (§6).

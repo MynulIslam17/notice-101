@@ -1,0 +1,22 @@
+{
+  "app": {
+    "title": "নোটিশ ১০১"
+  },
+  "notices": {
+    "title": "নোটিশ"
+  },
+  "menu": {
+    "tooltip": "সেটিংস",
+    "language": "ভাষা",
+    "theme": "থিম"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "theme": {
+    "system": "সিস্টেম ডিফল্ট",
+    "light": "লাইট",
+    "dark": "ডার্ক"
+  }
+}
