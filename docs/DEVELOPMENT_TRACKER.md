@@ -8,44 +8,44 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21; built after mandatory mobile verification).
 
-_Last updated: 2026-12-10 (Prompt 13: mobile UI verified, awaiting owner design review)_
+_Last updated: 2026-12-10 (Prompt 14: mobile refinements + tablet layout verified, awaiting owner review)_
 
 ---
 
 ## 1. Current phase
 
-**Phase 4: mandatory mobile UI. DONE and verified** (67 automated tests + emulator walkthrough, screenshots in `docs/evidence/mobile_ui/`). Waiting for owner design review before the tablet layout (PO-01, D-21).
-Phase 3 (data layer): DONE, owner-approved (Prompt 13). Phase 2 (foundation): DONE, owner-approved (Prompt 12).
-Not covered on the device yet: the 30 s recording (S-07), mark-all rollback on the device (covered by widget tests), the tablet layout.
+**Phase 4b: adaptive tablet layout. DONE and verified** (81 automated tests; Pixel Tablet AVD portrait/landscape, phone live resize + rotation, iPad 11"/13" simulators portrait; screenshots in `docs/evidence/tablet_ui/`). Waiting for owner review before optional features and submission work.
+Phase 4 (mobile UI): DONE, design approved with refinements (Prompt 14), refinements done and verified. Phases 2–3: DONE, approved.
+Not yet done: the 30 s recording (S-07), final screenshot set, README completion, optional O-01–O-03, final audit.
 
 ## 2. Feature status
 
 | Area | Req IDs | Impl (shared) | Mobile impl | Mobile test | Tablet impl | Tablet test | Notes |
 |---|---|---|---|---|---|---|---|
 | Requirements analysis, matrix, decisions | — | DONE | n/a | n/a | n/a | n/a | |
-| AI usage log | S-05 | IN PROGRESS | n/a | n/a | n/a | n/a | Prompts 1–13. ChatGPT prompts pending from the owner. |
+| AI usage log | S-05 | IN PROGRESS | n/a | n/a | n/a | n/a | Prompts 1–14. ChatGPT prompts pending from the owner. |
 | Permanent rules (tracker, adaptive) | — | DONE | n/a | n/a | n/a | n/a | CLAUDE.md §6, §13; MASTER §11/§19/§20/§24 (Prompt 8) |
 | FVM | M-21 | DONE | n/a | n/a | n/a | n/a | Test PASS: `fvm --version` 4.3.2 |
 | Project-pinned Flutter 3.50.2 | M-21 | DONE | n/a | n/a | n/a | n/a | Test PASS (§3). `.fvmrc` = 3.50.2. |
 | Git repo, `.gitignore`, remote | S-01, D-17, D-23 | DONE | n/a | n/a | n/a | n/a | Test PASS (§3). Commit 1 pushed (§3). |
 | Dependencies + codegen | M-22–M-26 | DONE | n/a | n/a | n/a | n/a | Test PASS (versions + build_runner, §3). freezed/json/dio/connectivity are verified in Phase 3. |
 | Feature-first structure, import rule, folder organization | M-27, M-28, D-31 | DONE | n/a | n/a | n/a | n/a | Test PASS: `architecture_test.dart` (3 tests) |
-| Design system: theme light/dark, colour/size tokens, components | M-29, D-25, D-35 | DONE | DONE | PASS (contrast table + guideline tests light/dark + emulator) | — | NOT TESTED | D-20 breakpoints come with the tablet layout. D-35 needs owner confirmation. |
-| Theme mode selection (persisted) | M-29, D-12 | DONE | — | PASS (widget test + survives restart on the emulator) | — | NOT TESTED | |
-| Localization EN/BN setup | M-26 | DONE | — | PASS (tests + emulator: live switch, Bangla rendering, survives restart) | — | NOT TESTED | D-27, D-28 |
+| Design system: theme light/dark, colour/size tokens, breakpoints, components | M-29, D-20, D-25, D-35, D-45 | DONE | DONE | PASS (contrast table + guideline tests light/dark + emulator) | DONE | PASS (guideline tests expanded light/dark + tablet AVD + iPad sim) | D-35 approved |
+| Theme mode selection (persisted) | M-29, D-12 | DONE | — | PASS (widget test + survives restart on the emulator) | — | PASS (tablet AVD menu; iPad 13" system dark) | |
+| Localization EN/BN setup | M-26, D-39 | DONE | — | PASS (tests + emulator: live switch, Bangla rendering, survives restart; Bangla 12 h time) | — | PASS (widget test + tablet AVD portrait/landscape) | D-27, D-28, D-39 revised |
 | Router (single route) | M-01, M-23 | DONE | — | PASS (app boots to the board in tests) | — | NOT TESTED | |
-| Board screen + menu (language, theme, debug) | M-01, M-20, D-12, D-37 | DONE | DONE | PASS (widget tests + emulator EN/BN, light/dark) | NOT STARTED | NOT TESTED | K-07 fixed |
+| Board screen + menu (language, theme, debug, armed indicator) | M-01, M-20, D-12, D-37, D-43 | DONE | DONE | PASS (widget tests + emulator; armed dot/label on device) | DONE | PASS (tablet AVD: menu, armed dot) | K-07 fixed |
 | README (foundation version) | S-04 | IN PROGRESS | n/a | n/a | n/a | n/a | Run steps executed and work (§3). Decisions / cut / more time: TBD. |
 | Mock data (12 notices) | M-19, M-32 | DONE | n/a | n/a | n/a | n/a | Test PASS: `notices_seed_test.dart` (5 tests). Rendering pending Phase 4. |
 | Mock API, persistence, debug switches, offline | M-02, M-04, M-05, M-17, M-18, M-20, M-31 | DONE (data) | n/a | n/a | n/a | n/a | Test PASS: `fake_notice_server_test.dart` (13) + `notice_repository_test.dart` (14). Device-level offline/restart/debug UI pending Phase 4. |
 | Repository + controller state | M-02, M-14–M-16, D-08, D-13, D-22, D-30, D-33 | DONE | n/a | n/a | n/a | n/a | Test PASS: `notice_board_controller_test.dart` (13). Shared by both layouts. |
-| Loading / empty / error / caught-up views | M-03–M-06, M-12, D-36, D-41 | DONE | DONE | PASS (widget tests + emulator: 5 s skeleton, airplane mode + Retry, empty, caught up) | NOT STARTED | NOT TESTED | |
-| Cards, unread distinction, in-place expansion | M-07, M-08, D-39, D-40 | DONE | DONE | PASS (widget tests + emulator) | NOT STARTED | NOT TESTED | |
-| Optimistic read, rollback, snackbar Retry | M-09, M-10, M-14, D-38 | DONE | DONE | PASS (widget tests + emulator fail-next-save → rollback → Retry) | NOT STARTED | NOT TESTED | |
-| Chips + badge, Mark all read, double taps | M-13, M-15, M-16 | DONE | DONE | PASS (widget tests; emulator: filter, badge, mark-all success, button disabled in flight) | NOT STARTED | NOT TESTED | Mark-all rollback verified by tests only |
-| Pull to refresh | M-11 | DONE | DONE | PASS (widget tests success/failure + emulator) | NOT STARTED | NOT TESTED | |
-| Adaptive layout switch + state preservation | PO-01, D-20–D-22 | NOT STARTED | n/a | n/a | NOT STARTED | NOT TESTED | After mobile verification. D-21 approved. |
-| Screenshots (phone set) / 30 s recording | S-06, S-07 | IN PROGRESS | — | — | — | — | 22 review screenshots (Pixel 10 Pro XL AVD). Final set + recording at submission. |
+| Loading / empty / error / caught-up views | M-03–M-06, M-12, D-36, D-41, D-42 | DONE | DONE | PASS (widget tests + emulator: 5 s skeleton, airplane mode + Retry, empty via debug **and via the commented-out line**, caught up) | DONE | PASS (widget test empty; tablet AVD: skeleton, fail-next-load error + Retry, empty) | Caught-up and offline not repeated on tablet (shared widgets) |
+| Cards, unread distinction, in-place expansion, chevron | M-07, M-08, D-39, D-40, D-44, D-45 | DONE | DONE | PASS (widget tests + emulator) | DONE | PASS (widget test + tablet AVD) | |
+| Optimistic read, rollback, snackbar Retry | M-09, M-10, M-14, D-38 | DONE | DONE | PASS (widget tests + emulator fail-next-save → rollback → Retry) | DONE (shared) | NOT TESTED on tablet device | Same widgets/controller as mobile |
+| Chips + badge, Mark all read, double taps | M-13, M-15, M-16 | DONE | DONE | PASS (widget tests; emulator: filter, badge, mark-all success, disabled in flight, **mark-all rollback + Retry**) | DONE | PASS (side-panel chips/summary/Mark all read: widget tests + tablet AVD filter) | Mark all read not run on tablet device |
+| Pull to refresh | M-11 | DONE | DONE | PASS (widget tests success/failure + emulator) | DONE (shared feed) | NOT TESTED on tablet | |
+| Adaptive layout switch + state preservation | PO-01, D-20–D-22, D-46 | DONE | n/a | n/a | DONE | PASS (11 layout tests; phone live resize 393→700→1000 dp + rotation; tablet rotation; same process) | Full reload resets filter/open notices by design |
+| Screenshots (phone set) / 30 s recording | S-06, S-07 | IN PROGRESS | — | — | — | — | Mobile 01–30 (`mobile_ui/`), tablet 01–22 (`tablet_ui/`, 08 removed). Final set + recording at submission. |
 | Optional O-01–O-03 | O-01–O-03 | NOT STARTED | — | — | — | — | Phase 6 |
 
 ## 3. Test results & evidence (actual runs only)
@@ -97,6 +97,16 @@ Not covered on the device yet: the 30 s recording (S-07), mark-all rollback on t
 | 2026-12-10 | Emulator: pull to refresh | `input swipe` | Indicator shown, list kept (13) |
 | 2026-12-10 | Emulator: EN/BN × light/dark, font scale 1.3 | menu + `settings put system font_scale 1.3` | Dark EN (15–17), Bangla dark/light (19–21), Bangla 130 % font with an open notice (22): no clipping; logcat: no Flutter exceptions or overflow |
 | 2026-12-10 | Bugs found on the device | screenshots | Skeleton second line centred → fixed (left-aligned); grey press highlight → brand tint; "Reload notices" label misaligned → ListTile like the checked items. Retested on the device. |
+| 2026-12-10 | P14: tests (1st run of new layout tests) | `fvm flutter test` | 3 failures, all test mistakes (heading is "Notices"; count appears in the summary and the chip badge). Fixed. |
+| 2026-12-10 | P14: analyze / format / tests | `fvm flutter analyze`; `dart format --set-exit-if-changed`; `fvm flutter test` | No issues; 0 changed; **81 of 81 passed** (board 17, adaptive layout 11, time format 1, foundation 3, data/controller/architecture 49) |
+| 2026-12-10 | P14: contrast recheck (faded reads, new colours) | Python WCAG formula | Read title/meta 6.03 light / 6.82 dark; chevron same; armed text 6.57 / 6.49. Faded 55 % icon was **2.00:1 light** → replaced by grey icon 4.87 / 5.51 (D-45). Side-panel summary 14.26 / 8.28. |
+| 2026-12-10 | P14: empty state by commenting out the line (phone) | commented `_getNotices` line → build → install → launch → restored (identical to backup, 1 match) | Empty state shown (mobile 24); skeleton card shells (23) |
+| 2026-12-10 | P14: mark-all rollback (phone) | debug Fail next save → Mark all read | Optimistic all-read + button disabled (27) → rollback to 7 unread + snackbar, armed dot cleared (28). First Retry attempt missed (snackbar had auto-hidden while screenshots were taken); repeated: Retry → all read (29); prefs show 12 × true |
+| 2026-12-10 | P14: armed indicator (phone) | menu | Red dot on menu button + "Armed" line (25, 26) |
+| 2026-12-10 | P14: live resize + rotation (phone, same pid) | `wm size 2100x2992` / `3000x2992` / reset; `user_rotation 1` | Compact → medium (700 dp) → expanded (1000 dp) → compact → phone landscape (expanded): Unread filter, open notice, count 6 kept throughout (tablet 01–05) |
+| 2026-12-10 | P14: Pixel Tablet AVD (created, D-47) | rotation, menu, debug | Landscape expanded (09–10) → portrait medium, state kept, same pid (11); menu (12); dark (13); Bangla dark portrait/landscape (14–15); Bangla light (16); armed dot (17); skeleton (18); fail-next-load error (19) → Retry (20); empty (21); restored (22) |
+| 2026-12-10 | P14: iPad simulators (portrait only, D-47) | `simctl install/launch/io screenshot`, `simctl ui appearance dark` | iPad 11" medium: header misaligned with the centred column → **fixed** (whole screen centred) + regression assertion → rechecked (06). iPad 13" expanded dark (07) |
+| 2026-12-10 | P14: test-harness incidents | — | (a) Tablet: three extra notices opened during a menu tap after rotation; not reproduced by a repeated menu tap or 3 rotations (byte-identical screenshots). Unexplained; probably adb input during rotation. (b) Phone: auto-rotate left the phone in landscape and stray taps hit the app and the quick settings (brightness / Wi-Fi tiles). Wi-Fi checked enabled, airplane off; app data cleared; portrait locked. |
 | 2026-12-09 | README run steps | `fvm install`, `fvm flutter pub get` (+ analyze/format/test/run above) | All work as written |
 
 ## 4. Known issues, blockers & regression risks
@@ -111,30 +121,32 @@ Not covered on the device yet: the 30 s recording (S-07), mark-all rollback on t
 | K-07 | Issue (minor) | Menu section headers ("Language", "Theme") are rendered as disabled items, so they look faded with likely low contrast. The menu surface is neutral grey, not palette-tinted. | FIXED: custom section headers (onSurfaceVariant, 6.03:1 light / 6.10:1 dark, semantic headers) and an opaque palette menu surface. Widget test + screenshots 14, 17, 20. |
 | K-03 | Info | The IDE was seen building with the global 3.47.9 SDK | Owner: point the IDE's Flutter SDK path at `.fvm/flutter_sdk` |
 | K-04 | Issue | If the GitHub repo is public, `MASTER_INSTRUCTIONS.md` and `docs/INITIAL_ANALYSIS.md` restate parts of the brief (API table, starter JSON, wireframe descriptions), although the PDF itself is excluded | RESOLVED (D-26): repo is PRIVATE, scan clean, push approved after commit 1 (Prompt 10). |
-| R-01 | Regression risk | Adding breakpoints and tablet layouts (Phase 4b) touches the shared screen, cards and state | When implemented: retest all mobile rows (§2) |
+| R-01 | Regression risk | Adding breakpoints and tablet layouts (Phase 4b) touches the shared screen, cards and state | Retested: all mobile widget tests PASS (81 of 81); phone emulator rechecked (compact layout, Bangla, mark-all, empty) |
+| K-09 | Info | No iOS Simulator GUI app installed: iPad simulators run headless and cannot be rotated | iPad landscape covered by the Pixel Tablet AVD + widget tests at 1194×834 dp |
+| K-10 | Info | A local AVD `Pixel_Tablet_Notice` was created for testing | Owner may delete it (`avdmanager delete avd -n Pixel_Tablet_Notice`) |
 | R-02 | Regression risk | A K-01 colour change touches the theme | Retest theme rows in both modes |
 | R-03 | Regression risk | Moving `shared_preferences_provider` to `core/storage/` touched main, the theme controller and app_test | Retested: foundation tests 4 of 4 PASS; emulator boot OK |
-| R-04 | Note | The offline check runs before the mock delay, so offline loads fail immediately (no 5 s skeleton) | Observed on the device: the error appears at once after a reload offline; it reads as a clear result, not a flash. Kept (D-32). |
+| R-04 | Note | The offline check runs before the mock delay, so offline loads fail immediately (no 5 s skeleton) | Observed on the device: the error appears at once after a reload offline; it reads as a clear result, not a flash. APPROVED by owner (Prompt 14). |
 | R-05 | Regression check | `app_test.dart` moved to the shared helper with the real data chain | RETEST → PASS (3 of 3) |
-| K-08 | Note (minor) | Failure snackbars auto-hide after 6 s (D-38); a slow user could miss Retry. The notice stays unread, so opening it again retries. | Accepted; revisit if the owner prefers a persistent snackbar. |
+| K-08 | Note (minor) | Failure snackbars auto-hide after 6 s (D-38); a slow user could miss Retry. The notice stays unread, so opening it again retries. | APPROVED by owner (Prompt 14). |
 
 ## 5. Pending decisions & owner actions
 
 | Item | Ref | Owner action |
 |---|---|---|
 | Original ChatGPT prompts for the instruction files | `AI_USAGE_LOG.md` | Supply verbatim |
-| **Mobile UI design review** | Gate | **Ready now.** Review before the tablet layout. |
-| D-35 colour-role refinement of approved D-25 | D-35 | Confirm |
+| **Tablet milestone review** | Gate | **Ready now.** Review before optional features and submission work. |
 
 Resolved in Prompts 9–10 (no longer open): prebuilt SDK (D-24), small-text colour (D-25), tablet design (D-21), repo visibility and push (D-26).
 
-## 6. Next phase (after owner review): tablet layout (PO-01, D-19–D-22)
+## 6. Next phase (after owner review): optional features and submission
 
-Breakpoints in the design system (D-20); the medium layout (centred column) and the expanded layout (side panel + list) composing the existing shared widgets (`NoticeCard`, `NoticeFilterBar`, `NoticeFeed`, `BoardMessageView`, `NoticeListSkeleton`, `MarkAllReadButton`, `BoardMenu`); state preserved across resizes. Then retest all mobile rows (R-01). Later: README, recording, final audit.
+Optional O-01–O-03 (as the owner chooses), README completion (decisions, cuts, more time), final phone screenshot set + 30 s recording (S-06, S-07), final compliance audit (CLAUDE.md §12).
 Owner action (K-03): point the IDE's Flutter SDK at `.fvm/flutter_sdk`.
 
 ## 7. Last relevant change & next steps
 
+- **Prompt 14 (refinements + tablet):** D-35 / K-08 / offline behaviour approved; D-39 revised (Bangla 12 h with day period); card-shaped skeleton (D-42); armed debug indicator (D-43); chevron (D-44); faded-read contrast fix (D-45); empty state via the commented-out line and mark-all rollback verified on device; adaptive tablet layout (D-46) with breakpoints, medium column, expanded side panel; 14 new tests; device checks on phone resize/rotation, Pixel Tablet AVD, iPad simulators (D-47).
 - **Prompt 13 (mobile UI):** design system (palette roles, `AppColors`/`AppSizes`/`AppMotion`, component themes); shared widgets (notice card, filter bar + badge, feed with pull to refresh, skeleton, message views, retry snackbar, Mark all read, menu with debug section + K-07 fix); 26 new UI strings EN/BN (36 keys total, parity tested); 15 widget tests + shared test helper; emulator walkthrough with 22 screenshots; D-35–D-41.
 - **Prompt 12 (data layer):** commits `c99bbe3`, `5a0f235`.
-- **Next:** owner design review → tablet layout (§6).
+- **Next:** owner review of the tablet milestone → optional features and submission (§6).

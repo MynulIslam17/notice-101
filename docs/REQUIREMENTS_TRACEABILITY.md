@@ -2,7 +2,7 @@
 
 An internal development control set by the project owner. It is **not** a company deliverable.
 Source: `Assessment Brief.pdf`. Wording is quoted from the PDF. Statuses: NOT STARTED · IN PROGRESS · IMPLEMENTED — NOT VERIFIED · VERIFIED · BLOCKED · NON-COMPLIANT · OPTIONAL — OMITTED.
-Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 13; mobile UI milestone). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
+Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 14; refinements + tablet milestone). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
 
 ## Mandatory — functional, states, UI/UX, data
 
@@ -11,7 +11,7 @@ Columns *Files / Tests / Evidence* are filled in during implementation. Last upd
 | M-01 | "A small notice board on a single screen" / "There is no separate detail screen" | p.1 Goal; p.3 Must have | Mandatory | VERIFIED | One route; in-place expansion, no detail screen. Widget tests + emulator (docs/evidence/mobile_ui/03). |
 | M-02 | "Fetch notices through a repository from a mock API (the local JSON file, answered after 5sec delay)" | p.3 Must have | Mandatory | Controller → repository → Dio → mock adapter → `assets/data/notices.json` | VERIFIED | Repository→Dio→mock adapter; list appears after the 5 s load on the emulator (01→02); repository tests. |
 | M-03 | "Display skeleton placeholders. Keep the Mock API call enabled with a 5-second delay. Verify that skeleton loading remains visible during those 5 seconds." | p.2 Loading | Mandatory | Skeleton list (wireframe 4) while GET is pending (5 s) | VERIFIED | Skeleton on screen at ~2.5 s and ~3 s into real 5 s loads (01, cold start and reload); widget test: skeleton while loading, cards after. |
-| M-04 | "Comment out the Mock API response to trigger the empty state. Verify that the empty-state UI appears correctly." | p.2 Empty | Mandatory | Empty view "No notices yet…" when the list is empty | VERIFIED | Emulator via the debug switch "Return empty list" (10). It guards the same marked comment-out line; the literal comment-out was not run on the device. |
+| M-04 | "Comment out the Mock API response to trigger the empty state. Verify that the empty-state UI appears correctly." | p.2 Empty | Mandatory | Empty view "No notices yet…" when the list is empty | VERIFIED | Emulator: the literal comment-out of the marked line in `fake_notice_server.dart` → build → empty state (mobile 24), then restored. Also via the debug switch (10). |
 | M-05 | "Display error message with a Retry action. Turn off the internet connection to see this state. Verify that the error state appears and Retry works after reconnecting." | p.2 Error | Mandatory | Error view plus Retry. Offline triggers it. | VERIFIED | Emulator airplane mode → error state (11); reconnect + Retry → skeleton → list (12). Widget test with simulated offline. |
 | M-06 | "All three states (Loading, Empty, and Error) should be properly implemented and visually verified." | p.2 | Mandatory | VERIFIED | Loading/empty/error all shown on the emulator (01, 10, 11, 18). |
 | M-07 | "Unread is obvious without colour alone" | p.2 UI/UX | Mandatory | VERIFIED | "New" text label + bold title (not colour alone); widget test checks label + weight; 02. |
@@ -22,11 +22,11 @@ Columns *Files / Tests / Evidence* are filled in during implementation. Last upd
 | M-12 | "The Unread filter shows a friendly empty view ("You're all caught up")." | p.2 UI/UX | Mandatory | VERIFIED | "You're all caught up" under Unread after Mark all read (09); widget test. |
 | M-13 | "List with All / Unread filter chips and an unread count badge." | p.3 Must have | Mandatory | Two chips. Count on the Unread chip. | VERIFIED | All/Unread chips + count badge on the Unread chip (D-11) (02, 08); widget tests. |
 | M-14 | "Optimistic mark-as-read (on open) … with rollback if the mock save fails." | p.3 Must have | Mandatory | VERIFIED | See M-08/M-10. |
-| M-15 | "… and Mark all read, both with rollback if the mock save fails." | p.3 Must have | Mandatory | VERIFIED | Device: Mark all read success (09). Mark-all rollback + Retry verified by widget and controller tests, not on the device. |
+| M-15 | "… and Mark all read, both with rollback if the mock save fails." | p.3 Must have | Mandatory | VERIFIED | Device: Mark all read success (09); fail-next-save → optimistic → rollback + snackbar → Retry → all read, 12 stored (mobile 27–29). Widget + controller tests. |
 | M-16 | "Protect against double taps." | p.3 Must have | Mandatory | VERIFIED | Mark all read disabled while a save is in flight (04, D-30); widget + controller tests (one request per double tap). |
 | M-17 | "Read state survives an app restart (local storage)." / "Also save the read flags in local storage, so they survive an app restart." | p.3 Must have; p.4 | Mandatory | shared_preferences written after a successful save. The server re-seeds from it on start. | VERIFIED | Emulator: `am force-stop` + relaunch keeps reads (07); stored flags read back with `run-as` match. |
 | M-18 | "Keep the read flags in memory inside the mock API. After a successful read, the next GET returns the new state." | p.4 | Mandatory | VERIFIED | `fake_notice_server_test.dart`: next GET reflects reads; mutation-checked. |
-| M-19 | "Mock JSON with 12 notices in English and Bangla (category, time, read flag)." | p.3 Data; p.4 | Mandatory | 5 starter + 7 added records, same schema | VERIFIED | `notices_seed_test.dart`: 12 records, starter n_001–n_005 equal to the brief, exact field names. Visible rendering pending UI. |
+| M-19 | "Mock JSON with 12 notices in English and Bangla (category, time, read flag)." | p.3 Data; p.4 | Mandatory | 5 starter + 7 added records, same schema | VERIFIED | `notices_seed_test.dart`: 12 records, starter n_001–n_005 equal to the brief, exact field names. Rendered on phone and tablet in EN/BN. |
 | M-20 | "There are no random errors: a small debug switch makes the next load or save fail once" | p.3 Data | Mandatory | Debug menu: fail-next-load, fail-next-save. Each resets after one use. | VERIFIED | Debug menu (D-12): fail next load → error state (18); fail next save → rollback (05); each fails once. Widget + data tests. |
 | M-31 | Mock API contract table (4 calls, 200, shapes) | p.3 Mock API | Mandatory | See INITIAL_ANALYSIS §7 | VERIFIED | `fake_notice_server_test.dart`: 4 calls, 200, exact shapes, unread filter, `updated` count. |
 | M-32 | "All data is fictional." | p.4 | Mandatory | VERIFIED | All records fictional (no real people/data). |
@@ -55,7 +55,7 @@ Columns *Files / Tests / Evidence* are filled in during implementation. Last upd
 | S-03 | "code formatted" | VERIFIED (Phase 4) | `dart format --set-exit-if-changed`: 0 changed. Re-check at submission. |
 | S-04 | "README: how to run, key decisions, what you cut, and what you would do with more time." | p.3 | NOT STARTED | README is the template text |
 | S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | IN PROGRESS | `AI_USAGE_LOG.md` has Prompts 1–7. ChatGPT prompts for the instruction files are pending from the owner. README link pending. |
-| S-06 | "Screenshots of every screen on one phone" | p.3 | IN PROGRESS | Phone screenshots of every state captured (`docs/evidence/mobile_ui/`). Final submission set pending. |
+| S-06 | "Screenshots of every screen on one phone" | p.3 | IN PROGRESS | Phone screenshots of every state captured (`docs/evidence/mobile_ui/` 01–30); supplementary tablet set (`docs/evidence/tablet_ui/`). Final submission set pending. |
 | S-07 | "plus a 30-second screen recording." | p.3 | NOT STARTED | |
 
 ## Optional (Bonus)
@@ -78,4 +78,4 @@ Columns *Files / Tests / Evidence* are filled in during implementation. Last upd
 
 | ID | Goal | Source | Status |
 |---|---|---|---|
-| PO-01 | Adaptive layout: mobile follows the wireframes; a dedicated tablet layout (iPad / Android tablets) chosen by width; shared widgets, state and design system; portrait + landscape; EN/BN; light/dark; 48 dp targets; no overflow. Must keep M-01 (single screen) and M-08 (in-place expansion). | Owner, Prompt 8; `MASTER_INSTRUCTIONS.md` §11; D-19–D-22 | NOT STARTED (after mandatory mobile verification) |
+| PO-01 | Adaptive layout: mobile follows the wireframes; a dedicated tablet layout (iPad / Android tablets) chosen by width; shared widgets, state and design system; portrait + landscape; EN/BN; light/dark; 48 dp targets; no overflow. Must keep M-01 (single screen) and M-08 (in-place expansion). | Owner, Prompt 8; `MASTER_INSTRUCTIONS.md` §11; D-19–D-22 | VERIFIED (Prompt 14): breakpoints 600/840, medium + expanded layouts (D-46); 11 layout tests; phone live resize + rotation, Pixel Tablet AVD portrait/landscape, iPad 11"/13" portrait (D-47); EN/BN, light/dark; state kept. Pull to refresh, single-save rollback and Mark all read not repeated on a tablet device (shared widgets, covered by tests). |

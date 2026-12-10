@@ -332,3 +332,33 @@ Keep the tracker, decision log and AI usage log updated as usual. Avoid unrelate
 
 - **Resulting changes:** Design system (palette roles, colour/size/motion tokens, component themes, D-35); reusable presentation widgets connected to the existing controller (notice card, filter chips + badge, pull-to-refresh feed, skeleton, empty/error/caught-up views, retry snackbars, Mark all read, menu with debug switches + "Reload notices"); K-07 menu fix; 26 new EN/BN strings; shared widget-test helper; 15 board widget tests; 22 emulator screenshots in `docs/evidence/mobile_ui/`; D-35–D-41; matrix and tracker updated.
 - **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 67 of 67 (first run: 3 failures — two test mistakes and one real dark-mode chip contrast bug, all fixed); WCAG contrast table 24 of 24; emulator walkthrough: 5 s skeleton, in-place open + badge, optimistic state, fail-next-save rollback + Retry, force-stop restart persistence, Unread filter + caught up, empty, airplane-mode error + Retry after reconnect, fail-next-load, pull to refresh, EN/BN × light/dark, 130 % font; three visual bugs found on the device and fixed.
+
+## Prompt 14
+
+- **Date:** 2026-12-10
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Mobile UI review feedback, remaining manual checks, adaptive tablet layout milestone
+
+```text
+I've reviewed all 22 mobile UI screenshots and I'm happy with the overall design. Let's retain the current design without any major changes.
+
+D-35 is approved. For D-39, I'd prefer a natural Bangla 12-hour time format, consistent with our earlier decision. The six-second snackbar (K-08) and immediate offline error behaviour are also approved.
+
+A few minor refinements from my visual review:
+
+- Make the loading skeleton more consistent with the actual notice cards.
+- Ensure the debug menu clearly indicates when a failure switch is armed.
+- Consider a subtle expansion indicator if it improves usability without departing from the wireframes.
+- Recheck the contrast of faded read notices in both themes.
+
+Please complete the two remaining manual checks: Mark all read rollback and the actual comment-out method for the empty state.
+
+Continue with the approved adaptive tablet layout, using our existing shared components, state management and design system. Verify portrait, landscape, width breakpoints, both languages, both themes and state preservation when resizing.
+
+Follow our existing instructions, avoid repeating completed work, run regression tests and keep the tracker, decision log and AI usage log updated.
+
+Capture the tablet screenshots and stop after the verified tablet milestone for my review. We'll address the optional bonus features and final submission requirements next.
+```
+
+- **Resulting changes:** Bangla 12-hour time with day period (D-39 revised); card-shaped skeleton (D-42); armed debug indicator with a `changes` stream on the debug controls (D-43); card chevron (D-44); grey read icon replacing the low-contrast faded icon (D-45); adaptive layout: breakpoints and window size classes in the design system, medium centred column, expanded side panel with unread summary, shared widgets/controller (D-46); 14 new tests; 8 new phone and 21 tablet screenshots; D-35, K-08 and offline behaviour recorded as approved; D-47 test setup (local Pixel Tablet AVD).
+- **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 81 of 81 (first run of the new layout tests: 3 test mistakes, fixed); contrast recheck (faded light icon was 2.00:1, fixed to 4.87:1); on the phone emulator: empty state by commenting out the mock response line (then restored), mark-all rollback + Retry, armed indicator, live resize across both breakpoints and rotation with state kept; on the Pixel Tablet AVD: portrait/landscape, EN/BN, light/dark, skeleton, error + Retry, empty; iPad 11"/13" simulators in portrait (found and fixed a medium-layout header misalignment). Test-harness incidents recorded in the tracker (unreproduced extra card openings on the tablet; stray taps on the phone in landscape).
