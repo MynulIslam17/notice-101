@@ -3,12 +3,14 @@
     "title": "নোটিশ ১০১"
   },
   "notices": {
-    "title": "নোটিশ"
+    "title": "নোটিশ",
+    "mark_all_read": "সব পঠিত করুন"
   },
   "menu": {
     "tooltip": "সেটিংস",
     "language": "ভাষা",
-    "theme": "থিম"
+    "theme": "থিম",
+    "debug": "ডিবাগ"
   },
   "language": {
     "en": "English",
@@ -18,5 +20,43 @@
     "system": "সিস্টেম ডিফল্ট",
     "light": "লাইট",
     "dark": "ডার্ক"
+  },
+  "filter": {
+    "all": "সব",
+    "unread": "অপঠিত",
+    "unread_count": "{}টি অপঠিত"
+  },
+  "category": {
+    "classes": "ক্লাস",
+    "exams": "পরীক্ষা",
+    "general": "সাধারণ"
+  },
+  "notice": {
+    "new": "নতুন",
+    "open_hint": "নোটিশ খুলুন",
+    "close_hint": "নোটিশ বন্ধ করুন"
+  },
+  "states": {
+    "loading": "নোটিশ লোড হচ্ছে",
+    "empty_title": "এখনো কোনো নোটিশ নেই",
+    "empty_message": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "error_title": "নোটিশ লোড করা যায়নি",
+    "error_message": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    "caught_up_title": "সব নোটিশ পড়া হয়ে গেছে",
+    "caught_up_message": "এখন কোনো অপঠিত নোটিশ নেই।"
+  },
+  "actions": {
+    "retry": "আবার চেষ্টা করুন"
+  },
+  "feedback": {
+    "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "mark_all_failed": "সব পঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "refresh_failed": "নোটিশ রিফ্রেশ করা যায়নি"
+  },
+  "debug": {
+    "fail_next_load": "পরের লোড ব্যর্থ করুন",
+    "fail_next_save": "পরের সেভ ব্যর্থ করুন",
+    "return_empty": "খালি তালিকা দেখান",
+    "reload": "নোটিশ আবার লোড করুন"
   }
 }

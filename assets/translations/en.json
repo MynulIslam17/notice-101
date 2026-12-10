@@ -3,12 +3,14 @@
     "title": "Notice 101"
   },
   "notices": {
-    "title": "Notices"
+    "title": "Notices",
+    "mark_all_read": "Mark all read"
   },
   "menu": {
     "tooltip": "Settings",
     "language": "Language",
-    "theme": "Theme"
+    "theme": "Theme",
+    "debug": "Debug"
   },
   "language": {
     "en": "English",
@@ -18,5 +20,43 @@
     "system": "System default",
     "light": "Light",
     "dark": "Dark"
+  },
+  "filter": {
+    "all": "All",
+    "unread": "Unread",
+    "unread_count": "{} unread"
+  },
+  "category": {
+    "classes": "Classes",
+    "exams": "Exams",
+    "general": "General"
+  },
+  "notice": {
+    "new": "New",
+    "open_hint": "Open notice",
+    "close_hint": "Close notice"
+  },
+  "states": {
+    "loading": "Loading notices",
+    "empty_title": "No notices yet",
+    "empty_message": "New notices from your school show up here",
+    "error_title": "Couldn't load notices",
+    "error_message": "Check your connection and try again.",
+    "caught_up_title": "You're all caught up",
+    "caught_up_message": "No unread notices right now."
+  },
+  "actions": {
+    "retry": "Retry"
+  },
+  "feedback": {
+    "mark_read_failed": "Couldn't mark as read",
+    "mark_all_failed": "Couldn't mark all as read",
+    "refresh_failed": "Couldn't refresh notices"
+  },
+  "debug": {
+    "fail_next_load": "Fail next load",
+    "fail_next_save": "Fail next save",
+    "return_empty": "Return empty list",
+    "reload": "Reload notices"
   }
 }
