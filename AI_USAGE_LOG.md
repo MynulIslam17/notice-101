@@ -307,3 +307,28 @@ Use concise, meaningful commit messages. Let me review the completed and verifie
 
 - **Resulting changes:** Moved the SharedPreferences provider to `core/storage/`; added `core/errors/` and `core/network/`; added the notices domain, data layer (12 approved notices, mock API, fail-once debug flags, empty response, offline handling, persisted read state) and board controller/state; added 49 tests (52 total); documented MASTER §11 *Approved Project Structure* + a CLAUDE.md reference; decisions D-30–D-34; updated the matrix and tracker.
 - **Verification performed:** codegen; `flutter analyze` (no issues after one doc-comment fix); `dart format`; `flutter test` 52 of 52 (after fixing one test-counting bug); mutation checks of the retry and persistence tests; emulator boot with a clean run log and logcat.
+
+## Prompt 13
+
+- **Date:** 2026-12-09
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Data layer approved; Phase 4 mobile UI milestone
+
+```text
+The data layer and controller look good. Let's move on to Phase 4 and build the mobile UI.
+
+Follow the assessment wireframes and our approved design guidelines. I want the app to look polished, modern and professional, with consistent spacing, typography, colours and smooth interactions.
+
+Connect the UI to the existing controller and verify all required interactions, including in-place expansion, unread count, filtering, optimistic updates, rollback, Retry and pull-to-refresh.
+
+Pay particular attention to the loading skeleton, empty states, error states and the settings menu contrast issue (K-07). Verify offline recovery, deterministic failures and read-state persistence through an actual app restart.
+
+Keep the UI components reusable so we can use them for the approved adaptive iPad layout later. Follow our existing theme, localization and accessibility rules.
+
+Run the relevant automated tests and manually verify the mobile UI on the emulator in both languages and themes. Capture screenshots of the implemented states for my review.
+
+Keep the tracker, decision log and AI usage log updated as usual. Avoid unrelated changes and stop after the verified mobile UI milestone so I can review the design before we proceed to the tablet layout.
+```
+
+- **Resulting changes:** Design system (palette roles, colour/size/motion tokens, component themes, D-35); reusable presentation widgets connected to the existing controller (notice card, filter chips + badge, pull-to-refresh feed, skeleton, empty/error/caught-up views, retry snackbars, Mark all read, menu with debug switches + "Reload notices"); K-07 menu fix; 26 new EN/BN strings; shared widget-test helper; 15 board widget tests; 22 emulator screenshots in `docs/evidence/mobile_ui/`; D-35–D-41; matrix and tracker updated.
+- **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 67 of 67 (first run: 3 failures — two test mistakes and one real dark-mode chip contrast bug, all fixed); WCAG contrast table 24 of 24; emulator walkthrough: 5 s skeleton, in-place open + badge, optimistic state, fail-next-save rollback + Retry, force-stop restart persistence, Unread filter + caught up, empty, airplane-mode error + Retry after reconnect, fail-next-load, pull to refresh, EN/BN × light/dark, 130 % font; three visual bugs found on the device and fixed.
