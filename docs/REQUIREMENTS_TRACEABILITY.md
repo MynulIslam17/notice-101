@@ -2,7 +2,7 @@
 
 An internal development control set by the project owner. It is **not** a company deliverable.
 Source: `Assessment Brief.pdf`. Wording is quoted from the PDF. Statuses: NOT STARTED · IN PROGRESS · IMPLEMENTED — NOT VERIFIED · VERIFIED · BLOCKED · NON-COMPLIANT · OPTIONAL — OMITTED.
-Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 14; refinements + tablet milestone). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
+Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 15; optional features). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
 
 ## Mandatory — functional, states, UI/UX, data
 
@@ -62,9 +62,9 @@ Columns *Files / Tests / Evidence* are filled in during implementation. Last upd
 
 | ID | Wording | Ref | Status |
 |---|---|---|---|
-| O-01 | "Category filter chips." | p.3 Bonus (also drawn on p.1) | NOT STARTED (Phase 6 candidate) |
-| O-02 | "Swipe to mark read or unread with undo." | p.3 Bonus | NOT STARTED |
-| O-03 | "Show an attachment chip when a notice has a link." | p.3 Bonus | NOT STARTED (would extend the schema, needs approval) |
+| O-01 | "Category filter chips." | p.3 Bonus (also drawn on p.1) | VERIFIED (optional, Prompt 15): D-49; controller + widget tests; phone + tablet devices (bonus 01–03, 11) |
+| O-02 | "Swipe to mark read or unread with undo." | p.3 Bonus | VERIFIED (optional, Prompt 15): D-48, D-51; adds `POST /notices/{id}/unread` (owner review requested); tests + phone/tablet devices, restart persistence (bonus 04–07, 12, 14) |
+| O-03 | "Show an attachment chip when a notice has a link." | p.3 Bonus | VERIFIED (optional, Prompt 15): D-50; links detected in notice text, so the schema is unchanged; links only in added notices n_006/n_009/n_011; tests + devices (bonus 08–09, 12–13) |
 
 ## Suggested guidance
 

@@ -362,3 +362,22 @@ Capture the tablet screenshots and stop after the verified tablet milestone for 
 
 - **Resulting changes:** Bangla 12-hour time with day period (D-39 revised); card-shaped skeleton (D-42); armed debug indicator with a `changes` stream on the debug controls (D-43); card chevron (D-44); grey read icon replacing the low-contrast faded icon (D-45); adaptive layout: breakpoints and window size classes in the design system, medium centred column, expanded side panel with unread summary, shared widgets/controller (D-46); 14 new tests; 8 new phone and 21 tablet screenshots; D-35, K-08 and offline behaviour recorded as approved; D-47 test setup (local Pixel Tablet AVD).
 - **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 81 of 81 (first run of the new layout tests: 3 test mistakes, fixed); contrast recheck (faded light icon was 2.00:1, fixed to 4.87:1); on the phone emulator: empty state by commenting out the mock response line (then restored), mark-all rollback + Retry, armed indicator, live resize across both breakpoints and rotation with state kept; on the Pixel Tablet AVD: portrait/landscape, EN/BN, light/dark, skeleton, error + Retry, empty; iPad 11"/13" simulators in portrait (found and fixed a medium-layout header misalignment). Test-harness incidents recorded in the tracker (unreproduced extra card openings on the tablet; stray taps on the phone in landscape).
+
+## Prompt 15
+
+- **Date:** 2026-12-10
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Optional features O-01–O-03, tracker cleanup, fresh clone check in the final checklist
+
+```text
+The tablet layout looks good. Let's move on to the three optional features: category filters, swipe to mark read/unread with Undo, and attachment chips.
+
+Make sure they work well on both mobile and tablet without breaking the existing features. Follow our current architecture and development guidelines.
+
+Also clean up the outdated tracker statuses, add the missing commit IDs, and keep the tablet glitch, SDK configuration issue and outstanding tests recorded. Add a fresh clone test to the final verification checklist.
+
+Test the new features, check for regressions, update the docs and push the changes. Let me review everything before we start the submission process.
+```
+
+- **Resulting changes:** Category filter chips in the wireframe chip row (D-49); swipe to mark read/unread with Undo and a new mock endpoint `POST /notices/{id}/unread` (D-48, D-51); attachment chips from links in notice text, links added to three added notices (D-50); 13 new EN/BN strings; 24 new tests; 14 device screenshots in `docs/evidence/bonus_features/`; tracker restructured (outdated statuses fixed, commit history, outstanding tests, final checklist with a fresh clone test, SDK issue K-03 and emulator-input finding K-11 kept open); matrix O-01–O-03.
+- **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 105 of 105 (all earlier tests unchanged); phone emulator: chips, combined filters, swipe read/unread, Undo, attachment chip + "Link copied", Bangla, restart persistence of a swiped-unread notice, no Flutter errors in logcat; tablet emulator: side-panel chips, swipe, attachment chips, dark mode. Found that the emulator windows receive real host touch input (`getevent`), which explains the earlier tablet glitch; contaminated captures were deleted. A held adb swipe did not toggle (adb artefact suspected; widget test with a held slow drag passes).
