@@ -55,8 +55,8 @@
       "category": "exams",
       "title_en": "Exam routine published",
       "title_bn": "পরীক্ষার রুটিন প্রকাশিত",
-      "body_en": "The half-yearly exam routine is now available. Check the date for each subject.",
-      "body_bn": "অর্ধবার্ষিক পরীক্ষার রুটিন এখন পাওয়া যাচ্ছে। প্রতিটি বিষয়ের তারিখ দেখে নিন।",
+      "body_en": "The half-yearly exam routine is now available. Check the date for each subject. https://school.example/files/exam-routine.pdf",
+      "body_bn": "অর্ধবার্ষিক পরীক্ষার রুটিন এখন পাওয়া যাচ্ছে। প্রতিটি বিষয়ের তারিখ দেখে নিন। https://school.example/files/exam-routine.pdf",
       "published_at": "08:30:00",
       "is_read": false
     },
@@ -85,8 +85,8 @@
       "category": "exams",
       "title_en": "Exam results published",
       "title_bn": "পরীক্ষার ফলাফল প্রকাশিত",
-      "body_en": "Results for Model Test 1 are now available in your profile.",
-      "body_bn": "মডেল টেস্ট ১-এর ফলাফল এখন আপনার প্রোফাইলে পাওয়া যাচ্ছে।",
+      "body_en": "Results for Model Test 1 are now available in your profile. https://school.example/results/model-test-1",
+      "body_bn": "মডেল টেস্ট ১-এর ফলাফল এখন আপনার প্রোফাইলে পাওয়া যাচ্ছে। https://school.example/results/model-test-1",
       "published_at": "13:45:00",
       "is_read": false
     },
@@ -105,8 +105,8 @@
       "category": "general",
       "title_en": "Study materials uploaded",
       "title_bn": "পাঠ্য উপকরণ আপলোড করা হয়েছে",
-      "body_en": "New practice sheets for Chapter 3 are now available.",
-      "body_bn": "অধ্যায় ৩-এর নতুন অনুশীলনী শিট এখন পাওয়া যাচ্ছে।",
+      "body_en": "New practice sheets for Chapter 3 are now available. https://school.example/files/chapter-3-practice.pdf",
+      "body_bn": "অধ্যায় ৩-এর নতুন অনুশীলনী শিট এখন পাওয়া যাচ্ছে। https://school.example/files/chapter-3-practice.pdf",
       "published_at": "15:10:00",
       "is_read": false
     },

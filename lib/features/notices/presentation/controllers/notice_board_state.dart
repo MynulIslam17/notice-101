@@ -18,12 +18,20 @@ abstract class NoticeBoardState with _$NoticeBoardState {
     required List<Notice> notices,
     @Default(NoticeFilter.all) NoticeFilter filter,
 
+    /// Category filter chip (bonus O-01); null shows every category. Combines
+    /// with [filter].
+    NoticeCategory? category,
+
     /// Cards currently opened in place.
     @Default(<String>{}) Set<String> expandedIds,
 
     /// Notices whose optimistic "read" is not confirmed yet. Guards against
     /// double taps and is re-applied over refreshed data.
     @Default(<String>{}) Set<String> pendingIds,
+
+    /// Notices whose optimistic "unread" (swipe, O-02) is not confirmed yet.
+    /// Re-applied over refreshed data like [pendingIds].
+    @Default(<String>{}) Set<String> pendingUnreadIds,
 
     /// A "Mark all read" request is in flight.
     @Default(false) bool markAllInFlight,
@@ -37,19 +45,25 @@ abstract class NoticeBoardState with _$NoticeBoardState {
   /// The unread count badge.
   int get unreadCount => notices.where((notice) => !notice.isRead).length;
 
-  /// The notices the current filter shows.
-  List<Notice> get visibleNotices => switch (filter) {
-    NoticeFilter.all => notices,
-    NoticeFilter.unread =>
-      notices
-          .where(
-            (notice) => !notice.isRead || keepVisibleIds.contains(notice.id),
-          )
-          .toList(),
-  };
+  /// The notices the current filters show.
+  List<Notice> get visibleNotices => [
+    for (final notice in notices)
+      if ((category == null || notice.category == category) &&
+          (filter == NoticeFilter.all ||
+              !notice.isRead ||
+              keepVisibleIds.contains(notice.id)))
+        notice,
+  ];
+
+  /// A read or unread save for [id] is in flight (double-tap guard).
+  bool isSaving(String id) =>
+      pendingIds.contains(id) || pendingUnreadIds.contains(id);
 
   /// "Mark all read" is available when something is unread and no other save
   /// is in flight (D-30).
   bool get canMarkAllAsRead =>
-      unreadCount > 0 && !markAllInFlight && pendingIds.isEmpty;
+      unreadCount > 0 &&
+      !markAllInFlight &&
+      pendingIds.isEmpty &&
+      pendingUnreadIds.isEmpty;
 }

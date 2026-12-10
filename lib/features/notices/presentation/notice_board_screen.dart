@@ -196,6 +196,8 @@ class _BoardMain extends ConsumerWidget {
                 filter: state.filter,
                 unreadCount: state.unreadCount,
                 onChanged: controller.setFilter,
+                category: state.category,
+                onCategoryChanged: controller.setCategory,
               ),
             ),
           Expanded(

@@ -2,21 +2,39 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_theme.dart';
+import '../../domain/entities/notice.dart';
 import '../controllers/notice_board_state.dart';
 
 /// The All / Unread chips with the unread count badge on the Unread chip
-/// (brief p.3; badge placement D-11).
+/// (brief p.3; badge placement D-11), followed by the category chips in the
+/// same row (bonus O-01, wireframe 1: "All · Unread · Exams · Classes").
 class NoticeFilterBar extends StatelessWidget {
   const NoticeFilterBar({
     super.key,
     required this.filter,
     required this.unreadCount,
     required this.onChanged,
+    this.category,
+    this.onCategoryChanged,
   });
 
   final NoticeFilter filter;
   final int unreadCount;
   final ValueChanged<NoticeFilter> onChanged;
+
+  /// The selected category chip, if any (O-01).
+  final NoticeCategory? category;
+
+  /// Called with the tapped category; tapping the selected one clears it.
+  /// Without it, no category chips are shown.
+  final ValueChanged<NoticeCategory>? onCategoryChanged;
+
+  /// Wireframe order, then the remaining category.
+  static const categoryOrder = [
+    NoticeCategory.exams,
+    NoticeCategory.classes,
+    NoticeCategory.general,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +65,14 @@ class NoticeFilterBar extends StatelessWidget {
           selected: filter == NoticeFilter.unread,
           onSelected: (_) => onChanged(NoticeFilter.unread),
         ),
+        if (onCategoryChanged case final onCategory?)
+          for (final item in categoryOrder)
+            ChoiceChip(
+              label: Text(context.tr('category.${item.name}')),
+              selected: category == item,
+              tooltip: context.tr('filter.category_tooltip'),
+              onSelected: (_) => onCategory(item),
+            ),
       ],
     );
   }

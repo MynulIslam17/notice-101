@@ -31,6 +31,14 @@ class BoardMessageView extends StatelessWidget {
       isError = false,
       onRetry = null;
 
+  /// A category chip (O-01) with no notices in it.
+  const BoardMessageView.categoryEmpty({super.key})
+    : icon = Icons.filter_alt_off_rounded,
+      titleKey = 'states.category_empty_title',
+      messageKey = 'states.category_empty_message',
+      isError = false,
+      onRetry = null;
+
   /// Wireframe 6: a friendly message with Retry, never the raw error.
   const BoardMessageView.error({super.key, required VoidCallback this.onRetry})
     : icon = Icons.warning_amber_rounded,

@@ -133,6 +133,7 @@ class AppSizes extends ThemeExtension<AppSizes> {
     this.stateTextMaxWidth = 320,
     this.skeletonLine = 12,
     this.badgeMinWidth = 20,
+    this.metaGlyph = 14,
     this.mediumContentMaxWidth = 720,
     this.listMaxWidth = 760,
     this.sidePanelWidth = 300,
@@ -145,6 +146,9 @@ class AppSizes extends ThemeExtension<AppSizes> {
   final double stateTextMaxWidth;
   final double skeletonLine;
   final double badgeMinWidth;
+
+  /// Small icons inside a card's meta line (attachment hint).
+  final double metaGlyph;
 
   /// Medium windows: the mobile layout in a centred column (D-21).
   final double mediumContentMaxWidth;

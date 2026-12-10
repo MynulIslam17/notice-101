@@ -43,9 +43,9 @@ class NoticeBoardController extends _$NoticeBoardController {
       _emit(
         current.copyWith(
           notices: _withRead(
-            _newestFirst(fresh),
-            current.pendingIds,
-            isRead: true,
+            _withRead(_newestFirst(fresh), current.pendingIds, isRead: true),
+            current.pendingUnreadIds,
+            isRead: false,
           ),
           keepVisibleIds: const {},
         ),
@@ -60,6 +60,14 @@ class NoticeBoardController extends _$NoticeBoardController {
     final current = state.value;
     if (current == null || current.filter == filter) return;
     _emit(current.copyWith(filter: filter, keepVisibleIds: const {}));
+  }
+
+  /// Selects a category chip (O-01); null or the selected one clears it.
+  void setCategory(NoticeCategory? category) {
+    final current = state.value;
+    if (current == null) return;
+    final next = current.category == category ? null : category;
+    _emit(current.copyWith(category: next, keepVisibleIds: const {}));
   }
 
   /// Opens or closes a notice in place. Opening an unread notice marks it
@@ -78,12 +86,16 @@ class NoticeBoardController extends _$NoticeBoardController {
   }
 
   /// Optimistically marks one notice read, rolling back if the save fails.
-  /// Also used by the snackbar's Retry.
-  Future<AppFailure?> markAsRead(String id) async {
+  /// Also used by the snackbar's Retry and by swipe / Undo (O-02).
+  ///
+  /// [keepVisible]: under the Unread filter the notice stays on screen while
+  /// it is read (D-13). A swipe passes false, so the notice leaves the Unread
+  /// list like a dismissed item; Undo brings it back.
+  Future<AppFailure?> markAsRead(String id, {bool keepVisible = true}) async {
     final current = state.value;
     if (current == null) return null;
     final notice = _find(current, id);
-    if (notice == null || notice.isRead || current.pendingIds.contains(id)) {
+    if (notice == null || notice.isRead || current.isSaving(id)) {
       return null; // Already read, unknown, or a double tap.
     }
 
@@ -91,7 +103,7 @@ class NoticeBoardController extends _$NoticeBoardController {
       current.copyWith(
         notices: _withRead(current.notices, {id}, isRead: true),
         pendingIds: {...current.pendingIds, id},
-        keepVisibleIds: current.filter == NoticeFilter.unread
+        keepVisibleIds: keepVisible && current.filter == NoticeFilter.unread
             ? {...current.keepVisibleIds, id}
             : current.keepVisibleIds,
       ),
@@ -113,6 +125,47 @@ class NoticeBoardController extends _$NoticeBoardController {
           pendingIds: {...latest.pendingIds}..remove(id),
           expandedIds: {...latest.expandedIds}..remove(id),
           keepVisibleIds: {...latest.keepVisibleIds}..remove(id),
+        ),
+      );
+      return failure;
+    }
+  }
+
+  /// Optimistically marks one notice unread (swipe / Undo, O-02), rolling
+  /// back if the save fails. The notice closes: an open notice is a read one.
+  Future<AppFailure?> markAsUnread(String id) async {
+    final current = state.value;
+    if (current == null || current.markAllInFlight) return null;
+    final notice = _find(current, id);
+    if (notice == null || !notice.isRead || current.isSaving(id)) {
+      return null; // Already unread, unknown, or a double swipe.
+    }
+
+    _emit(
+      current.copyWith(
+        notices: _withRead(current.notices, {id}, isRead: false),
+        pendingUnreadIds: {...current.pendingUnreadIds, id},
+        expandedIds: {...current.expandedIds}..remove(id),
+      ),
+    );
+
+    try {
+      await _repository.markAsUnread(id);
+      if (!ref.mounted) return null;
+      final latest = state.requireValue;
+      _emit(
+        latest.copyWith(
+          pendingUnreadIds: {...latest.pendingUnreadIds}..remove(id),
+        ),
+      );
+      return null;
+    } on AppFailure catch (failure) {
+      if (!ref.mounted) return failure;
+      final latest = state.requireValue;
+      _emit(
+        latest.copyWith(
+          notices: _withRead(latest.notices, {id}, isRead: true),
+          pendingUnreadIds: {...latest.pendingUnreadIds}..remove(id),
         ),
       );
       return failure;

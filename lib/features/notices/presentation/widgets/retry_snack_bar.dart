@@ -26,6 +26,28 @@ void showRetrySnackBar(
     );
 }
 
+/// Confirms a swipe (O-02) with an Undo action. Replaces any snackbar
+/// already showing.
+void showUndoSnackBar(
+  BuildContext context, {
+  required String messageKey,
+  required VoidCallback onUndo,
+}) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(context.tr(messageKey)),
+        duration: AppMotion.snackBar,
+        persist: false,
+        action: SnackBarAction(
+          label: context.tr('actions.undo'),
+          onPressed: onUndo,
+        ),
+      ),
+    );
+}
+
 /// Runs a save whose rollback the controller already handles. On failure,
 /// offers Retry, which runs [retry] (default: the same save) again, as often
 /// as needed.

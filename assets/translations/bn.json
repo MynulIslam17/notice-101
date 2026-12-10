@@ -24,7 +24,8 @@
   "filter": {
     "all": "সব",
     "unread": "অপঠিত",
-    "unread_count": "{}টি অপঠিত"
+    "unread_count": "{}টি অপঠিত",
+    "category_tooltip": "বিভাগ অনুযায়ী দেখুন"
   },
   "category": {
     "classes": "ক্লাস",
@@ -34,7 +35,10 @@
   "notice": {
     "new": "নতুন",
     "open_hint": "নোটিশ খুলুন",
-    "close_hint": "নোটিশ বন্ধ করুন"
+    "close_hint": "নোটিশ বন্ধ করুন",
+    "has_attachment": "সংযুক্তি আছে",
+    "attachment": "সংযুক্তি: {}",
+    "attachment_hint": "লিংক কপি করে"
   },
   "states": {
     "loading": "নোটিশ লোড হচ্ছে",
@@ -43,15 +47,22 @@
     "error_title": "নোটিশ লোড করা যায়নি",
     "error_message": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
     "caught_up_title": "সব নোটিশ পড়া হয়ে গেছে",
-    "caught_up_message": "এখন কোনো অপঠিত নোটিশ নেই।"
+    "caught_up_message": "এখন কোনো অপঠিত নোটিশ নেই।",
+    "category_empty_title": "এই বিভাগে কিছু নেই",
+    "category_empty_message": "অন্য বিভাগ বেছে নিন বা সব নোটিশ দেখুন।"
   },
   "actions": {
-    "retry": "আবার চেষ্টা করুন"
+    "retry": "আবার চেষ্টা করুন",
+    "undo": "পূর্বাবস্থায় ফেরান"
   },
   "feedback": {
     "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
     "mark_all_failed": "সব পঠিত হিসেবে চিহ্নিত করা যায়নি",
-    "refresh_failed": "নোটিশ রিফ্রেশ করা যায়নি"
+    "refresh_failed": "নোটিশ রিফ্রেশ করা যায়নি",
+    "marked_read": "পঠিত হিসেবে চিহ্নিত",
+    "marked_unread": "অপঠিত হিসেবে চিহ্নিত",
+    "mark_unread_failed": "অপঠিত করা যায়নি",
+    "link_copied": "লিংক কপি হয়েছে"
   },
   "debug": {
     "fail_next_load": "পরের লোড ব্যর্থ করুন",
@@ -75,5 +86,9 @@
   "panel": {
     "unread_summary": "অপঠিত নোটিশ",
     "all_read": "কোনো অপঠিত নোটিশ নেই"
+  },
+  "swipe": {
+    "mark_read": "পঠিত করুন",
+    "mark_unread": "অপঠিত করুন"
   }
 }

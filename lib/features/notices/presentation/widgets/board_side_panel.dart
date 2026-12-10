@@ -24,6 +24,7 @@ class BoardSidePanel extends ConsumerWidget {
     final theme = Theme.of(context);
     final state = content;
     final hasNotices = state != null && state.notices.isNotEmpty;
+    final controller = ref.read(noticeBoardControllerProvider.notifier);
 
     return SingleChildScrollView(
       padding: EdgeInsets.all(spacing.xl),
@@ -51,9 +52,9 @@ class BoardSidePanel extends ConsumerWidget {
             NoticeFilterBar(
               filter: state.filter,
               unreadCount: state.unreadCount,
-              onChanged: ref
-                  .read(noticeBoardControllerProvider.notifier)
-                  .setFilter,
+              onChanged: controller.setFilter,
+              category: state.category,
+              onCategoryChanged: controller.setCategory,
             ),
             SizedBox(height: spacing.md),
             const MarkAllReadButton(withIcon: true),

@@ -43,6 +43,18 @@ class NoticeRepositoryImpl implements NoticeRepository {
   }
 
   @override
+  Future<void> markAsUnread(String id) {
+    return _guard(() async {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/notices/${Uri.encodeComponent(id)}/unread',
+      );
+      if (response.data?['is_read'] != false) {
+        throw UnexpectedFailure(response.data);
+      }
+    });
+  }
+
+  @override
   Future<int> markAllAsRead() {
     return _guard(() async {
       final response = await _dio.post<Map<String, dynamic>>(

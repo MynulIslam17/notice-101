@@ -14,6 +14,10 @@ abstract interface class NoticeRepository {
   /// Marks one notice as read (`POST /notices/{id}/read`).
   Future<void> markAsRead(String id);
 
+  /// Marks one notice as unread (`POST /notices/{id}/unread`). An addition
+  /// to the brief's API for the swipe bonus (O-02, D-48).
+  Future<void> markAsUnread(String id);
+
   /// Marks every notice as read and returns how many changed
   /// (`POST /notices/read-all`).
   Future<int> markAllAsRead();

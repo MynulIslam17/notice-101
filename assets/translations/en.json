@@ -24,7 +24,8 @@
   "filter": {
     "all": "All",
     "unread": "Unread",
-    "unread_count": "{} unread"
+    "unread_count": "{} unread",
+    "category_tooltip": "Filter by category"
   },
   "category": {
     "classes": "Classes",
@@ -34,7 +35,10 @@
   "notice": {
     "new": "New",
     "open_hint": "Open notice",
-    "close_hint": "Close notice"
+    "close_hint": "Close notice",
+    "has_attachment": "Has an attachment",
+    "attachment": "Attachment: {}",
+    "attachment_hint": "Copies the link"
   },
   "states": {
     "loading": "Loading notices",
@@ -43,15 +47,22 @@
     "error_title": "Couldn't load notices",
     "error_message": "Check your connection and try again.",
     "caught_up_title": "You're all caught up",
-    "caught_up_message": "No unread notices right now."
+    "caught_up_message": "No unread notices right now.",
+    "category_empty_title": "Nothing in this category",
+    "category_empty_message": "Try another category or show all notices."
   },
   "actions": {
-    "retry": "Retry"
+    "retry": "Retry",
+    "undo": "Undo"
   },
   "feedback": {
     "mark_read_failed": "Couldn't mark as read",
     "mark_all_failed": "Couldn't mark all as read",
-    "refresh_failed": "Couldn't refresh notices"
+    "refresh_failed": "Couldn't refresh notices",
+    "marked_read": "Marked as read",
+    "marked_unread": "Marked as unread",
+    "mark_unread_failed": "Couldn't mark as unread",
+    "link_copied": "Link copied"
   },
   "debug": {
     "fail_next_load": "Fail next load",
@@ -75,5 +86,9 @@
   "panel": {
     "unread_summary": "unread notices",
     "all_read": "Nothing unread"
+  },
+  "swipe": {
+    "mark_read": "Mark as read",
+    "mark_unread": "Mark as unread"
   }
 }

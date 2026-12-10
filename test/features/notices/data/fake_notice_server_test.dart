@@ -169,6 +169,31 @@ void main() {
     final unread = await failing.handle('GET', _uri('/notices?filter=unread'));
     expect(noticesOf(unread).map((n) => n['id']), contains('n_001'));
   });
+  test('POST /notices/{id}/unread → 200 {id, is_read: false}; next GET and '
+      'a restart reflect it (swipe bonus, D-48)', () async {
+    final response = await server.handle('POST', _uri('/notices/n_002/unread'));
+    expect(response.statusCode, 200);
+    expect(response.body, {'id': 'n_002', 'is_read': false});
+
+    final unread = await server.handle('GET', _uri('/notices?filter=unread'));
+    expect(noticesOf(unread).map((n) => n['id']), contains('n_002'));
+    final restarted = await newServer().handle(
+      'GET',
+      _uri('/notices?filter=unread'),
+    );
+    expect(noticesOf(restarted).map((n) => n['id']), contains('n_002'));
+  });
+
+  test('fail next save also applies to /unread', () async {
+    server.failNextSave = true;
+    final failed = await server.handle('POST', _uri('/notices/n_002/unread'));
+    expect(failed.statusCode, 503);
+    final all = await server.handle('GET', _uri('/notices'));
+    expect(
+      noticesOf(all).firstWhere((n) => n['id'] == 'n_002')['is_read'],
+      isTrue,
+    );
+  });
 }
 
 class _FailingStore extends ReadStateStore {

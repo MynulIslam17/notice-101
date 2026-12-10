@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../domain/entities/notice.dart';
+import '../../domain/entities/notice_link.dart';
 import '../notice_time_format.dart';
+import 'attachment_chip.dart';
 
 /// One notice. Tapping it expands it in place to show the full text; there is
 /// no detail screen (brief p.2, p.3).
@@ -35,7 +37,8 @@ class NoticeCard extends StatelessWidget {
     final isFaded = notice.isRead && !isExpanded;
 
     final title = isBangla ? notice.titleBn : notice.titleEn;
-    final body = isBangla ? notice.bodyBn : notice.bodyEn;
+    final link = notice.link;
+    final body = bodyWithoutLinks(isBangla ? notice.bodyBn : notice.bodyEn);
     final meta =
         '${formatNoticeTime(context, notice.publishedAt)} · '
         '${context.tr('category.${notice.category.name}')}';
@@ -82,7 +85,26 @@ class NoticeCard extends StatelessWidget {
                             child: Text(title),
                           ),
                           SizedBox(height: spacing.xs),
-                          Text(meta, style: textTheme.bodySmall),
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(meta, style: textTheme.bodySmall),
+                              ),
+                              // Scannable hint that the notice has an
+                              // attachment (O-03).
+                              if (link != null) ...[
+                                SizedBox(width: spacing.xs),
+                                Semantics(
+                                  label: context.tr('notice.has_attachment'),
+                                  child: Icon(
+                                    Icons.attach_file_rounded,
+                                    size: sizes.metaGlyph,
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
                         ],
                       ),
                     ),
@@ -123,11 +145,20 @@ class NoticeCard extends StatelessWidget {
                             top: spacing.md,
                             start: sizes.categoryIcon + spacing.md,
                           ),
-                          child: Text(
-                            body,
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: scheme.onSurface,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                body,
+                                style: textTheme.bodyMedium?.copyWith(
+                                  color: scheme.onSurface,
+                                ),
+                              ),
+                              if (link != null) ...[
+                                SizedBox(height: spacing.md),
+                                AttachmentChip(link: link),
+                              ],
+                            ],
                           ),
                         )
                       : const SizedBox.shrink(),

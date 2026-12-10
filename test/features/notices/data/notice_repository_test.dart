@@ -192,6 +192,10 @@ void main() {
       ),
     );
   });
+  test('markAsUnread updates later fetches (D-48)', () async {
+    await data.repository.markAsUnread('n_002');
+    expect(await unreadIds(data), contains('n_002'));
+  });
 }
 
 class _FailingStore extends ReadStateStore {

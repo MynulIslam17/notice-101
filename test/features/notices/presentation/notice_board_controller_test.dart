@@ -8,9 +8,14 @@ import 'package:notice_101/features/notices/domain/repositories/notice_repositor
 import 'package:notice_101/features/notices/presentation/controllers/notice_board_controller.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notice_board_state.dart';
 
-Notice _notice(String id, {required bool isRead, int hour = 9}) => Notice(
+Notice _notice(
+  String id, {
+  required bool isRead,
+  int hour = 9,
+  NoticeCategory category = NoticeCategory.general,
+}) => Notice(
   id: id,
-  category: NoticeCategory.general,
+  category: category,
   titleEn: 'Title $id',
   titleBn: 'শিরোনাম $id',
   bodyEn: 'Body $id',
@@ -30,6 +35,7 @@ class _FakeRepository implements NoticeRepository {
   int fetchCalls = 0;
   int markAsReadCalls = 0;
   int markAllCalls = 0;
+  int markAsUnreadCalls = 0;
 
   @override
   Future<List<Notice>> fetchNotices({bool unreadOnly = false}) async {
@@ -50,6 +56,16 @@ class _FakeRepository implements NoticeRepository {
     _throwIfFailing();
     notices = [
       for (final n in notices) n.id == id ? n.copyWith(isRead: true) : n,
+    ];
+  }
+
+  @override
+  Future<void> markAsUnread(String id) async {
+    markAsUnreadCalls++;
+    await gate?.future;
+    _throwIfFailing();
+    notices = [
+      for (final n in notices) n.id == id ? n.copyWith(isRead: false) : n,
     ];
   }
 
@@ -76,9 +92,9 @@ void main() {
 
   setUp(() {
     repository = _FakeRepository([
-      _notice('a', isRead: false, hour: 8),
-      _notice('b', isRead: true, hour: 10),
-      _notice('c', isRead: false, hour: 12),
+      _notice('a', isRead: false, hour: 8, category: NoticeCategory.exams),
+      _notice('b', isRead: true, hour: 10, category: NoticeCategory.classes),
+      _notice('c', isRead: false, hour: 12, category: NoticeCategory.exams),
     ]);
     container = ProviderContainer(
       overrides: [noticeRepositoryProvider.overrideWithValue(repository)],
@@ -270,5 +286,90 @@ void main() {
     failing.read(noticeBoardControllerProvider.notifier).retryLoad();
     final state = await failing.read(noticeBoardControllerProvider.future);
     expect(state.notices, hasLength(3));
+  });
+
+  group('category filter (O-01)', () {
+    test('shows one category, combines with Unread, and toggles off', () async {
+      await loaded();
+      controller().setCategory(NoticeCategory.exams);
+      expect(board().visibleNotices.map((n) => n.id), ['c', 'a']);
+
+      controller().setFilter(NoticeFilter.unread);
+      controller().setCategory(NoticeCategory.classes);
+      expect(board().visibleNotices, isEmpty, reason: 'b is read');
+
+      controller().setCategory(NoticeCategory.classes);
+      expect(board().category, isNull, reason: 'tapping again clears it');
+      expect(board().visibleNotices.map((n) => n.id), ['c', 'a']);
+    });
+
+    test('the unread badge stays the overall count', () async {
+      await loaded();
+      controller().setCategory(NoticeCategory.classes);
+      expect(board().unreadCount, 2);
+    });
+  });
+
+  group('mark as unread (O-02)', () {
+    test('is optimistic, closes the notice and is confirmed', () async {
+      await loaded();
+      await controller().toggleExpanded('b');
+      repository.gate = Completer<void>();
+
+      final result = controller().markAsUnread('b');
+      expect(isRead('b'), isFalse, reason: 'optimistic');
+      expect(board().expandedIds, isNot(contains('b')));
+      expect(board().pendingUnreadIds, contains('b'));
+      expect(board().canMarkAllAsRead, isFalse, reason: 'save in flight');
+
+      repository.gate!.complete();
+      expect(await result, isNull);
+      expect(board().pendingUnreadIds, isEmpty);
+      expect(repository.notices.firstWhere((n) => n.id == 'b').isRead, false);
+    });
+
+    test('a failed save rolls back to read', () async {
+      await loaded();
+      repository.failNextSave = const ServerFailure(503);
+      expect(await controller().markAsUnread('b'), isA<AppFailure>());
+      expect(isRead('b'), isTrue);
+      expect(board().pendingUnreadIds, isEmpty);
+    });
+
+    test('double swipes send one save; unread notices are ignored', () async {
+      await loaded();
+      repository.gate = Completer<void>();
+      final first = controller().markAsUnread('b');
+      final second = controller().markAsUnread('b');
+      final readAgain = controller().markAsRead('b');
+      repository.gate!.complete();
+      await Future.wait([first, second, readAgain]);
+      expect(repository.markAsUnreadCalls, 1);
+      expect(repository.markAsReadCalls, 0, reason: 'b was saving');
+      expect(await controller().markAsUnread('a'), isNull);
+      expect(repository.markAsUnreadCalls, 1);
+    });
+
+    test('refresh keeps a pending unread over the fresh data', () async {
+      await loaded();
+      repository.gate = Completer<void>();
+      final pending = controller().markAsUnread('b');
+      final refreshed = controller().refresh();
+      await Future<void>.delayed(Duration.zero);
+      await refreshed;
+      expect(isRead('b'), isFalse);
+      repository.gate!.complete();
+      await pending;
+    });
+
+    test(
+      'a swiped-read notice leaves the Unread list (keepVisible: false)',
+      () async {
+        await loaded();
+        controller().setFilter(NoticeFilter.unread);
+        await controller().markAsRead('a', keepVisible: false);
+        expect(board().visibleNotices.map((n) => n.id), ['c']);
+      },
+    );
   });
 }

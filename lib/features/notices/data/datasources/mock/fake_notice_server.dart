@@ -56,7 +56,7 @@ class FakeNoticeServer implements NoticeDebugControls {
   final ReadStateStore _store;
   final Map<String, bool> _isRead;
 
-  static final _markOnePath = RegExp(r'^/notices/([^/]+)/read$');
+  static final _markOnePath = RegExp(r'^/notices/([^/]+)/(read|unread)$');
 
   final _changes = StreamController<void>.broadcast(sync: true);
   bool _failNextLoad = false;
@@ -101,7 +101,10 @@ class FakeNoticeServer implements NoticeDebugControls {
     }
     final markOne = _markOnePath.firstMatch(path);
     if (method == 'POST' && markOne != null) {
-      return _markAsRead(Uri.decodeComponent(markOne.group(1)!));
+      return _markOne(
+        Uri.decodeComponent(markOne.group(1)!),
+        isRead: markOne.group(2) == 'read',
+      );
     }
     return const MockResponse(404, {'error': 'not_found'});
   }
@@ -128,7 +131,8 @@ class FakeNoticeServer implements NoticeDebugControls {
         .map((notice) => notice.copyWith(isRead: _isRead[notice.id]!).toJson());
   }
 
-  Future<MockResponse> _markAsRead(String id) async {
+  /// `POST /notices/{id}/read` (brief) and `/unread` (swipe bonus, D-48).
+  Future<MockResponse> _markOne(String id, {required bool isRead}) async {
     if (!_isRead.containsKey(id)) {
       return const MockResponse(404, {'error': 'not_found'});
     }
@@ -136,8 +140,8 @@ class FakeNoticeServer implements NoticeDebugControls {
       failNextSave = false;
       return const MockResponse(503, {'error': 'simulated_failure'});
     }
-    await _update({id});
-    return MockResponse(200, {'id': id, 'is_read': true});
+    await _update({id}, isRead: isRead);
+    return MockResponse(200, {'id': id, 'is_read': isRead});
   }
 
   Future<MockResponse> _markAllAsRead() async {
@@ -149,19 +153,19 @@ class FakeNoticeServer implements NoticeDebugControls {
       for (final entry in _isRead.entries)
         if (!entry.value) entry.key,
     };
-    await _update(unread);
+    await _update(unread, isRead: true);
     return MockResponse(200, {'updated': unread.length});
   }
 
-  /// Marks [ids] read in memory, then saves the full flag map.
+  /// Sets [ids] to [isRead] in memory, then saves the full flag map.
   ///
   /// Memory is updated before the await, so overlapping saves always persist
   /// the latest flags. If saving fails, only these ids are reverted and the
   /// error propagates (the adapter answers 500).
-  Future<void> _update(Set<String> ids) async {
+  Future<void> _update(Set<String> ids, {required bool isRead}) async {
     final previous = {for (final id in ids) id: _isRead[id]!};
     for (final id in ids) {
-      _isRead[id] = true;
+      _isRead[id] = isRead;
     }
     try {
       await _store.save(Map.of(_isRead));
