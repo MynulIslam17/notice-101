@@ -1,4 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lets the app see the device's network state in release builds. Newer
+         Android versions hide the active network from apps without it, so the
+         offline check (ConnectivityInterceptor) would always report "offline"
+         (D-57). The mock API itself sends no network traffic. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="notice_101"
         android:name="${applicationName}"

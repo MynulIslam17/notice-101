@@ -1,0 +1,23 @@
+# Native launch screen (Prompt 18, D-56). Regenerate after changes with:
+#   fvm dart run flutter_native_splash:create
+# Shown only until Flutter draws its first frame: there is no artificial delay
+# (no FlutterNativeSplash.preserve). Colours come from the app palette:
+# light surface #F5F8FA, dark surface #0F2530, brand #0891B2.
+flutter_native_splash:
+  color: "#F5F8FA"
+  image: assets/branding/splash_logo.png
+  color_dark: "#0F2530"
+  image_dark: assets/branding/splash_logo.png
+
+  android_12:
+    image: assets/branding/splash_android12.png
+    icon_background_color: "#0891B2"
+    color: "#F5F8FA"
+    image_dark: assets/branding/splash_android12.png
+    icon_background_color_dark: "#0891B2"
+    color_dark: "#0F2530"
+
+  android: true
+  ios: true
+  web: false
+  fullscreen: false
