@@ -288,10 +288,45 @@ void main() {
       expect(find.text('সব পঠিত করুন'), findsOneWidget);
       expect(find.text('অপঠিত'), findsOneWidget);
       expect(_badge('৭'), findsOneWidget);
-      // Bangla CLDR uses the 24-hour clock: 18:15 → ১৮:১৫.
-      expect(find.text('১৮:১৫ · পরীক্ষা'), findsOneWidget);
+      // Natural 12-hour Bangla time with a day period (D-39).
+      expect(find.text('সন্ধ্যা ৬:১৫ · পরীক্ষা'), findsOneWidget);
+      expect(find.text('বিকাল ৪:০০ · পরীক্ষা'), findsOneWidget);
+      expect(find.text('সন্ধ্যা ৭:০০ · ক্লাস'), findsOneWidget);
       expect(find.textContaining('পরীক্ষা'), findsWidgets);
       expect(find.text('নতুন'), findsWidgets);
+    });
+
+    testWidgets('an armed debug switch is shown in the menu and on the '
+        'menu button until it is used up', (tester) async {
+      await pumpNoticeApp(tester);
+      Finder dot() =>
+          find.byWidgetPredicate((w) => w is Badge && w.isLabelVisible);
+      expect(dot(), findsNothing);
+
+      await openMenu(tester);
+      await tapMenuItem(tester, 'Fail next load');
+      expect(dot(), findsOneWidget, reason: 'visible with the menu closed');
+      await openMenu(tester);
+      expect(find.text('Armed: the next request is affected'), findsOneWidget);
+      await tapMenuItem(tester, 'Reload notices'); // uses the switch up
+      expect(find.text("Couldn't load notices"), findsOneWidget);
+      expect(dot(), findsNothing, reason: 'fail-once switch was used');
+    });
+
+    testWidgets('a chevron turns when a notice opens', (tester) async {
+      await pumpNoticeApp(tester);
+      double turns() => tester
+          .widget<AnimatedRotation>(
+            find.descendant(
+              of: _card(_unreadTitle),
+              matching: find.byType(AnimatedRotation),
+            ),
+          )
+          .turns;
+      expect(turns(), 0);
+      await tester.tap(_card(_unreadTitle));
+      await tester.pumpAndSettle();
+      expect(turns(), 0.5);
     });
 
     testWidgets('menu section headers are real headers, not faded items '

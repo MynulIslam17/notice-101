@@ -27,6 +27,16 @@ class NoticeTestApp {
   NoticeDebugControls get debug => data.debugControls;
 }
 
+/// A typical phone: 393 × 852 dp (the mobile layout, < 600 dp wide).
+const phoneSize = Size(393, 852);
+
+/// Sets the test window to [size] logical pixels (dp).
+void setWindowSize(WidgetTester tester, Size size) {
+  tester.view
+    ..devicePixelRatio = 3
+    ..physicalSize = size * 3;
+}
+
 /// Pumps the whole app (real router, theme, localization and data chain)
 /// with an instant mock API, unless [config] says otherwise.
 Future<NoticeTestApp> pumpNoticeApp(
@@ -34,11 +44,9 @@ Future<NoticeTestApp> pumpNoticeApp(
   MockApiConfig config = MockApiConfig.instant,
   bool online = true,
   bool settle = true,
+  Size size = phoneSize,
 }) async {
-  // A typical phone: 393 × 852 dp (the mobile layout, < 600 dp wide).
-  tester.view
-    ..physicalSize = const Size(1179, 2556)
-    ..devicePixelRatio = 3;
+  setWindowSize(tester, size);
   addTearDown(tester.view.reset);
 
   final preferences = await SharedPreferences.getInstance();

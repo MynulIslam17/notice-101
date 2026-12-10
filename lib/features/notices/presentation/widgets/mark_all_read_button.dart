@@ -8,7 +8,10 @@ import 'retry_snack_bar.dart';
 /// "Mark all read" (brief p.3, wireframe header). Disabled while nothing is
 /// unread or a save is in flight, so repeated taps send one request (D-30).
 class MarkAllReadButton extends ConsumerWidget {
-  const MarkAllReadButton({super.key});
+  const MarkAllReadButton({super.key, this.withIcon = false});
+
+  /// Adds a leading icon (side panel of the expanded layout).
+  final bool withIcon;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,15 +21,20 @@ class MarkAllReadButton extends ConsumerWidget {
       ),
     );
     final controller = ref.read(noticeBoardControllerProvider.notifier);
-    return TextButton(
-      onPressed: canMarkAll
-          ? () => runSaveWithRetry(
-              context,
-              save: controller.markAllAsRead,
-              failureMessageKey: 'feedback.mark_all_failed',
-            )
-          : null,
-      child: Text(context.tr('notices.mark_all_read')),
-    );
+    final VoidCallback? onPressed = canMarkAll
+        ? () => runSaveWithRetry(
+            context,
+            save: controller.markAllAsRead,
+            failureMessageKey: 'feedback.mark_all_failed',
+          )
+        : null;
+    final label = Text(context.tr('notices.mark_all_read'));
+    return withIcon
+        ? TextButton.icon(
+            onPressed: onPressed,
+            icon: const Icon(Icons.done_all_rounded),
+            label: label,
+          )
+        : TextButton(onPressed: onPressed, child: label);
   }
 }

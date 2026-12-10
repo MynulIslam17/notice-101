@@ -70,7 +70,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.errorIconBackground,
     required this.skeleton,
     required this.menu,
-    this.readIconOpacity = 0.55,
+    required this.armedText,
   });
 
   static const light = AppColors(
@@ -83,6 +83,7 @@ class AppColors extends ThemeExtension<AppColors> {
     errorIconBackground: Color(0xFFFDECEC),
     skeleton: Color(0xFFDCE4E9),
     menu: Color(0xFFFFFFFF),
+    armedText: Color(0xFFB42318),
   );
 
   static const dark = AppColors(
@@ -95,6 +96,7 @@ class AppColors extends ThemeExtension<AppColors> {
     errorIconBackground: Color(0xFF3D2329),
     skeleton: Color(0xFF213E4A),
     menu: Color(0xFF1B3846),
+    armedText: Color(0xFFFFA3A6),
   );
 
   final Color card;
@@ -110,9 +112,8 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color skeleton;
   final Color menu;
 
-  /// Read notices "fade back" (brief p.1). Only the decorative icon fades;
-  /// text keeps AA contrast.
-  final double readIconOpacity;
+  /// Text that warns a debug failure switch is armed (AA on the menu).
+  final Color armedText;
 
   @override
   AppColors copyWith({Color? card}) => this;
@@ -132,6 +133,9 @@ class AppSizes extends ThemeExtension<AppSizes> {
     this.stateTextMaxWidth = 320,
     this.skeletonLine = 12,
     this.badgeMinWidth = 20,
+    this.mediumContentMaxWidth = 720,
+    this.listMaxWidth = 760,
+    this.sidePanelWidth = 300,
   });
 
   final double categoryIcon;
@@ -142,11 +146,48 @@ class AppSizes extends ThemeExtension<AppSizes> {
   final double skeletonLine;
   final double badgeMinWidth;
 
+  /// Medium windows: the mobile layout in a centred column (D-21).
+  final double mediumContentMaxWidth;
+
+  /// Expanded windows: readable maximum width of the notice list (D-21).
+  final double listMaxWidth;
+
+  /// Expanded windows: the side panel with heading, summary and filters.
+  final double sidePanelWidth;
+
   @override
   AppSizes copyWith() => this;
 
   @override
   AppSizes lerp(AppSizes? other, double t) => other ?? this;
+}
+
+/// Width breakpoints, defined once (D-20, Material 3 window size classes).
+abstract final class AppBreakpoints {
+  static const double medium = 600;
+  static const double expanded = 840;
+}
+
+/// The layout is chosen from the available width only, never from the device
+/// type (MASTER §11).
+enum WindowSizeClass {
+  /// < 600 dp: the mobile layout (wireframes).
+  compact,
+
+  /// 600–839 dp: the mobile structure in a centred column.
+  medium,
+
+  /// ≥ 840 dp: side panel + notice list.
+  expanded;
+
+  static WindowSizeClass fromWidth(double width) {
+    if (width >= AppBreakpoints.expanded) return expanded;
+    if (width >= AppBreakpoints.medium) return medium;
+    return compact;
+  }
+
+  static WindowSizeClass of(BuildContext context) =>
+      fromWidth(MediaQuery.sizeOf(context).width);
 }
 
 /// Animation timings shared by all interactions.

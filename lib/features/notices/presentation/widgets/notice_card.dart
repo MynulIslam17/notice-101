@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../domain/entities/notice.dart';
+import '../notice_time_format.dart';
 
 /// One notice. Tapping it expands it in place to show the full text; there is
 /// no detail screen (brief p.2, p.3).
@@ -36,7 +37,7 @@ class NoticeCard extends StatelessWidget {
     final title = isBangla ? notice.titleBn : notice.titleEn;
     final body = isBangla ? notice.bodyBn : notice.bodyEn;
     final meta =
-        '${_formatTime(context, notice.publishedAt)} · '
+        '${formatNoticeTime(context, notice.publishedAt)} · '
         '${context.tr('category.${notice.category.name}')}';
 
     return Semantics(
@@ -61,11 +62,7 @@ class NoticeCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    AnimatedOpacity(
-                      opacity: isFaded ? colors.readIconOpacity : 1,
-                      duration: AppMotion.medium,
-                      child: CategoryIcon(category: notice.category),
-                    ),
+                    CategoryIcon(category: notice.category, muted: isFaded),
                     SizedBox(width: spacing.md),
                     Expanded(
                       child: Column(
@@ -99,6 +96,21 @@ class NoticeCard extends StatelessWidget {
                         ),
                       ),
                     ],
+                    SizedBox(width: spacing.xs),
+                    // Subtle open/close cue; the expanded state is already
+                    // announced through Semantics.
+                    ExcludeSemantics(
+                      child: AnimatedRotation(
+                        turns: isExpanded ? 0.5 : 0,
+                        duration: AppMotion.medium,
+                        curve: AppMotion.curve,
+                        child: Icon(
+                          Icons.expand_more_rounded,
+                          size: sizes.categoryGlyph,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
                 AnimatedSize(
@@ -127,46 +139,47 @@ class NoticeCard extends StatelessWidget {
       ),
     );
   }
-
-  /// `published_at` is a time of day only, shown as a localized clock time
-  /// (D-10), e.g. "9:45 AM" or Bangla digits in Bangla.
-  static String _formatTime(BuildContext context, Duration timeOfDay) {
-    return MaterialLocalizations.of(context).formatTimeOfDay(
-      TimeOfDay(
-        hour: timeOfDay.inHours,
-        minute: timeOfDay.inMinutes.remainder(60),
-      ),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-    );
-  }
 }
 
 /// The round category icon at the start of a card (wireframe 1).
 class CategoryIcon extends StatelessWidget {
-  const CategoryIcon({super.key, required this.category});
+  const CategoryIcon({super.key, required this.category, this.muted = false});
 
   final NoticeCategory category;
+
+  /// Read and closed notices "fade back" (D-40): a neutral icon instead of
+  /// the brand tint, still ≥ 3:1 against its circle in both themes.
+  final bool muted;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    final scheme = Theme.of(context).colorScheme;
     final sizes = context.sizes;
+    final glyph = muted ? scheme.onSurfaceVariant : colors.categoryIcon;
     return ExcludeSemantics(
-      child: Container(
+      child: AnimatedContainer(
+        duration: AppMotion.medium,
+        curve: AppMotion.curve,
         width: sizes.categoryIcon,
         height: sizes.categoryIcon,
         decoration: BoxDecoration(
-          color: colors.categoryIconBackground,
+          color: muted ? scheme.outlineVariant : colors.categoryIconBackground,
           shape: BoxShape.circle,
         ),
-        child: Icon(
-          switch (category) {
-            NoticeCategory.classes => Icons.videocam_rounded,
-            NoticeCategory.exams => Icons.edit_note_rounded,
-            NoticeCategory.general => Icons.campaign_rounded,
-          },
-          size: sizes.categoryGlyph,
-          color: colors.categoryIcon,
+        child: TweenAnimationBuilder<Color?>(
+          tween: ColorTween(end: glyph),
+          duration: AppMotion.medium,
+          curve: AppMotion.curve,
+          builder: (context, color, _) => Icon(
+            switch (category) {
+              NoticeCategory.classes => Icons.videocam_rounded,
+              NoticeCategory.exams => Icons.edit_note_rounded,
+              NoticeCategory.general => Icons.campaign_rounded,
+            },
+            size: sizes.categoryGlyph,
+            color: color,
+          ),
         ),
       ),
     );

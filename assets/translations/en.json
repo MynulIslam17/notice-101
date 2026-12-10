@@ -57,6 +57,23 @@
     "fail_next_load": "Fail next load",
     "fail_next_save": "Fail next save",
     "return_empty": "Return empty list",
-    "reload": "Reload notices"
+    "reload": "Reload notices",
+    "armed": "Armed: the next request is affected",
+    "armed_tooltip": "Debug switch armed"
+  },
+  "time": {
+    "format": "{time} ({period})",
+    "period": {
+      "dawn": "dawn",
+      "morning": "morning",
+      "noon": "midday",
+      "afternoon": "afternoon",
+      "evening": "evening",
+      "night": "night"
+    }
+  },
+  "panel": {
+    "unread_summary": "unread notices",
+    "all_read": "Nothing unread"
   }
 }

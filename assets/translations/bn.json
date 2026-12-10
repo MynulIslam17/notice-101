@@ -57,6 +57,23 @@
     "fail_next_load": "পরের লোড ব্যর্থ করুন",
     "fail_next_save": "পরের সেভ ব্যর্থ করুন",
     "return_empty": "খালি তালিকা দেখান",
-    "reload": "নোটিশ আবার লোড করুন"
+    "reload": "নোটিশ আবার লোড করুন",
+    "armed": "চালু: পরের অনুরোধে প্রভাব ফেলবে",
+    "armed_tooltip": "ডিবাগ সুইচ চালু আছে"
+  },
+  "time": {
+    "format": "{period} {time}",
+    "period": {
+      "dawn": "ভোর",
+      "morning": "সকাল",
+      "noon": "দুপুর",
+      "afternoon": "বিকাল",
+      "evening": "সন্ধ্যা",
+      "night": "রাত"
+    }
+  },
+  "panel": {
+    "unread_summary": "অপঠিত নোটিশ",
+    "all_read": "কোনো অপঠিত নোটিশ নেই"
   }
 }

@@ -12,9 +12,12 @@ import 'retry_snack_bar.dart';
 /// up" views inside it so they can be refreshed too (brief p.2, p.3).
 /// Layout-independent: the mobile and tablet layouts both use it.
 class NoticeFeed extends ConsumerStatefulWidget {
-  const NoticeFeed({super.key, required this.board});
+  const NoticeFeed({super.key, required this.board, this.gutter});
 
   final NoticeBoardState board;
+
+  /// Horizontal padding; defaults to the mobile gutter (`spacing.lg`).
+  final double? gutter;
 
   @override
   ConsumerState<NoticeFeed> createState() => _NoticeFeedState();
@@ -51,11 +54,14 @@ class _NoticeFeedState extends ConsumerState<NoticeFeed> {
     final spacing = context.spacing;
     final board = widget.board;
     final visible = board.visibleNotices;
+    final gutter = widget.gutter ?? spacing.lg;
 
     return RefreshIndicator(
       key: _refreshKey,
       onRefresh: _refresh,
       child: CustomScrollView(
+        // Keeps the scroll offset when the layout switches (D-22).
+        key: const PageStorageKey('notice-feed'),
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           if (visible.isEmpty)
@@ -68,9 +74,9 @@ class _NoticeFeedState extends ConsumerState<NoticeFeed> {
           else
             SliverPadding(
               padding: EdgeInsets.fromLTRB(
-                spacing.lg,
+                gutter,
                 spacing.sm,
-                spacing.lg,
+                gutter,
                 spacing.xl,
               ),
               sliver: SliverList.separated(

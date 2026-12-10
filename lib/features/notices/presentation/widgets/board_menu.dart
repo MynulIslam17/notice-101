@@ -6,6 +6,7 @@ import '../../../../app/localization.dart';
 import '../../../../app/settings/theme_mode_controller.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../domain/notice_debug_controls.dart';
+import '../controllers/debug_switches.dart';
 import '../controllers/notice_board_controller.dart';
 
 /// Overflow menu in the board header (D-12): language, theme and the debug
@@ -17,11 +18,20 @@ class BoardMenu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeControllerProvider);
     final debug = ref.watch(noticeDebugControlsProvider);
+    // Rebuilds when a switch is toggled or used up by a request.
+    final anyArmed = ref.watch(debugSwitchesProvider).value?.anyArmed ?? false;
     final locale = context.locale;
 
     return PopupMenuButton<VoidCallback>(
-      tooltip: context.tr('menu.tooltip'),
-      icon: const Icon(Icons.more_vert),
+      tooltip: anyArmed
+          ? '${context.tr('menu.tooltip')} · ${context.tr('debug.armed_tooltip')}'
+          : context.tr('menu.tooltip'),
+      // A dot on the menu button while a debug switch is armed.
+      icon: Badge(
+        isLabelVisible: anyArmed,
+        backgroundColor: context.appColors.errorIcon,
+        child: const Icon(Icons.more_vert),
+      ),
       onSelected: (action) => action(),
       // The builder's own context belongs to the popup route, which is gone
       // by the time onSelected runs, so actions use the screen's [context].
@@ -49,17 +59,26 @@ class BoardMenu extends ConsumerWidget {
         CheckedPopupMenuItem(
           checked: debug.failNextLoad,
           value: () => debug.failNextLoad = !debug.failNextLoad,
-          child: Text(context.tr('debug.fail_next_load')),
+          child: _DebugSwitchLabel(
+            label: context.tr('debug.fail_next_load'),
+            armed: debug.failNextLoad,
+          ),
         ),
         CheckedPopupMenuItem(
           checked: debug.failNextSave,
           value: () => debug.failNextSave = !debug.failNextSave,
-          child: Text(context.tr('debug.fail_next_save')),
+          child: _DebugSwitchLabel(
+            label: context.tr('debug.fail_next_save'),
+            armed: debug.failNextSave,
+          ),
         ),
         CheckedPopupMenuItem(
           checked: debug.returnEmptyList,
           value: () => debug.returnEmptyList = !debug.returnEmptyList,
-          child: Text(context.tr('debug.return_empty')),
+          child: _DebugSwitchLabel(
+            label: context.tr('debug.return_empty'),
+            armed: debug.returnEmptyList,
+          ),
         ),
         PopupMenuItem(
           // A full reload shows the skeleton, then the result (list, empty or
@@ -74,6 +93,32 @@ class BoardMenu extends ConsumerWidget {
               title: Text(context.tr('debug.reload')),
             ),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A debug switch label; armed switches say so in words, not only with the
+/// check mark.
+class _DebugSwitchLabel extends StatelessWidget {
+  const _DebugSwitchLabel({required this.label, required this.armed});
+
+  final String label;
+  final bool armed;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!armed) return Text(label);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+        Text(
+          context.tr('debug.armed'),
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: context.appColors.armedText),
         ),
       ],
     );

@@ -18,6 +18,10 @@ abstract interface class NoticeDebugControls {
   /// While true, `GET /notices` returns an empty list.
   bool get returnEmptyList;
   set returnEmptyList(bool value);
+
+  /// Emits whenever a switch changes, including when a fail-once switch is
+  /// used up by a request, so the UI can show which switches are armed.
+  Stream<void> get changes;
 }
 
 /// Overridden in `main()` with the mock API, which implements these controls.

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import '../../../domain/notice_debug_controls.dart';
@@ -57,14 +58,37 @@ class FakeNoticeServer implements NoticeDebugControls {
 
   static final _markOnePath = RegExp(r'^/notices/([^/]+)/read$');
 
-  @override
-  bool failNextLoad = false;
+  final _changes = StreamController<void>.broadcast(sync: true);
+  bool _failNextLoad = false;
+  bool _failNextSave = false;
+  bool _returnEmptyList = false;
 
   @override
-  bool failNextSave = false;
+  Stream<void> get changes => _changes.stream;
 
   @override
-  bool returnEmptyList = false;
+  bool get failNextLoad => _failNextLoad;
+  @override
+  set failNextLoad(bool value) {
+    _failNextLoad = value;
+    _changes.add(null);
+  }
+
+  @override
+  bool get failNextSave => _failNextSave;
+  @override
+  set failNextSave(bool value) {
+    _failNextSave = value;
+    _changes.add(null);
+  }
+
+  @override
+  bool get returnEmptyList => _returnEmptyList;
+  @override
+  set returnEmptyList(bool value) {
+    _returnEmptyList = value;
+    _changes.add(null);
+  }
 
   /// Answers one request.
   Future<MockResponse> handle(String method, Uri uri) async {

@@ -6,9 +6,12 @@ import '../../../../app/theme/app_theme.dart';
 /// Skeleton placeholders shown while notices load (brief p.2, wireframe 4).
 /// Pulses gently unless the system asks for reduced motion.
 class NoticeListSkeleton extends StatefulWidget {
-  const NoticeListSkeleton({super.key, this.rows = 5});
+  const NoticeListSkeleton({super.key, this.rows = 5, this.padding});
 
   final int rows;
+
+  /// Defaults to the notice list's padding, so cards line up.
+  final EdgeInsetsGeometry? padding;
 
   @override
   State<NoticeListSkeleton> createState() => _NoticeListSkeletonState();
@@ -44,7 +47,8 @@ class _NoticeListSkeletonState extends State<NoticeListSkeleton>
   Widget build(BuildContext context) {
     final spacing = context.spacing;
     final sizes = context.sizes;
-    final color = context.appColors.skeleton;
+    final colors = context.appColors;
+    final color = colors.skeleton;
     final line = BorderRadius.circular(sizes.skeletonLine / 2);
 
     Widget bar(double widthFactor) => FractionallySizedBox(
@@ -56,6 +60,39 @@ class _NoticeListSkeletonState extends State<NoticeListSkeleton>
       ),
     );
 
+    // Same shell as NoticeCard (surface, outline, radius, padding, round
+    // category icon), so the list does not jump when notices arrive.
+    Widget card() => DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(spacing.radius),
+        border: Border.all(color: colors.cardBorder),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(spacing.lg),
+        child: Row(
+          children: [
+            Container(
+              width: sizes.categoryIcon,
+              height: sizes.categoryIcon,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            ),
+            SizedBox(width: spacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  bar(0.7),
+                  SizedBox(height: spacing.sm),
+                  bar(0.4),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
     return Semantics(
       label: context.tr('states.loading'),
       liveRegion: true,
@@ -64,32 +101,17 @@ class _NoticeListSkeletonState extends State<NoticeListSkeleton>
           opacity: _pulse,
           child: ListView.separated(
             physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.all(spacing.lg),
+            padding:
+                widget.padding ??
+                EdgeInsets.fromLTRB(
+                  spacing.lg,
+                  spacing.sm,
+                  spacing.lg,
+                  spacing.xl,
+                ),
             itemCount: widget.rows,
-            separatorBuilder: (_, _) => SizedBox(height: spacing.lg),
-            itemBuilder: (_, _) => Row(
-              children: [
-                Container(
-                  width: sizes.categoryIcon + spacing.md,
-                  height: sizes.categoryIcon + spacing.md,
-                  decoration: BoxDecoration(
-                    color: color,
-                    borderRadius: BorderRadius.circular(spacing.radius),
-                  ),
-                ),
-                SizedBox(width: spacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      bar(1),
-                      SizedBox(height: spacing.sm),
-                      bar(0.6),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+            separatorBuilder: (_, _) => SizedBox(height: spacing.md),
+            itemBuilder: (_, _) => card(),
           ),
         ),
       ),
