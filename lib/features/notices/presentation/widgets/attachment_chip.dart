@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/notice_link.dart';
+import 'feedback_snack_bars.dart';
 
 /// The attachment chip of a notice with a link (bonus O-03, D-50).
 ///
@@ -17,14 +18,7 @@ class AttachmentChip extends StatelessWidget {
   Future<void> _copy(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: link.toString()));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(context.tr('feedback.link_copied')),
-          persist: false,
-        ),
-      );
+    showFeedbackSnackBar(context, messageKey: 'feedback.link_copied');
   }
 
   @override

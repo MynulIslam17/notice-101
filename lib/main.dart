@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
-import 'app/localization.dart';
+import 'app/localization/app_localization.dart';
 import 'core/storage/shared_preferences_provider.dart';
-import 'features/notices/data/notice_data_module.dart';
-import 'features/notices/domain/notice_debug_controls.dart';
+import 'features/notices/data/notice_data_layer.dart';
+import 'features/notices/domain/repositories/notice_debug_controls.dart';
 import 'features/notices/domain/repositories/notice_repository.dart';
 
 /// Composition root: platform services and the data layer are created here

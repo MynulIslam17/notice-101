@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import '../../../domain/notice_debug_controls.dart';
+import '../../../domain/repositories/notice_debug_controls.dart';
 import '../../models/notice_dto.dart';
 import '../local/read_state_store.dart';
 

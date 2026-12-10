@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/network/connectivity_interceptor.dart';
-import '../domain/notice_debug_controls.dart';
+import '../domain/repositories/notice_debug_controls.dart';
 import '../domain/repositories/notice_repository.dart';
 import 'datasources/local/read_state_store.dart';
 import 'datasources/mock/fake_notice_server.dart';

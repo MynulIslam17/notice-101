@@ -1,9 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_theme.dart';
-import '../controllers/notice_board_controller.dart';
 import '../controllers/notice_board_state.dart';
 import 'board_menu.dart';
 import 'mark_all_read_button.dart';
@@ -13,18 +11,17 @@ import 'notice_filter_bar.dart';
 /// summary, the All/Unread chips and Mark all read. Scrolls at short heights
 /// (phone landscape). Like the mobile header, it shows only the heading and
 /// menu until notices are loaded (D-36).
-class BoardSidePanel extends ConsumerWidget {
+class BoardSidePanel extends StatelessWidget {
   const BoardSidePanel({super.key, required this.content});
 
   final NoticeBoardState? content;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final spacing = context.spacing;
     final theme = Theme.of(context);
     final state = content;
     final hasNotices = state != null && state.notices.isNotEmpty;
-    final controller = ref.read(noticeBoardControllerProvider.notifier);
 
     return SingleChildScrollView(
       padding: EdgeInsets.all(spacing.xl),
@@ -49,13 +46,7 @@ class BoardSidePanel extends ConsumerWidget {
             SizedBox(height: spacing.xl),
             _UnreadSummary(count: state.unreadCount),
             SizedBox(height: spacing.xl),
-            NoticeFilterBar(
-              filter: state.filter,
-              unreadCount: state.unreadCount,
-              onChanged: controller.setFilter,
-              category: state.category,
-              onCategoryChanged: controller.setCategory,
-            ),
+            BoardFilterBar(state: state),
             SizedBox(height: spacing.md),
             const MarkAllReadButton(withIcon: true),
           ],

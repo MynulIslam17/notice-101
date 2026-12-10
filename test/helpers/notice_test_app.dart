@@ -5,11 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/app/app.dart';
-import 'package:notice_101/app/localization.dart';
+import 'package:notice_101/app/localization/app_localization.dart';
 import 'package:notice_101/core/storage/shared_preferences_provider.dart';
 import 'package:notice_101/features/notices/data/datasources/mock/mock_api_config.dart';
-import 'package:notice_101/features/notices/data/notice_data_module.dart';
-import 'package:notice_101/features/notices/domain/notice_debug_controls.dart';
+import 'package:notice_101/features/notices/data/notice_data_layer.dart';
+import 'package:notice_101/features/notices/domain/repositories/notice_debug_controls.dart';
 import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

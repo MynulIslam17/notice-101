@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../domain/entities/notice.dart';
+import '../controllers/notice_board_controller.dart';
 import '../controllers/notice_board_state.dart';
 
 /// The All / Unread chips with the unread count badge on the Unread chip
@@ -79,6 +81,26 @@ class NoticeFilterBar extends StatelessWidget {
 }
 
 /// Unread count bubble. Digits follow the locale (Bangla digits in Bangla).
+/// The filter bar connected to the board: the same chips in the mobile
+/// header and the tablet side panel.
+class BoardFilterBar extends ConsumerWidget {
+  const BoardFilterBar({super.key, required this.state});
+
+  final NoticeBoardState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.read(noticeBoardControllerProvider.notifier);
+    return NoticeFilterBar(
+      filter: state.filter,
+      unreadCount: state.unreadCount,
+      onChanged: controller.setFilter,
+      category: state.category,
+      onCategoryChanged: controller.setCategory,
+    );
+  }
+}
+
 class UnreadCountBadge extends StatelessWidget {
   const UnreadCountBadge({
     super.key,

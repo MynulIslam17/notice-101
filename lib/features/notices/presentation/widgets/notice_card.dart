@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../domain/entities/notice.dart';
 import '../../domain/entities/notice_link.dart';
-import '../notice_time_format.dart';
+import '../formatters/notice_time_format.dart';
 import 'attachment_chip.dart';
 
 /// One notice. Tapping it expands it in place to show the full text; there is

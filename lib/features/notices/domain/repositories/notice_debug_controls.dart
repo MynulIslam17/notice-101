@@ -10,8 +10,8 @@ abstract interface class NoticeDebugControls {
   bool get failNextLoad;
   set failNextLoad(bool value);
 
-  /// The next save (`POST .../read` or `/read-all`) fails once, then this
-  /// resets to false.
+  /// The next save (`POST .../read`, `.../unread` or `/read-all`) fails
+  /// once, then this resets to false.
   bool get failNextSave;
   set failNextSave(bool value);
 

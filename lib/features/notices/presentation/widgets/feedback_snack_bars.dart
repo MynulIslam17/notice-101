@@ -4,49 +4,57 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/errors/app_failure.dart';
 
-/// Shows a friendly failure message with Retry (brief p.2: "a snackbar
-/// offers Retry. No raw error."). Replaces any snackbar already showing.
-void showRetrySnackBar(
+/// Shows a short message, replacing any snackbar already showing. With an
+/// action (Retry, Undo) it stays longer, [AppMotion.snackBar] (D-38).
+void showFeedbackSnackBar(
   BuildContext context, {
   required String messageKey,
-  required VoidCallback onRetry,
+  String? actionKey,
+  VoidCallback? onAction,
 }) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         content: Text(context.tr(messageKey)),
-        duration: AppMotion.snackBar,
+        duration: onAction == null
+            ? AppMotion.snackBarBrief
+            : AppMotion.snackBar,
         persist: false,
-        action: SnackBarAction(
-          label: context.tr('actions.retry'),
-          onPressed: onRetry,
-        ),
+        action: onAction == null
+            ? null
+            : SnackBarAction(
+                label: context.tr(actionKey!),
+                onPressed: onAction,
+              ),
       ),
     );
 }
 
-/// Confirms a swipe (O-02) with an Undo action. Replaces any snackbar
-/// already showing.
+/// A friendly failure message with Retry (brief p.2: "a snackbar offers
+/// Retry. No raw error.").
+void showRetrySnackBar(
+  BuildContext context, {
+  required String messageKey,
+  required VoidCallback onRetry,
+}) => showFeedbackSnackBar(
+  context,
+  messageKey: messageKey,
+  actionKey: 'actions.retry',
+  onAction: onRetry,
+);
+
+/// Confirms a swipe (O-02) with Undo.
 void showUndoSnackBar(
   BuildContext context, {
   required String messageKey,
   required VoidCallback onUndo,
-}) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(context.tr(messageKey)),
-        duration: AppMotion.snackBar,
-        persist: false,
-        action: SnackBarAction(
-          label: context.tr('actions.undo'),
-          onPressed: onUndo,
-        ),
-      ),
-    );
-}
+}) => showFeedbackSnackBar(
+  context,
+  messageKey: messageKey,
+  actionKey: 'actions.undo',
+  onAction: onUndo,
+);
 
 /// Runs a save whose rollback the controller already handles. On failure,
 /// offers Retry, which runs [retry] (default: the same save) again, as often

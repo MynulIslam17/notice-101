@@ -25,6 +25,74 @@ void main() {
     }
   });
 
+  // Approved folder organization (MASTER_INSTRUCTIONS.md §11, D-55).
+  const allowedFolders = {
+    'lib/app': {'settings', 'theme', 'localization', 'routing'},
+    'lib/core': {'errors', 'network', 'storage'},
+  };
+  const allowedLayerFolders = {
+    'data': {'datasources', 'models', 'repositories'},
+    'domain': {'entities', 'repositories'},
+    'presentation': {
+      'controllers',
+      'layouts',
+      'screens',
+      'formatters',
+      'widgets',
+    },
+  };
+
+  Set<String> folderNames(Directory dir) => dir
+      .listSync()
+      .whereType<Directory>()
+      .map((d) => d.uri.pathSegments.where((s) => s.isNotEmpty).last)
+      .toSet();
+
+  Set<String> fileNames(Directory dir) => dir
+      .listSync()
+      .whereType<File>()
+      .map((f) => f.uri.pathSegments.last)
+      .toSet();
+
+  test('app/ and core/ use only the approved folders', () {
+    for (final MapEntry(key: path, value: allowed) in allowedFolders.entries) {
+      expect(
+        folderNames(Directory(path)).difference(allowed),
+        isEmpty,
+        reason: path,
+      );
+    }
+    expect(fileNames(Directory('lib/app')), {'app.dart'});
+    expect(fileNames(Directory('lib/core')), isEmpty);
+  });
+
+  test('feature layers use only the approved folders', () {
+    for (final feature in features) {
+      for (final MapEntry(key: layer, value: allowed)
+          in allowedLayerFolders.entries) {
+        final dir = Directory('${feature.path}/$layer');
+        if (!dir.existsSync()) continue;
+        expect(folderNames(dir).difference(allowed), isEmpty, reason: dir.path);
+        // Only the data layer has one file at its root: the composition
+        // entry point that main() uses (`<feature>_data_layer.dart`).
+        final looseFiles = fileNames(dir);
+        if (layer == 'data') {
+          expect(
+            looseFiles.every((name) => name.endsWith('_data_layer.dart')),
+            isTrue,
+            reason: '${dir.path}: $looseFiles',
+          );
+        } else {
+          expect(looseFiles, isEmpty, reason: dir.path);
+        }
+      }
+      final datasources = Directory('${feature.path}/data/datasources');
+      if (datasources.existsSync()) {
+        expect(folderNames(datasources).difference({'local', 'mock'}), isEmpty);
+      }
+    }
+  });
+
   test('presentation never imports the data layer', () {
     final importPattern = RegExp(r'''^import\s+['"]([^'"]+)['"]''');
     final violations = <String>[];

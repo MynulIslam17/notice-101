@@ -201,8 +201,11 @@ abstract final class AppMotion {
   static const skeletonPulse = Duration(milliseconds: 900);
   static const curve = Curves.easeOutCubic;
 
-  /// How long a failure snackbar with Retry stays on screen.
+  /// How long a snackbar with an action (Retry, Undo) stays on screen.
   static const snackBar = Duration(seconds: 6);
+
+  /// A confirmation without an action (Material's default length).
+  static const snackBarBrief = Duration(seconds: 4);
 }
 
 extension AppThemeContext on BuildContext {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:notice_101/features/notices/presentation/notice_time_format.dart';
+import 'package:notice_101/features/notices/presentation/formatters/notice_time_format.dart';
 
 void main() {
   test('Bangla day periods follow CLDR bn boundaries (D-39)', () {

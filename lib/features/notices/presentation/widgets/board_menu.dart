@@ -2,10 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../app/localization.dart';
+import '../../../../app/localization/app_localization.dart';
 import '../../../../app/settings/theme_mode_controller.dart';
 import '../../../../app/theme/app_theme.dart';
-import '../../domain/notice_debug_controls.dart';
+import '../../domain/repositories/notice_debug_controls.dart';
 import '../controllers/debug_switches.dart';
 import '../controllers/notice_board_controller.dart';
 

@@ -8,7 +8,7 @@ import 'package:notice_101/features/notices/data/datasources/local/read_state_st
 import 'package:notice_101/features/notices/data/datasources/mock/fake_notice_server.dart';
 import 'package:notice_101/features/notices/data/datasources/mock/mock_api_config.dart';
 import 'package:notice_101/features/notices/data/datasources/mock/mock_notice_adapter.dart';
-import 'package:notice_101/features/notices/data/notice_data_module.dart';
+import 'package:notice_101/features/notices/data/notice_data_layer.dart';
 import 'package:notice_101/features/notices/data/repositories/notice_repository_impl.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:shared_preferences/shared_preferences.dart';

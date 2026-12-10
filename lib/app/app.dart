@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'router.dart';
+import 'routing/app_router.dart';
 import 'settings/theme_mode_controller.dart';
 import 'theme/app_theme.dart';
 

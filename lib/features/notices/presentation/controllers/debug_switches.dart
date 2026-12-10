@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../domain/notice_debug_controls.dart';
+import '../../domain/repositories/notice_debug_controls.dart';
 
 part 'debug_switches.g.dart';
 

@@ -8,7 +8,7 @@ import '../controllers/notice_board_controller.dart';
 import '../controllers/notice_board_state.dart';
 import 'board_message_view.dart';
 import 'notice_card.dart';
-import 'retry_snack_bar.dart';
+import 'feedback_snack_bars.dart';
 import 'swipe_to_toggle_read.dart';
 
 /// The pull-to-refresh notice list, with the empty and "You're all caught
