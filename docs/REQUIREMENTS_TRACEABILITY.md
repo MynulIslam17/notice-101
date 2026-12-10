@@ -2,7 +2,7 @@
 
 An internal development control set by the project owner. It is **not** a company deliverable.
 Source: `Assessment Brief.pdf`. Wording is quoted from the PDF. Statuses: NOT STARTED · IN PROGRESS · IMPLEMENTED — NOT VERIFIED · VERIFIED · BLOCKED · NON-COMPLIANT · OPTIONAL — OMITTED.
-Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 16; final verification, awaiting owner review before submission). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
+Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 17; final audit — see `docs/FINAL_COMPLIANCE_REPORT.md`; end-to-end test passes on Android phone/tablet, iPhone, iPad 11"/13"). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
 
 ## Mandatory — functional, states, UI/UX, data
 

@@ -400,3 +400,22 @@ Update the tracker with the actual results and stop for my final review before s
 
 - **Resulting changes:** Android Studio project Dart SDK pointed at the FVM SDK and a tracked VS Code setting (D-54; Android Studio's own Flutter SDK path left as a one-time owner setting, K-03); two bugs found on the device and fixed with tests: the attachment chip was unreachable for screen readers (K-14) and the "Return empty list" switch had a misleading label (D-52); final README; 18 final phone screenshots and a 30-second recording from the release build (D-53); tablet device checks in `docs/evidence/final_checks/`; tracker, matrix and decision log updated.
 - **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 107 of 107 (new chip test fails without the fix); Android release APK built and run on phone and tablet emulators; iOS release build compiled without signing; slow and held swipes toggle on the device (K-12 resolved); tablet: single and swipe rollback with Retry, Undo, pull to refresh, Mark all read, caught up, offline with Retry, Bangla; device clipboard holds the copied link; recording checked frame by frame; fresh clone of `01a376c`: install, analyze, format, 107 tests and app launch all pass. TalkBack could not be driven reliably from the emulator (inconclusive; owner check requested).
+
+## Prompt 17
+
+- **Date:** 2026-12-10
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Final audit against the original brief and platform verification
+
+```text
+Go ahead with the final audit against the original assessment PDF. Check all mandatory requirements, bonus features, technical requirements and submission deliverables.
+
+Verify the app's functionality on Android, iPhone and iPad, including core interactions and error recovery. Review the existing test results first and complete any outstanding platform-specific checks.
+
+Update the tracker with the actual results and let me know if anything is missing, unverified or needs improvement.
+
+Let me know once everything is verified.
+```
+
+- **Resulting changes:** End-to-end test `integration_test/app_flow_test.dart` (real app, real 5 s mock API and storage, UI-driven) with the Flutter SDK's `integration_test` dev dependency; `docs/FINAL_COMPLIANCE_REPORT.md` (39-item audit against the reread brief); README testing section; iOS relaunch evidence in `docs/evidence/final_checks/`; tracker and matrix updated.
+- **Verification performed:** brief reread (text and wireframes); latest Flutter stable rechecked (3.50.2); source checks (single route, no literal UI text, theme-only colours and spacing, no raw errors, no secrets, API shapes); end-to-end test PASS on Android phone and tablet emulators, iPhone 18 Pro, iPad Pro 11" and 13" simulators; iOS relaunch keeps read state, language and theme; format, analyze and 107 host tests clean. Not verifiable here: real network loss on iOS, manual screen-reader use, iPad landscape on iOS, physical devices.

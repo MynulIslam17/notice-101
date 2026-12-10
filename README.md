@@ -58,6 +58,7 @@ Checks and builds:
 fvm flutter analyze
 fvm dart format --set-exit-if-changed .
 fvm flutter test
+fvm flutter test integration_test -d <device-id>   # end-to-end on a phone, tablet or simulator
 fvm flutter build apk --release          # Android
 fvm flutter build ios --release --no-codesign   # iOS (signing needs your own team)
 ```
@@ -77,6 +78,12 @@ fvm flutter build ios --release --no-codesign   # iOS (signing needs your own te
 | All caught up | Mark everything read, then select **Unread**. |
 
 A red dot on the ⋮ button shows that a debug switch is armed.
+
+## Testing
+
+- **107 host tests:** unit, widget and architecture tests (`test/`).
+- **End-to-end (`integration_test/app_flow_test.dart`):** runs the real app with the real 5-second mock API and storage, driven through the UI. It passes on an Android phone and tablet emulator, an iPhone simulator, and iPad 11" and 13" simulators.
+- **Full results:** see `docs/FINAL_COMPLIANCE_REPORT.md`.
 
 ## Project structure
 
@@ -128,11 +135,10 @@ Every decision, with its reason and the requirement it serves, is recorded in [`
 
 ## What I would do with more time
 
-- Integration tests on devices (`integration_test`) for the main flows. The current 107 widget, unit and architecture tests run on the host.
 - A manual TalkBack and VoiceOver pass on real phones. Screen-reader labels, headers and the swipe action are covered by widget tests, but driving TalkBack from an emulator was not reliable.
 - Show *when* a notice arrived (dates, "Today / Yesterday" groups) once the API provides dates.
 - A real backend behind the same repository contract, with pagination and push notifications for new notices.
-- Real iPad landscape testing (only portrait was possible in the iOS simulators used here).
+- Real-device testing (everything was verified on emulators and simulators), including iPad landscape and losing the network on iOS, which a simulator cannot do.
 - App icon, splash screen and release signing.
 
 ## Screenshots and recording

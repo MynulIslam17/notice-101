@@ -8,15 +8,14 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21).
 
-_Last updated: 2026-12-10 (Prompt 16: final verification done, awaiting owner final review before submission)_
+_Last updated: 2026-12-10 (Prompt 17: final audit done — `docs/FINAL_COMPLIANCE_REPORT.md`; awaiting owner items before submission)_
 
 ---
 
 ## 1. Current phase
 
-**Phase 7: final verification and submission preparation. DONE, awaiting the owner's final review** (107 automated tests; release builds Android + iOS; fresh clone test; phone and tablet device checks; final screenshots + 30 s recording; README).
-All earlier phases done and owner-approved (foundation, data layer, mobile UI, tablet layout, optional features).
-Open before submission: owner review; owner's ChatGPT prompts for the AI log (S-05); Android Studio SDK setting (K-03, one-time IDE setting); optional manual TalkBack pass (§5).
+**Final audit (CLAUDE.md §12): DONE** (`docs/FINAL_COMPLIANCE_REPORT.md`, 39 items). End-to-end test passes on Android phone + tablet emulators, iPhone simulator, iPad 11" + 13" simulators; 107 host tests; analyze/format clean; Flutter 3.50.2 still latest stable.
+**Open before submission:** S-05 AI log (owner's ChatGPT prompts); K-03 Android Studio SDK setting (owner); owner's go-ahead. Limitations listed in the report (iOS offline, manual screen reader, iPad landscape on iOS, no physical devices).
 
 
 ## 2. Feature status
@@ -34,6 +33,7 @@ Open before submission: owner review; owner's ChatGPT prompts for the AI log (S-
 | Theme mode (persisted) | M-29, D-12 | DONE | — | PASS | — | PASS | |
 | Localization EN/BN | M-26, D-39 | DONE | — | PASS | — | PASS | Parity test covers the 13 new keys |
 | Router (single route) | M-01, M-23 | DONE | — | PASS | — | PASS | Both layouts boot to the board in tests and on devices |
+| End-to-end device test (`integration_test/app_flow_test.dart`) | all M-, O- flows | DONE | PASS (Android phone AVD) | — | PASS (Android tablet AVD) | — | Also PASS on iPhone 18 Pro, iPad Pro 11" and 13" simulators (P17). Real `main()`, real 5 s delay, UI-driven. |
 | Release builds | — | DONE | PASS (APK installed + run on phone AVD) | — | PASS (APK on tablet AVD) | — | Android APK 53.0 MB (debug-key signed); iOS `--no-codesign` 17.9 MB built, not run (no signing) |
 | Board screen + menu (language, theme, debug, armed indicator) | M-01, M-20, D-12, D-37, D-43 | DONE | DONE | PASS | DONE | PASS | |
 | Mock data (12 notices) | M-19, M-32, D-50 | DONE | n/a | PASS | n/a | PASS | Starter n_001–n_005 unchanged (seed test); links added to n_006, n_009, n_011 (link test) |
@@ -131,6 +131,18 @@ Open before submission: owner review; owner's ChatGPT prompts for the AI log (S-
 | 2026-12-10 | P16: 30 s recording | `screenrecord --size 672x1496 --time-limit 30` (release, phone) | 30.0 s, 2.8 MB. Frames every 2 s + every 0.375 s around Undo checked: skeleton, open in place, rollback + Retry, Unread, swipe + Undo (notice returns at 21.25 s), Mark all read, caught up, pull to refresh. First attempt fell back to 720×1280 (distorted) → redone. |
 | 2026-12-10 | P16: fresh clone | `git clone` origin → `fvm install` → `fvm flutter pub get` → analyze → format → test → `build apk --debug` → install → launch | HEAD `01a376c`; 0 PDFs tracked; 11 generated files present (no build_runner needed); analyze no issues; 0 formatted; **107 of 107 passed**; app launched → skeleton → list; no app errors in logcat. `fvm install` rewrote `.vscode/settings.json` → file changed to FVM's format so clones stay clean. |
 | 2026-12-10 | P16: observation | screenshots | Header actions appear as the body starts its 250 ms cross-fade from skeleton to list (one frame in the recording, one capture); by design (`AnimatedSwitcher`), not a bug. |
+| 2026-12-10 | P17: reread brief | all 4 pages: text + wireframe images | Audit of 39 items → `docs/FINAL_COMPLIANCE_REPORT.md` |
+| 2026-12-10 | P17: latest stable | official release manifest (`releases_macos.json`) | Stable = 3.50.2 / Dart 3.14.2 (2026-12-04): project is current |
+| 2026-12-10 | P17: source audit | grep: routes, navigation, literal UI text, raw colours/spacing outside theme, error text in UI, secrets, API response shapes | One route `/`; no pushes/dialogs; no literal user text; no raw colours/spacing outside `lib/app/theme/` (2 grep hits were `appColors.` false positives); no raw errors shown; no secrets; shapes match p.3 |
+| 2026-12-10 | P17: end-to-end test written | `integration_test/app_flow_test.dart` (+ `integration_test` SDK dev dependency) | 1st runs: test mistakes only — lazy list had recycled scrolled-away cards (added a scroll-into-view helper); a snackbar was tapped while sliding in (wait for it); `scrollUntilVisible(finder.first)` throws when nothing matches (pass the finder) |
+| 2026-12-10 | P17: E2E Android phone | `fvm flutter test integration_test -d emulator-5554` | **PASS** (1:10) |
+| 2026-12-10 | P17: E2E Android tablet | `-d emulator-5556` (landscape, expanded) | **PASS** (1:11) |
+| 2026-12-10 | P17: E2E iPhone 18 Pro sim | `-d AB73909F… --no-uninstall` | **PASS** (1:06) |
+| 2026-12-10 | P17: E2E iPad Pro 11" sim | `-d B8A71109… --no-uninstall` (portrait, medium) | **PASS** (1:06) |
+| 2026-12-10 | P17: E2E iPad Pro 13" sim | `-d 039198E9… --no-uninstall` (portrait, expanded) | **PASS** (1:07) |
+| 2026-12-10 | P17: iOS persistence | after E2E, `fvm flutter run` (update install keeps data), screenshots | iPhone, iPad 11", iPad 13": skeleton on launch, then Bangla + dark + 12 of 12 read kept (`final_checks/iphone_*`, `ipad11_*`, `ipad13_*`) |
+| 2026-12-10 | P17: iOS observations | — | (a) A debug simulator build launched by `simctl` (without the Flutter tool) shows a white screen on this iOS runtime, also on a clean iPhone 17 sim → environment, not the app; used `flutter run` instead. (b) First relaunch came back light: the test process was killed ~0.6 s after tapping Dark, before the write finished. Test now waits and asserts `theme_mode=dark` and `locale` in the platform store → dark kept on relaunch. Not an app bug. |
+| 2026-12-10 | P17: host checks | format / analyze / test | 62 files 0 changed; no issues; 107 of 107 |
 
 
 ## 4. Known issues, blockers & regression risks
@@ -150,31 +162,29 @@ Open before submission: owner review; owner's ChatGPT prompts for the AI log (S-
 | — | Resolved | B-01, K-01, K-02, K-04–K-07, R-01–R-03, R-05, R-06 | Closed (see git history of this file for details) |
 
 
-## 5. Outstanding tests
+## 5. Outstanding tests / limitations
 
 | Item | Coverage now | Status |
 |---|---|---|
-| Screen reader (TalkBack / VoiceOver): card open/close, chip copy, swipe custom action | Widget tests (semantics, actions, mutation-checked chip); device node dump | **Owner manual check requested** (2 min on any phone): turn on TalkBack, open a notice, double-tap the attachment chip, use the actions menu on a card |
-| iPad landscape on a real iPad / Simulator GUI | Android tablet AVD + widget tests | Not possible here (K-09) |
-| Real phone (not emulator) | — | Optional; a connected phone would allow it (K-16) |
-| iOS run on a device | iOS release build compiles | Needs signing; not run |
-
-Completed in P16 (moved from this list): tablet single rollback, Mark all read, pull to refresh, offline, caught up, swipe-save failure → Retry, Undo, Bangla; device clipboard; slow swipe; release builds; fresh clone.
+| Real network loss on iOS | Android phone + tablet (airplane mode); iOS error path via debug switch (E2E) | Not possible on simulators; owner may check on an iPhone or by turning off the Mac's Wi-Fi briefly |
+| Screen reader by hand (TalkBack / VoiceOver) | Widget tests (semantics, actions, mutation-checked chip) | Owner manual check requested (optional) |
+| iPad landscape on iOS | Android tablet landscape (E2E + manual); widget tests | Not possible (K-09) |
+| Physical devices | — | None used; all results on emulators/simulators |
 
 
 ## 6. Final verification checklist (submission gate, CLAUDE.md §12)
 
-- [x] **Fresh clone test** (P16, `01a376c`): clone → `fvm install` → `pub get` → analyze → format → test (107/107) → build + run on the phone AVD. No build_runner needed; no PDF in the repo.
-- [x] `flutter analyze` clean and `dart format` unchanged (working copy + fresh clone).
-- [x] All tests pass (107 of 107).
-- [x] Brief p.2 manual checks on one phone (release build): 5 s skeleton (01); empty state (08; the literal comment-out was verified in P14); offline error + Retry after reconnecting (09–10); rollback + Retry (04); read state after restart (17).
-- [x] Release builds: Android APK (run on phone + tablet), iOS (compiled, not signed).
-- [x] README: how to run, key decisions, what was cut, more time, AI log link (owner review pending).
-- [ ] AI usage log complete: **owner's ChatGPT prompts pending** (absence disclosed in the log and the README).
-- [x] Screenshots of every screen on one phone (18) + 30 s recording (owner review pending).
-- [x] At least 3 meaningful commits (§7); no PDF, secrets or build output tracked.
-- [ ] K-03: Android Studio SDK path (owner, one-time IDE setting).
-- [ ] Independent requirement-by-requirement audit against the original PDF — after the owner's review, immediately before submission (CLAUDE.md §12).
+- [x] Fresh clone test (P16, `01a376c`).
+- [x] `flutter analyze` clean, `dart format` unchanged (P17).
+- [x] All tests pass: 107 host (P17) + end-to-end on 5 devices (P17).
+- [x] Brief p.2 manual checks on one phone (P13–P16) + E2E on Android, iPhone, iPad.
+- [x] Release builds (P16).
+- [x] README complete (P16; testing section P17).
+- [ ] AI usage log complete: **owner's ChatGPT prompts pending** (gap disclosed).
+- [x] Screenshots (18) + 30 s recording (P16).
+- [x] ≥ 3 meaningful commits; no PDF/secrets/build output tracked.
+- [ ] K-03 Android Studio SDK path (owner, IDE setting).
+- [x] Independent requirement-by-requirement audit against the original PDF (P17, `docs/FINAL_COMPLIANCE_REPORT.md`).
 - [ ] Owner's final review and go-ahead.
 
 
@@ -193,11 +203,12 @@ Completed in P16 (moved from this list): tablet single rollback, Mark all read, 
 | `c29da75` | 2026-12-10 | Document optional features and clean up the tracker | Phase 6 docs |
 | `74b0a97` | 2026-12-10 | Record Prompt 15 commit IDs in the tracker | docs |
 | `01a376c` | 2026-12-10 | Fix attachment chip for screen readers and empty-switch label | Phase 7 (Prompt 16) |
-| (next) | 2026-12-10 | Final README, screenshots, recording and verification records | Phase 7 docs; see `git log` |
+| `8671cc8` | 2026-12-10 | Finalize README, screenshots, recording and verification records | Phase 7 docs |
+| (next) | 2026-12-10 | End-to-end device test and final compliance audit | Prompt 17; see `git log` |
 
 
 ## 8. Last relevant change & next steps
 
-- **Prompt 16 (final verification):** SDK config (D-54, K-03 owner step left); slow swipe resolved (K-12); release builds; final screenshots + recording (D-53); two device-found bugs fixed (K-14 chip a11y, K-15 empty label / D-52); outstanding tablet checks done; fresh clone test passed; README finalised.
-- **Prompt 15:** optional features (`7dff773`, `c29da75`, `74b0a97`). **Prompt 14:** tablet (`97ea7ad`, `0207737`). **Prompt 13:** mobile UI (`4e0c3fc`, `9ba3f0a`). **Prompt 12:** data layer (`c99bbe3`, `5a0f235`).
-- **Next:** owner final review → owner's ChatGPT prompts + K-03 setting → final audit against the PDF (§6) → submission.
+- **Prompt 17 (final audit):** brief reread; 39-item audit (`docs/FINAL_COMPLIANCE_REPORT.md`); end-to-end test on Android phone/tablet, iPhone, iPad 11"/13" (all PASS); iOS persistence verified; README testing section.
+- **Prompt 16:** final verification (`01a376c`, `8671cc8`). **Prompt 15:** optional features. **Prompt 14:** tablet. **Prompt 13:** mobile UI. **Prompt 12:** data layer.
+- **Next:** owner supplies ChatGPT prompts (S-05) and sets K-03 → owner go-ahead → submission.
