@@ -153,7 +153,7 @@ Remaining for submission: README completion (S-04), final phone screenshot set +
 - [ ] README: how to run, key decisions, what was cut, what I would do with more time, link to the AI usage log.
 - [ ] AI usage log complete (owner's ChatGPT prompts added or their absence disclosed).
 - [ ] Screenshots of every screen on one phone + 30-second recording.
-- [ ] At least 3 meaningful commits (currently 7, §7); no PDF, secrets or build output tracked.
+- [ ] At least 3 meaningful commits (currently 10, §7); no PDF, secrets or build output tracked.
 - [ ] Independent requirement-by-requirement audit against the original PDF.
 - [ ] K-03 resolved or documented in the README.
 
@@ -168,7 +168,9 @@ Remaining for submission: README completion (S-04), final phone screenshot set +
 | `9ba3f0a` | 2026-12-10 | Document mobile UI milestone with emulator evidence | Phase 4 docs |
 | `97ea7ad` | 2026-12-10 | Add adaptive tablet layout and mobile UI refinements | Phase 4b (Prompt 14) |
 | `0207737` | 2026-12-10 | Document tablet milestone with device evidence | Phase 4b docs |
-| (this milestone) | 2026-12-10 | see `git log` | Phase 6 (Prompt 15) |
+| `7dff773` | 2026-12-10 | Add category chips, swipe read/unread with Undo, attachment chips | Phase 6 (Prompt 15) |
+| `c29da75` | 2026-12-10 | Document optional features and clean up the tracker | Phase 6 docs |
+| (next) | 2026-12-10 | Record Prompt 15 commit IDs in the tracker | docs |
 
 ## 8. Last relevant change & next steps
 
