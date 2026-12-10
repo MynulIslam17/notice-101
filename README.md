@@ -81,7 +81,7 @@ A red dot on the ⋮ button shows that a debug switch is armed.
 
 ## Testing
 
-- **107 host tests:** unit, widget and architecture tests (`test/`).
+- **109 host tests:** unit, widget and architecture tests (`test/`).
 - **End-to-end (`integration_test/app_flow_test.dart`):** runs the real app with the real 5-second mock API and storage, driven through the UI. It passes on an Android phone and tablet emulator, an iPhone simulator, and iPad 11" and 13" simulators.
 - **Full results:** see `docs/FINAL_COMPLIANCE_REPORT.md`.
 
@@ -92,15 +92,21 @@ Folders follow the brief's `features/<name>/{data,domain,presentation}`. Screens
 ```
 lib/
   main.dart                  composition root (storage, data layer, localization)
-  app/                       app widget, router, theme (design system), settings
-  core/                      shared: storage provider, network (connectivity, errors), failures
+  app/                       app.dart (MaterialApp shell)
+    settings/ theme/         theme mode + language preferences; design system
+    localization/ routing/   easy_localization setup; go_router
+  core/                      errors/ (failures), network/ (connectivity, Dio errors), storage/
   features/notices/
-    data/                    Dio + mock adapter → fake server; DTOs; local read-state store; repository impl
-    domain/                  Notice entity, repository contract, link helper
-    presentation/            board screen, Riverpod controller + state, widgets
+    data/                    datasources/ (local read-state store, mock API + fake server), models/ (DTOs),
+                             repositories/ (impl), notice_data_layer.dart (wiring)
+    domain/                  entities/ (Notice, link helper), repositories/ (contracts)
+    presentation/            controllers/ (Riverpod), layouts/ (phone / tablet), screens/, formatters/, widgets/
 assets/data/notices.json     12 mock notices (EN + BN)
 assets/translations/         en.json, bn.json
+assets/branding/             app icon and splash sources (flutter_launcher_icons.yaml, flutter_native_splash.yaml)
 ```
+
+The architecture test also checks that these folders stay as listed.
 
 **Stack:**
 - flutter_riverpod + riverpod_annotation (codegen), go_router, dio, freezed / json_serializable
@@ -139,7 +145,7 @@ Every decision, with its reason and the requirement it serves, is recorded in [`
 - Show *when* a notice arrived (dates, "Today / Yesterday" groups) once the API provides dates.
 - A real backend behind the same repository contract, with pagination and push notifications for new notices.
 - Real-device testing (everything was verified on emulators and simulators), including iPad landscape and losing the network on iOS, which a simulator cannot do.
-- App icon, splash screen and release signing.
+- Release signing.
 
 ## Screenshots and recording
 
@@ -163,3 +169,7 @@ AI tools were used throughout this assessment (Claude Code for analysis, impleme
 That file also discloses one gap. The project instruction files (`CLAUDE.md`, `MASTER_INSTRUCTIONS.md`) were prepared with ChatGPT, and those prompts are not yet in the log.
 
 Development records: [`docs/DEVELOPMENT_TRACKER.md`](docs/DEVELOPMENT_TRACKER.md) holds progress and actual test results, [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md) maps requirements to evidence, and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) records the decisions.
+
+## Credits
+
+The app icon and splash use the "campaign" glyph from Google's [Material Icons](https://github.com/google/material-design-icons), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), placed on the app's own colours.

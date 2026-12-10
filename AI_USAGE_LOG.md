@@ -419,3 +419,40 @@ Let me know once everything is verified.
 
 - **Resulting changes:** End-to-end test `integration_test/app_flow_test.dart` (real app, real 5 s mock API and storage, UI-driven) with the Flutter SDK's `integration_test` dev dependency; `docs/FINAL_COMPLIANCE_REPORT.md` (39-item audit against the reread brief); README testing section; iOS relaunch evidence in `docs/evidence/final_checks/`; tracker and matrix updated.
 - **Verification performed:** brief reread (text and wireframes); latest Flutter stable rechecked (3.50.2); source checks (single route, no literal UI text, theme-only colours and spacing, no raw errors, no secrets, API shapes); end-to-end test PASS on Android phone and tablet emulators, iPhone 18 Pro, iPad Pro 11" and 13" simulators; iOS relaunch keeps read state, language and theme; format, analyze and 107 host tests clean. Not verifiable here: real network loss on iOS, manual screen-reader use, iPad landscape on iOS, physical devices.
+
+## Prompt 18
+
+- **Date:** 2026-12-10
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Final architecture and code-quality refinements, native splash screen and app icon
+
+```text
+The audit results look good. Before submission, let's make the final architecture and code quality refinements.
+
+Keep our existing feature-first architecture and follow this folder organization:
+
+- app/: settings, theme, localization and routing.
+- core/: errors, network and storage.
+- features/notices/data/: datasources (local and mock), models and repositories.
+- features/notices/domain/: entities and repository contracts.
+- features/notices/presentation/: controllers, layouts, screens, formatters and widgets.
+
+Review the code for maintainability, readability, naming, separation of concerns, Riverpod usage, duplication and unnecessary complexity. Avoid overengineering.
+
+Also add a minimal native splash screen and matching app icon using our existing colour palette, without artificial delays.
+
+Update the imports, generated files and architecture guidelines where needed. Preserve all existing functionality and UI, run regression tests across the supported platforms, and update the tracker and documentation.
+
+Let me review the final changes before submission.
+```
+
+Resulting changes:
+- Folder organization per the prompt (D-55): `app/localization/`, `app/routing/`; debug-controls contract moved to `domain/repositories/`; `presentation/layouts/`, `screens/`, `formatters/`; `notice_data_module.dart` renamed `notice_data_layer.dart`; imports and generated files updated; architecture test enforces the folders; `MASTER_INSTRUCTIONS.md` §11 and README updated.
+- Cleanups: shared `BoardFilterBar`; one `showFeedbackSnackBar` helper behind the Retry/Undo/confirmation snackbars.
+- Native splash and app icon from the palette (D-56), no artificial delay; Material Icons credit in README.
+- Bug found while verifying the splash: the Android release APK could not see the network after a fresh install (pre-existing); fixed with the `INTERNET` permission (D-57, K-17).
+
+Verification performed:
+- format, analyze: clean; 109 of 109 host tests; `build_runner` produced no unexpected diff.
+- End-to-end test PASS on Android phone and tablet emulators, iPhone 18 Pro, iPad Pro 11" and 13" simulators.
+- Release APK: fresh install, cleared-data launches and airplane mode checked on the phone emulator; iOS release build compiled; splash and icon checked by screenshots (Android phone, iPhone).

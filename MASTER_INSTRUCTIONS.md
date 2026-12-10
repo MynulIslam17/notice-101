@@ -510,20 +510,26 @@ Choose the simplest compliant architecture and explain it.
 
 Do not introduce excessive use cases, interfaces, factories, or abstractions without a clear need.
 
-#### Approved Project Structure (project-owner organization, D-31)
+#### Approved Project Structure (project-owner organization, D-31; refined in Prompt 18, D-55)
 
 ```
 lib/
   main.dart                    # composition root: the only file outside a feature's data/ that wires it in
-  app/                         # app-level: app.dart, router.dart, localization.dart, theme/, settings/
+  app/                         # app.dart (MaterialApp shell) plus:
+    settings/                  #   theme mode and language preferences
+    theme/                     #   design system (colours, spacing, motion, typography)
+    localization/              #   easy_localization setup
+    routing/                   #   go_router configuration
   core/                        # only code with a genuine cross-feature responsibility
-    storage/                   # shared platform storage providers (SharedPreferences)
-    network/                   # HTTP infrastructure (connectivity interceptor, Dio error mapping)
     errors/                    # user-safe failure types (AppFailure)
+    network/                   # HTTP infrastructure (connectivity interceptor, Dio error mapping)
+    storage/                   # shared platform storage providers (SharedPreferences)
   features/<name>/
-    domain/                    # entities/, repositories/ (contracts + overridable providers), other contracts
-    data/                      # models/ (DTOs), datasources/ (local/, mock/), repositories/ (implementations), <name>_data_module.dart (wiring)
-    presentation/              # controllers/ (Riverpod state), screens, widgets/
+    data/                      # datasources/ (local/, mock/), models/ (DTOs), repositories/ (implementations),
+                               # <name>_data_layer.dart (wiring; the only file at data/'s root)
+    domain/                    # entities/, repositories/ (contracts + overridable providers); no loose files
+    presentation/              # controllers/ (Riverpod state), layouts/ (width-based page layouts), screens/,
+                               # formatters/ (display formatting), widgets/; no loose files
 ```
 
 Rules:
@@ -532,6 +538,8 @@ Rules:
 - The data layer reaches the app only through domain providers that `main.dart` overrides.
 - Add `core/constants/`, `core/utils/` or `core/widgets/` only when at least two features, or the app shell and a feature, genuinely share the code. Do not create empty folders or speculative abstractions.
 - Generated files (`*.g.dart`, `*.freezed.dart`) sit next to their sources and are committed.
+- `test/architecture_test.dart` also enforces the folder lists above (D-55); a new top-level folder needs a decision-log entry and an update to that test.
+- Native launch screen and launcher icon are generated from `flutter_native_splash.yaml` and `flutter_launcher_icons.yaml` (sources in `assets/branding/`); edit those files and regenerate instead of editing the native output by hand (D-56).
 
 ### Localization
 

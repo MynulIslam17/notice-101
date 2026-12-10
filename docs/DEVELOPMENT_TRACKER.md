@@ -8,13 +8,14 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21).
 
-_Last updated: 2026-12-10 (Prompt 17: final audit done — `docs/FINAL_COMPLIANCE_REPORT.md`; awaiting owner items before submission)_
+_Last updated: 2026-12-10 (Prompt 18: folder organization, cleanups, splash + icon, Android release network fix; awaiting owner review)_
 
 ---
 
 ## 1. Current phase
 
 **Final audit (CLAUDE.md §12): DONE** (`docs/FINAL_COMPLIANCE_REPORT.md`, 39 items). End-to-end test passes on Android phone + tablet emulators, iPhone simulator, iPad 11" + 13" simulators; 107 host tests; analyze/format clean; Flutter 3.50.2 still latest stable.
+**Prompt 18 (refinements): DONE, owner review pending.** Folders per D-55, splash + icon (D-56), Android release fix (D-57, K-17). 109 host tests; E2E PASS on all 5 devices again.
 **Open before submission:** S-05 AI log (owner's ChatGPT prompts); K-03 Android Studio SDK setting (owner); owner's go-ahead. Limitations listed in the report (iOS offline, manual screen reader, iPad landscape on iOS, no physical devices).
 
 
@@ -28,13 +29,14 @@ _Last updated: 2026-12-10 (Prompt 17: final audit done — `docs/FINAL_COMPLIANC
 | FVM + project Flutter 3.50.2 | M-21 | DONE | n/a | n/a | n/a | n/a | PASS (§3, incl. fresh clone). IDE: project config fixed (D-54); Android Studio SDK path = owner setting (K-03). |
 | Git repo, `.gitignore`, remote, commits | S-01, D-17, D-23, D-26 | DONE | n/a | n/a | n/a | n/a | PASS. Private `origin/main`; history in §7. PDF never tracked. |
 | Dependencies + codegen | M-22–M-26 | DONE | n/a | n/a | n/a | n/a | PASS (§3). No dependency added for O-01–O-03. |
-| Feature-first structure, import rule | M-27, M-28, D-31 | DONE | n/a | n/a | n/a | n/a | PASS: `architecture_test.dart` (3) — includes the new files |
+| Feature-first structure, import rule | M-27, M-28, D-31 | DONE | n/a | n/a | n/a | n/a | PASS: `architecture_test.dart` (5) — import rules + folder lists (D-55, P18) |
 | Design system: theme, tokens, breakpoints, components | M-29, D-20, D-25, D-35, D-45 | DONE | DONE | PASS | DONE | PASS | Contrast table + guideline tests light/dark, phone + expanded layout |
 | Theme mode (persisted) | M-29, D-12 | DONE | — | PASS | — | PASS | |
 | Localization EN/BN | M-26, D-39 | DONE | — | PASS | — | PASS | Parity test covers the 13 new keys |
 | Router (single route) | M-01, M-23 | DONE | — | PASS | — | PASS | Both layouts boot to the board in tests and on devices |
 | End-to-end device test (`integration_test/app_flow_test.dart`) | all M-, O- flows | DONE | PASS (Android phone AVD) | — | PASS (Android tablet AVD) | — | Also PASS on iPhone 18 Pro, iPad Pro 11" and 13" simulators (P17). Real `main()`, real 5 s delay, UI-driven. |
-| Release builds | — | DONE | PASS (APK installed + run on phone AVD) | — | PASS (APK on tablet AVD) | — | Android APK 53.0 MB (debug-key signed); iOS `--no-codesign` 17.9 MB built, not run (no signing) |
+| Release builds | — | DONE | PASS (P18: fresh install + cleared-data launches load, after K-17 fix) | — | PASS (APK on tablet AVD, P16; manifest change covered by tablet E2E P18) | — | Android APK 53.1 MB (debug-key signed); iOS `--no-codesign` 18.0 MB built (P18), not run (no signing) |
+| Native splash + app icon | D-56 | DONE | DONE | PASS (Android phone: splash frame, launcher icon) | DONE | Not checked visually on tablet | iPhone sim splash light + dark PASS; same assets on iPad |
 | Board screen + menu (language, theme, debug, armed indicator) | M-01, M-20, D-12, D-37, D-43 | DONE | DONE | PASS | DONE | PASS | |
 | Mock data (12 notices) | M-19, M-32, D-50 | DONE | n/a | PASS | n/a | PASS | Starter n_001–n_005 unchanged (seed test); links added to n_006, n_009, n_011 (link test) |
 | Mock API, persistence, debug switches, offline | M-02, M-04, M-05, M-17, M-18, M-20, M-31, D-48 | DONE | n/a | PASS | n/a | PASS | Server 15 + repository 15 tests; device checks §3. Adds `POST /notices/{id}/unread` (D-48). |
@@ -143,6 +145,14 @@ _Last updated: 2026-12-10 (Prompt 17: final audit done — `docs/FINAL_COMPLIANC
 | 2026-12-10 | P17: iOS persistence | after E2E, `fvm flutter run` (update install keeps data), screenshots | iPhone, iPad 11", iPad 13": skeleton on launch, then Bangla + dark + 12 of 12 read kept (`final_checks/iphone_*`, `ipad11_*`, `ipad13_*`) |
 | 2026-12-10 | P17: iOS observations | — | (a) A debug simulator build launched by `simctl` (without the Flutter tool) shows a white screen on this iOS runtime, also on a clean iPhone 17 sim → environment, not the app; used `flutter run` instead. (b) First relaunch came back light: the test process was killed ~0.6 s after tapping Dark, before the write finished. Test now waits and asserts `theme_mode=dark` and `locale` in the platform store → dark kept on relaunch. Not an app bug. |
 | 2026-12-10 | P17: host checks | format / analyze / test | 62 files 0 changed; no issues; 107 of 107 |
+| 2026-12-10 | P18: restructure checks | format / analyze / test after the moves + cleanups | 65 files 0 changed; no issues; **109 of 109** (2 new folder tests; adding a stray file makes them fail) |
+| 2026-12-10 | P18: generated files | `build_runner build -d` | Only the moved `.g.dart` files (router → `app_router.g.dart`, debug controls); no content diff otherwise |
+| 2026-12-10 | P18: splash + icon generated | `flutter_launcher_icons`, `flutter_native_splash:create` | Native diffs reviewed; `Info.plist` reformat + `UIStatusBarHidden` and the pbxproj symbol setting reverted (D-56) |
+| 2026-12-10 | P18: **K-17 found** | release APK on phone AVD, 3 cold starts after reinstall, then `pm clear` launches | "Couldn't load notices" with Wi-Fi + mobile connected. Temporary logging (removed): `OfflineFailure`; `connectivity_plus` = `none` for 10 s; system `nPerm=NONE`; APK lacked `INTERNET`. Build of `ccd4a83` → same → pre-existing |
+| 2026-12-10 | P18: K-17 fix verified | `INTERNET` in main manifest; release APK | Uninstall + fresh install: loads; 4 cleared-data launches: all load (some still in the 5 s skeleton at 3 s, all loaded at 7 s); airplane mode → error; airplane off + Retry → loads |
+| 2026-12-10 | P18: splash + icon on devices | release APK on phone AVD; iPhone 18 Pro sim | Android 12+ splash (brand circle on light surface) seen on first launch; launcher icon in dock + app search; iPhone launch screen light + dark. Warm starts show no splash (no delay) |
+| 2026-12-10 | P18: E2E regression | `fvm flutter test integration_test` | Android phone **PASS** (1:16 before the manifest change, 1:27 after); Android tablet **PASS** (1:26); iPhone **PASS** (1:05); iPad 11" **PASS** (1:06); iPad 13" **PASS** (1:07) — iOS relaunch screenshots refreshed in `final_checks/` |
+| 2026-12-10 | P18: iOS release build | `fvm flutter build ios --release --no-codesign` | Built (18.0 MB) with the new icon + launch assets |
 
 
 ## 4. Known issues, blockers & regression risks
@@ -158,6 +168,8 @@ _Last updated: 2026-12-10 (Prompt 17: final audit done — `docs/FINAL_COMPLIANC
 | K-10 | Info | Local AVD `Pixel_Tablet_Notice` created | Owner may delete: `avdmanager delete avd -n Pixel_Tablet_Notice` |
 | K-16 | Info | A physical Android device (`RRCW804KEGB`) appeared in `adb devices` once in P16, then disconnected before use | Not used; all device results are emulators |
 | K-08, R-04 | Notes | 6 s snackbars; immediate offline error | APPROVED (Prompt 14) |
+| K-17 | Bug (Android release) | Release APK could not see the network after a fresh install / cleared data on Android 17 → error screen with the network on (pre-existing; found P18) | **FIXED** (D-57, P18); verified on the phone AVD. Earlier P16 release checks passed, likely because of the emulator's install history; not investigated further |
+| R-08 | Regression | P18 moved files and changed the manifest | Retested: 109 host; E2E on 5 devices; release APK on phone |
 | R-07 | Regression | P16 fixes touched the menu, chip and translations | Retested: 107 of 107; phone + tablet on the rebuilt release APK; fresh clone |
 | — | Resolved | B-01, K-01, K-02, K-04–K-07, R-01–R-03, R-05, R-06 | Closed (see git history of this file for details) |
 
@@ -175,10 +187,10 @@ _Last updated: 2026-12-10 (Prompt 17: final audit done — `docs/FINAL_COMPLIANC
 ## 6. Final verification checklist (submission gate, CLAUDE.md §12)
 
 - [x] Fresh clone test (P16, `01a376c`).
-- [x] `flutter analyze` clean, `dart format` unchanged (P17).
-- [x] All tests pass: 107 host (P17) + end-to-end on 5 devices (P17).
+- [x] `flutter analyze` clean, `dart format` unchanged (P18).
+- [x] All tests pass: 109 host (P18) + end-to-end on 5 devices (P18).
 - [x] Brief p.2 manual checks on one phone (P13–P16) + E2E on Android, iPhone, iPad.
-- [x] Release builds (P16).
+- [x] Release builds (P16; Android fresh-install fix and iOS rebuild P18).
 - [x] README complete (P16; testing section P17).
 - [ ] AI usage log complete: **owner's ChatGPT prompts pending** (gap disclosed).
 - [x] Screenshots (18) + 30 s recording (P16).
@@ -204,11 +216,14 @@ _Last updated: 2026-12-10 (Prompt 17: final audit done — `docs/FINAL_COMPLIANC
 | `74b0a97` | 2026-12-10 | Record Prompt 15 commit IDs in the tracker | docs |
 | `01a376c` | 2026-12-10 | Fix attachment chip for screen readers and empty-switch label | Phase 7 (Prompt 16) |
 | `8671cc8` | 2026-12-10 | Finalize README, screenshots, recording and verification records | Phase 7 docs |
-| (next) | 2026-12-10 | End-to-end device test and final compliance audit | Prompt 17; see `git log` |
+| `87b84a6` | 2026-12-10 | Add end-to-end device test for the core flows | Prompt 17 |
+| `ccd4a83` | 2026-12-10 | Record final audit and multi-platform results | Prompt 17 docs |
+| (next) | 2026-12-10 | Folder organization, splash + icon, Android network fix, docs | Prompt 18; see `git log` |
 
 
 ## 8. Last relevant change & next steps
 
+- **Prompt 18 (refinements):** folders per D-55 + cleanups; splash + icon (D-56); K-17 Android release fix (D-57); 109 host tests + E2E on 5 devices PASS. Owner review pending.
 - **Prompt 17 (final audit):** brief reread; 39-item audit (`docs/FINAL_COMPLIANCE_REPORT.md`); end-to-end test on Android phone/tablet, iPhone, iPad 11"/13" (all PASS); iOS persistence verified; README testing section.
 - **Prompt 16:** final verification (`01a376c`, `8671cc8`). **Prompt 15:** optional features. **Prompt 14:** tablet. **Prompt 13:** mobile UI. **Prompt 12:** data layer.
 - **Next:** owner supplies ChatGPT prompts (S-05) and sets K-03 → owner go-ahead → submission.

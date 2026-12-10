@@ -11,7 +11,7 @@ Statuses: **PASS** (implemented and verified with evidence) · **PASS with note*
 | Android tablet | Pixel Tablet emulator (landscape, expanded layout) | End-to-end test PASS; manual checks P14–P16 incl. airplane mode |
 | iPhone | iPhone 18 Pro simulator | End-to-end test PASS; relaunch keeps read state, Bangla and dark (`final_checks/iphone_relaunch_*`) |
 | iPad | iPad Pro 11" (medium layout) and 13" (expanded layout) simulators, portrait | End-to-end test PASS on both; relaunch keeps state (`final_checks/ipad11_*`, `ipad13_*`) |
-| Host | macOS, Flutter 3.50.2 | 107 unit/widget/architecture tests; analyze; format; fresh clone |
+| Host | macOS, Flutter 3.50.2 | 109 unit/widget/architecture tests (P18); analyze; format; fresh clone |
 
 The end-to-end test runs the real `main()` (real 5 s mock delay, real storage and plugins) and drives the UI only. It covers the skeleton for the full 5 s, opening in place, badge countdown, failed save rollback and Retry, swipe both ways with Undo, category filter, attachment chip, pull to refresh, failed load and Retry, empty list, Mark all read rollback and Retry, caught up, stored read state, Bangla and dark mode.
 
@@ -72,6 +72,11 @@ Adaptive tablet layout (PO-01), debug "Reload notices" item and armed indicator,
 | iPad landscape on iOS | Headless simulators cannot rotate (K-09) | Landscape covered on the Android tablet and in widget tests |
 | Real physical devices | None used | All results are emulators/simulators |
 | Release signing | Not configured (assessment scope) | Android release APK runs (debug key); iOS release compiles |
+
+## Prompt 18 addendum
+
+- Folder organization (D-55) and native splash + icon (D-56): moves and cleanups only; 109 host tests and the end-to-end test pass again on all 5 devices.
+- **K-17 (found and fixed):** on Android 17 the release APK showed "Couldn't load notices" after a fresh install or cleared data, with the network on, because it lacked the `INTERNET` permission and so could not see the network. Pre-existing (same on the previous commit). Fixed by declaring the permission (D-57); verified with a fresh install, cleared-data launches and airplane mode.
 
 ## Result
 
