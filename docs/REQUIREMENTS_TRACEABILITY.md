@@ -2,7 +2,7 @@
 
 An internal development control set by the project owner. It is **not** a company deliverable.
 Source: `Assessment Brief.pdf`. Wording is quoted from the PDF. Statuses: NOT STARTED · IN PROGRESS · IMPLEMENTED — NOT VERIFIED · VERIFIED · BLOCKED · NON-COMPLIANT · OPTIONAL — OMITTED.
-Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 15; optional features). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
+Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-10 (Prompt 16; final verification, awaiting owner review before submission). Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
 
 ## Mandatory — functional, states, UI/UX, data
 
@@ -50,13 +50,13 @@ Columns *Files / Tests / Evidence* are filled in during implementation. Last upd
 
 | ID | Original wording | Ref | Status | Notes |
 |---|---|---|---|---|
-| S-01 | "Git repo with at least 3 meaningful commits." | p.3 Deliverables | NOT STARTED | Project is not yet a Git repo |
-| S-02 | "flutter analyze clean" | VERIFIED (Phase 4) | `flutter analyze`: no issues. Re-check at submission. |
-| S-03 | "code formatted" | VERIFIED (Phase 4) | `dart format --set-exit-if-changed`: 0 changed. Re-check at submission. |
-| S-04 | "README: how to run, key decisions, what you cut, and what you would do with more time." | p.3 | NOT STARTED | README is the template text |
-| S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | IN PROGRESS | `AI_USAGE_LOG.md` has Prompts 1–7. ChatGPT prompts for the instruction files are pending from the owner. README link pending. |
-| S-06 | "Screenshots of every screen on one phone" | p.3 | IN PROGRESS | Phone screenshots of every state captured (`docs/evidence/mobile_ui/` 01–30); supplementary tablet set (`docs/evidence/tablet_ui/`). Final submission set pending. |
-| S-07 | "plus a 30-second screen recording." | p.3 | NOT STARTED | |
+| S-01 | "Git repo with at least 3 meaningful commits." | p.3 Deliverables | VERIFIED | 11+ commits on private `origin/main` (tracker §7); fresh clone builds and passes all checks (P16) |
+| S-02 | "flutter analyze clean" | VERIFIED (P16) | `flutter analyze`: no issues, in the working copy and in a fresh clone of `01a376c` |
+| S-03 | "code formatted" | VERIFIED (P16) | `dart format --set-exit-if-changed .`: 0 changed, working copy and fresh clone |
+| S-04 | "README: how to run, key decisions, what you cut, and what you would do with more time." | p.3 | IMPLEMENTED (P16), owner review pending | All four sections written; run steps verified by the fresh clone test; links checked |
+| S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | IN PROGRESS | `AI_USAGE_LOG.md` has Prompts 1–16 verbatim; README links it and discloses the gap. **Open:** ChatGPT prompts for the instruction files (owner). |
+| S-06 | "Screenshots of every screen on one phone" | p.3 | VERIFIED (P16), owner review pending | `docs/screenshots/` 01–18, one phone (Pixel 10 Pro XL AVD, release build): every wireframe screen and state, bonus features, dark, Bangla; shown in the README |
+| S-07 | "plus a 30-second screen recording." | p.3 | VERIFIED (P16), owner review pending | `docs/recording/notice_101_demo.mp4`, 30.0 s, 672×1496 (screen aspect), same phone; frames checked |
 
 ## Optional (Bonus)
 

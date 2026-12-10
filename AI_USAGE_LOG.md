@@ -381,3 +381,22 @@ Test the new features, check for regressions, update the docs and push the chang
 
 - **Resulting changes:** Category filter chips in the wireframe chip row (D-49); swipe to mark read/unread with Undo and a new mock endpoint `POST /notices/{id}/unread` (D-48, D-51); attachment chips from links in notice text, links added to three added notices (D-50); 13 new EN/BN strings; 24 new tests; 14 device screenshots in `docs/evidence/bonus_features/`; tracker restructured (outdated statuses fixed, commit history, outstanding tests, final checklist with a fresh clone test, SDK issue K-03 and emulator-input finding K-11 kept open); matrix O-01–O-03.
 - **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 105 of 105 (all earlier tests unchanged); phone emulator: chips, combined filters, swipe read/unread, Undo, attachment chip + "Link copied", Bangla, restart persistence of a swiped-unread notice, no Flutter errors in logcat; tablet emulator: side-panel chips, swipe, attachment chips, dark mode. Found that the emulator windows receive real host touch input (`getevent`), which explains the earlier tablet glitch; contaminated captures were deleted. A held adb swipe did not toggle (adb artefact suspected; widget test with a held slow drag passes).
+
+## Prompt 16
+
+- **Date:** 2026-12-10
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Final verification and submission preparation
+
+```text
+D-48 and D-50 approved. Let's move on to the final verification and submission preparation.
+
+Follow our existing checklist, complete the outstanding tests, resolve the SDK issue and check the slow-swipe behaviour. Verify the release build and fresh clone setup.
+
+Finalize the README, AI usage log, screenshots and 30-second recording. Let me know if you need anything from my side.
+
+Update the tracker with the actual results and stop for my final review before submission.
+```
+
+- **Resulting changes:** Android Studio project Dart SDK pointed at the FVM SDK and a tracked VS Code setting (D-54; Android Studio's own Flutter SDK path left as a one-time owner setting, K-03); two bugs found on the device and fixed with tests: the attachment chip was unreachable for screen readers (K-14) and the "Return empty list" switch had a misleading label (D-52); final README; 18 final phone screenshots and a 30-second recording from the release build (D-53); tablet device checks in `docs/evidence/final_checks/`; tracker, matrix and decision log updated.
+- **Verification performed:** `flutter analyze` clean; `dart format` clean; `flutter test` 107 of 107 (new chip test fails without the fix); Android release APK built and run on phone and tablet emulators; iOS release build compiled without signing; slow and held swipes toggle on the device (K-12 resolved); tablet: single and swipe rollback with Retry, Undo, pull to refresh, Mark all read, caught up, offline with Retry, Bangla; device clipboard holds the copied link; recording checked frame by frame; fresh clone of `01a376c`: install, analyze, format, 107 tests and app launch all pass. TalkBack could not be driven reliably from the emulator (inconclusive; owner check requested).

@@ -8,24 +8,25 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21).
 
-_Last updated: 2026-12-10 (Prompt 15: optional features O-01–O-03 verified, awaiting owner review before submission work)_
+_Last updated: 2026-12-10 (Prompt 16: final verification done, awaiting owner final review before submission)_
 
 ---
 
 ## 1. Current phase
 
-**Phase 6: optional features O-01–O-03. DONE and verified** (105 automated tests; phone and tablet emulators; screenshots in `docs/evidence/bonus_features/`). Waiting for owner review before the submission phase.
-Done and owner-approved: foundation (Phase 2), data layer (3), mobile UI (4), tablet layout (4b).
-Remaining for submission: README completion (S-04), final phone screenshot set + 30 s recording (S-06, S-07), AI log completion (S-05), final verification checklist (§6).
+**Phase 7: final verification and submission preparation. DONE, awaiting the owner's final review** (107 automated tests; release builds Android + iOS; fresh clone test; phone and tablet device checks; final screenshots + 30 s recording; README).
+All earlier phases done and owner-approved (foundation, data layer, mobile UI, tablet layout, optional features).
+Open before submission: owner review; owner's ChatGPT prompts for the AI log (S-05); Android Studio SDK setting (K-03, one-time IDE setting); optional manual TalkBack pass (§5).
+
 
 ## 2. Feature status
 
 | Area | Req IDs | Impl (shared) | Mobile impl | Mobile test | Tablet impl | Tablet test | Notes |
 |---|---|---|---|---|---|---|---|
 | Requirements analysis, matrix, decisions | — | DONE | n/a | n/a | n/a | n/a | |
-| AI usage log | S-05 | IN PROGRESS | n/a | n/a | n/a | n/a | Prompts 1–15 recorded verbatim. ChatGPT prompts for the instruction files still pending from the owner. |
+| AI usage log | S-05 | IN PROGRESS | n/a | n/a | n/a | n/a | Prompts 1–16 recorded verbatim; README links it and discloses the gap. ChatGPT prompts for the instruction files still pending from the owner. |
 | Permanent rules (tracker, adaptive) | — | DONE | n/a | n/a | n/a | n/a | CLAUDE.md §6, §13; MASTER §11 |
-| FVM + project Flutter 3.50.2 | M-21 | DONE | n/a | n/a | n/a | n/a | PASS (§3). `.fvmrc` = 3.50.2. IDE setting open (K-03). |
+| FVM + project Flutter 3.50.2 | M-21 | DONE | n/a | n/a | n/a | n/a | PASS (§3, incl. fresh clone). IDE: project config fixed (D-54); Android Studio SDK path = owner setting (K-03). |
 | Git repo, `.gitignore`, remote, commits | S-01, D-17, D-23, D-26 | DONE | n/a | n/a | n/a | n/a | PASS. Private `origin/main`; history in §7. PDF never tracked. |
 | Dependencies + codegen | M-22–M-26 | DONE | n/a | n/a | n/a | n/a | PASS (§3). No dependency added for O-01–O-03. |
 | Feature-first structure, import rule | M-27, M-28, D-31 | DONE | n/a | n/a | n/a | n/a | PASS: `architecture_test.dart` (3) — includes the new files |
@@ -33,21 +34,22 @@ Remaining for submission: README completion (S-04), final phone screenshot set +
 | Theme mode (persisted) | M-29, D-12 | DONE | — | PASS | — | PASS | |
 | Localization EN/BN | M-26, D-39 | DONE | — | PASS | — | PASS | Parity test covers the 13 new keys |
 | Router (single route) | M-01, M-23 | DONE | — | PASS | — | PASS | Both layouts boot to the board in tests and on devices |
+| Release builds | — | DONE | PASS (APK installed + run on phone AVD) | — | PASS (APK on tablet AVD) | — | Android APK 53.0 MB (debug-key signed); iOS `--no-codesign` 17.9 MB built, not run (no signing) |
 | Board screen + menu (language, theme, debug, armed indicator) | M-01, M-20, D-12, D-37, D-43 | DONE | DONE | PASS | DONE | PASS | |
 | Mock data (12 notices) | M-19, M-32, D-50 | DONE | n/a | PASS | n/a | PASS | Starter n_001–n_005 unchanged (seed test); links added to n_006, n_009, n_011 (link test) |
 | Mock API, persistence, debug switches, offline | M-02, M-04, M-05, M-17, M-18, M-20, M-31, D-48 | DONE | n/a | PASS | n/a | PASS | Server 15 + repository 15 tests; device checks §3. Adds `POST /notices/{id}/unread` (D-48). |
 | Repository + controller state | M-02, M-14–M-16, D-08, D-13, D-22, D-30, D-33 | DONE | n/a | n/a | n/a | n/a | PASS: controller 20 tests. Shared by both layouts. |
-| Loading / empty / error / caught-up views | M-03–M-06, M-12, D-36, D-41, D-42 | DONE | DONE | PASS | DONE | PASS | Offline + caught-up not repeated on the tablet (shared widgets) |
+| Loading / empty / error / caught-up views | M-03–M-06, M-12, D-36, D-41, D-42 | DONE | DONE | PASS (P16 release build again) | DONE | PASS (P16: offline + caught up on the tablet) | |
 | Cards, unread distinction, in-place expansion | M-07, M-08, D-39, D-40, D-44, D-45 | DONE | DONE | PASS | DONE | PASS | |
-| Optimistic read, rollback, snackbar Retry | M-09, M-10, M-14, D-38 | DONE | DONE | PASS | DONE | Tests only | Not repeated on a tablet device (shared code) — §5 |
-| All/Unread chips + badge, Mark all read, double taps | M-13, M-15, M-16 | DONE | DONE | PASS | DONE | PASS (filter); Mark all: tests only | |
-| Pull to refresh | M-11 | DONE | DONE | PASS | DONE | Tests only | §5 |
+| Optimistic read, rollback, snackbar Retry | M-09, M-10, M-14, D-38 | DONE | DONE | PASS | DONE | PASS (P16 tablet AVD, release) | |
+| All/Unread chips + badge, Mark all read, double taps | M-13, M-15, M-16 | DONE | DONE | PASS | DONE | PASS (P16 tablet: Mark all read, caught up) | |
+| Pull to refresh | M-11 | DONE | DONE | PASS | DONE | PASS (P16 tablet) | |
 | Adaptive layout + state preservation | PO-01, D-20–D-22, D-46 | DONE | n/a | n/a | DONE | PASS | Full reload resets filters/open notices by design |
 | **Category filter chips** | O-01, D-49 | DONE | DONE | PASS (widget + phone) | DONE | PASS (widget + tablet AVD) | Filter survives a resize (widget test) |
-| **Swipe read/unread with Undo** | O-02, D-48, D-51 | DONE | DONE | PASS (widget + phone, incl. restart persistence) | DONE | PASS (widget + tablet AVD) | Swipe-save failure + Retry: widget test only. Screen-reader action: widget test only. |
-| **Attachment chips** | O-03, D-50 | DONE | DONE | PASS (widget + phone) | DONE | PASS (tablet AVD) | Clipboard content checked in the widget test, not on the device |
-| README | S-04 | IN PROGRESS | n/a | n/a | n/a | n/a | Run steps verified; decisions / cuts / more time still to write |
-| Screenshots / 30 s recording | S-06, S-07 | IN PROGRESS | — | — | — | — | Review sets: `mobile_ui/` 01–30, `tablet_ui/` 01–22, `bonus_features/` 01–14. Final submission set + recording pending. |
+| **Swipe read/unread with Undo** | O-02, D-48, D-51 | DONE | DONE | PASS (widget + phone, restart, slow held swipe P16) | DONE | PASS (P16 tablet: swipe-save failure + Retry, Undo) | Screen-reader action: widget test only (§5) |
+| **Attachment chips** | O-03, D-50 | DONE | DONE | PASS (widget + phone; device clipboard showed the URL, P16) | DONE | PASS (tablet AVD) | Screen-reader fix K-14 (P16) |
+| README | S-04 | DONE (P16) | n/a | n/a | n/a | n/a | All sections; run steps verified by fresh clone; links checked. Owner review pending. |
+| Screenshots / 30 s recording | S-06, S-07 | DONE (P16) | — | PASS (reviewed frame by frame) | — | n/a | Final: `docs/screenshots/` 01–18 + `docs/recording/notice_101_demo.mp4` (D-53). Review sets stay in `docs/evidence/`. |
 
 ## 3. Test results & evidence (actual runs only)
 
@@ -115,47 +117,66 @@ Remaining for submission: README completion (S-04), final phone screenshot set +
 | 2026-12-10 | P15: tablet (Pixel Tablet AVD, landscape expanded) | adb + screencap | Side panel: chips wrap to 2 rows (11); Exams filter + swipe → "Marked as unread" + attachment chips (12, pointer overlay on); dark (13) |
 | 2026-12-10 | P15: held-swipe check | adb `motionevent DOWN/MOVE…/UP` on phone | Did not toggle on release, although normal swipes did. Widget test with a slow drag + 500 ms hold before release PASSES, so the app handles it; the adb synthetic sequence is the likely cause (not confirmed). |
 | 2026-12-10 | P15: external input found (K-11) | `getevent -lt` on the tablet for 25 s with no adb commands sent | Real touch movement on `/dev/input/event1` (the emulator window's touchscreen). Tablet state changed between two of my captures with no input from me → screenshots taken then were deleted; evidence kept only from controlled steps. |
+| 2026-12-10 | P16: SDK config (K-03) | inspected `.idea/libraries/Dart_SDK.xml`, Android Studio `other.xml` | Project Dart SDK library pointed at the global `/Users/…/develop/flutter` → changed to `$PROJECT_DIR$/.fvm/flutter_sdk` (all 11 library roots exist there; backup kept). Added `.vscode/settings.json` in FVM's own format (`fvm install` leaves it unchanged). Android Studio's Flutter SDK path is an IDE-level setting → owner action. |
+| 2026-12-10 | P16: slow swipe (K-12) | phone: `input swipe` over 2.5 s; `motionevent` DOWN + 7 MOVEs 100 ms apart + 600 ms hold + UP | Both toggled the notice (prefs `n_005` false → true). The P15 failure came from MOVE events sent too fast, not from the app. **Resolved.** |
+| 2026-12-10 | P16: release build Android | `fvm flutter build apk --release`; install on phone + tablet AVD | Built (53.0 MB); installs and runs on both; cold start 1.85 s (`am start -W`) |
+| 2026-12-10 | P16: release build iOS | `fvm flutter build ios --release --no-codesign` | Built `Runner.app` (17.9 MB), Xcode build 54.5 s. Not installed (needs signing). |
+| 2026-12-10 | P16: final phone screenshots (release) | adb + screencap, `pm clear` first | 01–18 in `docs/screenshots/`, each opened and checked. Retaken: 01 (first capture was the launch splash), 10 (Retry tap missed), 11 (taken over the error view), 12–14 (a transient system green edge frame appeared; gone on retake), 18 (after the D-52 label fix). |
+| 2026-12-10 | P16: device bug — empty switch label | menu screenshot | "Return empty list" said "next request" but stays on (by design D-06) → new line (D-52) + widget test. **Fixed.** |
+| 2026-12-10 | P16: device bug — attachment chip a11y (K-14) | `uiautomator dump` | Chip merged into the card node, no own action (`excludeSemantics` dropped the chip's tap) → `container: true` + `onTap`. New semantics test; **mutation check: fails without the fix**. Device dump after fix: chip is its own clickable node. |
+| 2026-12-10 | P16: analyze / format / tests | `fvm flutter analyze`; `dart format --set-exit-if-changed`; `fvm flutter test` | No issues (one deprecation info in the new test, `containsSemantics` → `isSemantics`, fixed); 0 changed; **107 of 107 passed** (+2: empty-switch label, chip semantics) |
+| 2026-12-10 | P16: TalkBack (phone AVD) | enabled TalkBack via settings; adb taps; Alt+arrow keyboard navigation | **Inconclusive:** adb taps bypass TalkBack; keyboard navigation moved through header and chips, then stalled (a TalkBack notification dialog and host pointer hover interfered, K-11). TalkBack turned off. Owner manual check requested (§5). |
+| 2026-12-10 | P16: device clipboard | tap attachment chip (phone) | Android's clipboard preview showed `https://school.example/files/chapter-3-practice.pdf` + "Link copied" |
+| 2026-12-10 | P16: tablet (Pixel Tablet AVD, landscape, release) | adb, targets found via `uiautomator dump` | Fail next save → open notice → rollback + snackbar → Retry → read 7→6 (final_checks tablet 01–02); swipe with fail next save → rollback → Retry 6→5 (03–04); pull to refresh (05); Mark all read → "Nothing unread" (06); Unread → caught up (07; first capture tapped General because the chips had moved, retaken); airplane mode → error → reconnect → Retry → list (08–09); swipe → "Marked as unread" → Undo (10–11); Bangla (12) |
+| 2026-12-10 | P16: 30 s recording | `screenrecord --size 672x1496 --time-limit 30` (release, phone) | 30.0 s, 2.8 MB. Frames every 2 s + every 0.375 s around Undo checked: skeleton, open in place, rollback + Retry, Unread, swipe + Undo (notice returns at 21.25 s), Mark all read, caught up, pull to refresh. First attempt fell back to 720×1280 (distorted) → redone. |
+| 2026-12-10 | P16: fresh clone | `git clone` origin → `fvm install` → `fvm flutter pub get` → analyze → format → test → `build apk --debug` → install → launch | HEAD `01a376c`; 0 PDFs tracked; 11 generated files present (no build_runner needed); analyze no issues; 0 formatted; **107 of 107 passed**; app launched → skeleton → list; no app errors in logcat. `fvm install` rewrote `.vscode/settings.json` → file changed to FVM's format so clones stay clean. |
+| 2026-12-10 | P16: observation | screenshots | Header actions appear as the body starts its 250 ms cross-fade from skeleton to list (one frame in the recording, one capture); by design (`AnimatedSwitcher`), not a bug. |
+
 
 ## 4. Known issues, blockers & regression risks
 
 | ID | Type | Issue | Status |
 |---|---|---|---|
-| K-03 | **Open — SDK configuration** | The IDE was seen building with the global Flutter 3.47.9 instead of the project's FVM 3.50.2 | **Owner action:** point the IDE's Flutter SDK path at `.fvm/flutter_sdk`. All results in §3 were produced with `fvm flutter` (3.50.2). |
-| K-11 | **Open — test environment** | Emulator windows receive real touch input from the host (mouse/trackpad over the window), confirmed with `getevent` (P15). This explains the unreproduced tablet glitch in P14 (three notices opened during a menu tap) and the phone's changed state in P14. Not an app bug. | Mitigation: capture only controlled steps and re-check state before each capture; keep the mouse off the emulator windows during scripted checks. |
-| K-09 | Info | No iOS Simulator GUI app: iPad simulators run headless and cannot rotate | iPad landscape covered by the Pixel Tablet AVD + widget tests at 1194×834 dp |
-| K-10 | Info | Local AVD `Pixel_Tablet_Notice` created for testing | Owner may delete it: `avdmanager delete avd -n Pixel_Tablet_Notice` |
-| K-12 | Note | adb `motionevent` held-swipe sequence did not toggle on the phone; normal swipes and a widget test with a held slow drag do | Treated as an adb artefact (not confirmed). Recheck by hand on a device if wanted. |
-| K-08 | Note | Failure snackbars auto-hide after 6 s (D-38) | APPROVED by owner (Prompt 14) |
-| R-04 | Note | Offline loads fail immediately (no 5 s skeleton) | APPROVED by owner (Prompt 14) |
-| R-01 | Regression | Tablet layout touched shared widgets | Retested P14 + P15: all tests pass |
-| R-06 | Regression | O-01–O-03 touched the repository contract, mock server, controller, card, feed, filter bar | Retested: 105 of 105 tests (all previous tests unchanged); phone + tablet device checks |
-| — | Resolved | B-01 FVM clone (D-24) · K-01 small-text colour (D-25/D-35) · K-02 menu context · K-04 repo visibility (D-26) · K-05 Bangla heading (D-28) · K-06 AGP (D-29) · K-07 menu contrast · R-02 theme retest (P13/P14 contrast tables) · R-03 storage move · R-05 test helper | Closed |
+| K-03 | **Open — owner action (SDK configuration)** | Android Studio was building with the global Flutter 3.47.9 | Project files fixed (D-54): Dart SDK library → `.fvm/flutter_sdk`; VS Code setting tracked. **Owner:** Android Studio → Settings → Languages & Frameworks → Flutter → SDK path = `<project>/.fvm/flutter_sdk`, then confirm it shows 3.50.2. All results here used `fvm flutter` (3.50.2). |
+| K-11 | Open — test environment | Emulator windows receive real host pointer input (`getevent`, P15); also hover highlights and dialogs during the TalkBack attempt (P16) | Mitigation: capture only controlled steps, check each capture. Not an app bug. |
+| K-14 | Bug (a11y) | Attachment chip unreachable for screen readers (merged into the card) | **FIXED** (P16, `01a376c`); test + mutation check + device dump |
+| K-15 | Bug (copy) | "Return empty list" armed line said "next request" | **FIXED** (D-52, `01a376c`); test + screenshot 18 |
+| K-12 | Note | Held adb swipe did not toggle (P15) | **RESOLVED** (P16): slow and held swipes toggle; the earlier MOVEs were too fast |
+| K-09 | Info | iPad simulators headless, no rotation | iPad landscape covered by the Pixel Tablet AVD + widget tests |
+| K-10 | Info | Local AVD `Pixel_Tablet_Notice` created | Owner may delete: `avdmanager delete avd -n Pixel_Tablet_Notice` |
+| K-16 | Info | A physical Android device (`RRCW804KEGB`) appeared in `adb devices` once in P16, then disconnected before use | Not used; all device results are emulators |
+| K-08, R-04 | Notes | 6 s snackbars; immediate offline error | APPROVED (Prompt 14) |
+| R-07 | Regression | P16 fixes touched the menu, chip and translations | Retested: 107 of 107; phone + tablet on the rebuilt release APK; fresh clone |
+| — | Resolved | B-01, K-01, K-02, K-04–K-07, R-01–R-03, R-05, R-06 | Closed (see git history of this file for details) |
 
-## 5. Outstanding tests (not yet run, or covered by automated tests only)
 
-| Item | Coverage now | Planned |
+## 5. Outstanding tests
+
+| Item | Coverage now | Status |
 |---|---|---|
-| Single-save rollback, pull to refresh, Mark all read on a tablet device | Widget tests (shared widgets); phone device | Optional manual check on the tablet AVD |
-| Offline + caught-up states on a tablet device | Widget tests; phone device | Optional |
-| Swipe-save failure → Retry on a device | Widget test | Optional manual check |
-| Screen-reader swipe action (TalkBack / VoiceOver) | Widget test (custom semantics action present) | Manual TalkBack check before submission |
-| Clipboard content after tapping the attachment chip on a device | Widget test | Optional |
-| iPad landscape on a real iPad / Simulator GUI | Android tablet AVD + widget tests | Only if a Simulator GUI or device is available |
-| Release build (`flutter build apk --release` / iOS archive) | Not run; debug builds only | Final checklist |
-| Fresh clone build | Not run | Final checklist (§6) |
+| Screen reader (TalkBack / VoiceOver): card open/close, chip copy, swipe custom action | Widget tests (semantics, actions, mutation-checked chip); device node dump | **Owner manual check requested** (2 min on any phone): turn on TalkBack, open a notice, double-tap the attachment chip, use the actions menu on a card |
+| iPad landscape on a real iPad / Simulator GUI | Android tablet AVD + widget tests | Not possible here (K-09) |
+| Real phone (not emulator) | — | Optional; a connected phone would allow it (K-16) |
+| iOS run on a device | iOS release build compiles | Needs signing; not run |
+
+Completed in P16 (moved from this list): tablet single rollback, Mark all read, pull to refresh, offline, caught up, swipe-save failure → Retry, Undo, Bangla; device clipboard; slow swipe; release builds; fresh clone.
+
 
 ## 6. Final verification checklist (submission gate, CLAUDE.md §12)
 
-- [ ] **Fresh clone test:** clone `origin/main` into an empty folder → `fvm install` → `fvm flutter pub get` → `fvm dart run build_runner build --delete-conflicting-outputs` (only if generated files are missing) → `fvm flutter analyze` → `fvm flutter test` → `fvm flutter run` on a phone emulator. Confirms the README steps, no reliance on local files, and that the PDF is not in the repo.
-- [ ] `fvm flutter analyze` clean and `dart format --set-exit-if-changed .` unchanged on the final commit.
-- [ ] All tests pass on the final commit.
-- [ ] Brief p.2 manual checks on one phone: 5 s skeleton; empty state by commenting out the mock response; offline error + Retry after reconnecting; rollback + Retry; read state after restart.
-- [ ] README: how to run, key decisions, what was cut, what I would do with more time, link to the AI usage log.
-- [ ] AI usage log complete (owner's ChatGPT prompts added or their absence disclosed).
-- [ ] Screenshots of every screen on one phone + 30-second recording.
-- [ ] At least 3 meaningful commits (currently 10, §7); no PDF, secrets or build output tracked.
-- [ ] Independent requirement-by-requirement audit against the original PDF.
-- [ ] K-03 resolved or documented in the README.
+- [x] **Fresh clone test** (P16, `01a376c`): clone → `fvm install` → `pub get` → analyze → format → test (107/107) → build + run on the phone AVD. No build_runner needed; no PDF in the repo.
+- [x] `flutter analyze` clean and `dart format` unchanged (working copy + fresh clone).
+- [x] All tests pass (107 of 107).
+- [x] Brief p.2 manual checks on one phone (release build): 5 s skeleton (01); empty state (08; the literal comment-out was verified in P14); offline error + Retry after reconnecting (09–10); rollback + Retry (04); read state after restart (17).
+- [x] Release builds: Android APK (run on phone + tablet), iOS (compiled, not signed).
+- [x] README: how to run, key decisions, what was cut, more time, AI log link (owner review pending).
+- [ ] AI usage log complete: **owner's ChatGPT prompts pending** (absence disclosed in the log and the README).
+- [x] Screenshots of every screen on one phone (18) + 30 s recording (owner review pending).
+- [x] At least 3 meaningful commits (§7); no PDF, secrets or build output tracked.
+- [ ] K-03: Android Studio SDK path (owner, one-time IDE setting).
+- [ ] Independent requirement-by-requirement audit against the original PDF — after the owner's review, immediately before submission (CLAUDE.md §12).
+- [ ] Owner's final review and go-ahead.
+
 
 ## 7. Commit history (origin/main, private)
 
@@ -170,10 +191,13 @@ Remaining for submission: README completion (S-04), final phone screenshot set +
 | `0207737` | 2026-12-10 | Document tablet milestone with device evidence | Phase 4b docs |
 | `7dff773` | 2026-12-10 | Add category chips, swipe read/unread with Undo, attachment chips | Phase 6 (Prompt 15) |
 | `c29da75` | 2026-12-10 | Document optional features and clean up the tracker | Phase 6 docs |
-| (next) | 2026-12-10 | Record Prompt 15 commit IDs in the tracker | docs |
+| `74b0a97` | 2026-12-10 | Record Prompt 15 commit IDs in the tracker | docs |
+| `01a376c` | 2026-12-10 | Fix attachment chip for screen readers and empty-switch label | Phase 7 (Prompt 16) |
+| (next) | 2026-12-10 | Final README, screenshots, recording and verification records | Phase 7 docs; see `git log` |
+
 
 ## 8. Last relevant change & next steps
 
-- **Prompt 15 (optional features):** category chips in the wireframe chip row (D-49); swipe to mark read/unread with Undo, new `POST /notices/{id}/unread` (D-48, D-51); attachment chips from links in notice text (D-50); 24 new tests (105 total); phone + tablet device checks; tracker cleanup, commit history, outstanding tests, final checklist with fresh clone test; external emulator input identified (K-11).
-- **Prompt 14:** refinements + tablet layout (`97ea7ad`, `0207737`). **Prompt 13:** mobile UI (`4e0c3fc`, `9ba3f0a`). **Prompt 12:** data layer (`c99bbe3`, `5a0f235`).
-- **Next:** owner review → submission phase (§6).
+- **Prompt 16 (final verification):** SDK config (D-54, K-03 owner step left); slow swipe resolved (K-12); release builds; final screenshots + recording (D-53); two device-found bugs fixed (K-14 chip a11y, K-15 empty label / D-52); outstanding tablet checks done; fresh clone test passed; README finalised.
+- **Prompt 15:** optional features (`7dff773`, `c29da75`, `74b0a97`). **Prompt 14:** tablet (`97ea7ad`, `0207737`). **Prompt 13:** mobile UI (`4e0c3fc`, `9ba3f0a`). **Prompt 12:** data layer (`c99bbe3`, `5a0f235`).
+- **Next:** owner final review → owner's ChatGPT prompts + K-03 setting → final audit against the PDF (§6) → submission.
