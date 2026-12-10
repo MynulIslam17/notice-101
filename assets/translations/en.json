@@ -70,6 +70,7 @@
     "return_empty": "Return empty list",
     "reload": "Reload notices",
     "armed": "Armed: the next request is affected",
+    "empty_on": "On: every load returns no notices",
     "armed_tooltip": "Debug switch armed"
   },
   "time": {

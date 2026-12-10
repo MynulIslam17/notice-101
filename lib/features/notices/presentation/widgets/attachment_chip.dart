@@ -30,11 +30,16 @@ class AttachmentChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = linkLabel(link);
+    // Its own node with its own tap action: excludeSemantics drops the
+    // chip's built-in action, and without `container` the label would merge
+    // into the card, leaving screen-reader users unable to copy the link.
     return Semantics(
+      container: true,
       label: context.tr('notice.attachment', args: [label]),
       hint: context.tr('notice.attachment_hint'),
       excludeSemantics: true,
       button: true,
+      onTap: () => _copy(context),
       child: ActionChip(
         avatar: const Icon(Icons.attach_file_rounded),
         label: Text(label),

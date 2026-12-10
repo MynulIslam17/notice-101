@@ -313,6 +313,25 @@ void main() {
       expect(dot(), findsNothing, reason: 'fail-once switch was used');
     });
 
+    testWidgets('the empty-list switch says it stays on, and does', (
+      tester,
+    ) async {
+      await pumpNoticeApp(tester);
+      await openMenu(tester);
+      await tapMenuItem(tester, 'Return empty list');
+      await openMenu(tester);
+      expect(find.text('On: every load returns no notices'), findsOneWidget);
+      expect(find.text('Armed: the next request is affected'), findsNothing);
+      await tapMenuItem(tester, 'Reload notices');
+      expect(find.text('No notices yet'), findsOneWidget);
+      await openMenu(tester);
+      expect(
+        find.text('On: every load returns no notices'),
+        findsOneWidget,
+        reason: 'still on after a load',
+      );
+    });
+
     testWidgets('a chevron turns when a notice opens', (tester) async {
       await pumpNoticeApp(tester);
       double turns() => tester

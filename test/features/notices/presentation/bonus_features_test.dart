@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart' show SemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -249,6 +250,64 @@ void main() {
       await tester.pumpAndSettle();
       expect(copied, ['https://school.example/files/exam-routine.pdf']);
       expect(find.text('Link copied'), findsOneWidget);
+    });
+
+    testWidgets('screen readers reach the chip as its own button', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final copied = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copied.add((call.arguments as Map)['text'] as String);
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+
+      await pumpNoticeApp(tester);
+      await tester.scrollUntilVisible(
+        find.text(_attachmentTitle),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(_card(_attachmentTitle));
+      await tester.pumpAndSettle();
+      await tester.tap(_card(_attachmentTitle));
+      await tester.pumpAndSettle();
+
+      final chip = tester.getSemantics(find.byType(AttachmentChip));
+      expect(
+        chip,
+        isSemantics(
+          label: 'Attachment: exam-routine.pdf',
+          hint: 'Copies the link',
+          isButton: true,
+          hasTapAction: true,
+        ),
+      );
+      expect(
+        tester.getSemantics(_card(_attachmentTitle)).label,
+        isNot(contains('Attachment:')),
+        reason: 'the chip is not merged into the card',
+      );
+
+      tester
+          .renderObject(find.byType(AttachmentChip))
+          .owner!
+          .semanticsOwner!
+          .performAction(chip.id, SemanticsAction.tap);
+      await tester.pumpAndSettle();
+      expect(copied, ['https://school.example/files/exam-routine.pdf']);
+      handle.dispose();
     });
   });
 }

@@ -78,6 +78,9 @@ class BoardMenu extends ConsumerWidget {
           child: _DebugSwitchLabel(
             label: context.tr('debug.return_empty'),
             armed: debug.returnEmptyList,
+            // Unlike the fail-once switches, this one stays on until it is
+            // turned off.
+            armedNoteKey: 'debug.empty_on',
           ),
         ),
         PopupMenuItem(
@@ -102,10 +105,15 @@ class BoardMenu extends ConsumerWidget {
 /// A debug switch label; armed switches say so in words, not only with the
 /// check mark.
 class _DebugSwitchLabel extends StatelessWidget {
-  const _DebugSwitchLabel({required this.label, required this.armed});
+  const _DebugSwitchLabel({
+    required this.label,
+    required this.armed,
+    this.armedNoteKey = 'debug.armed',
+  });
 
   final String label;
   final bool armed;
+  final String armedNoteKey;
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +124,7 @@ class _DebugSwitchLabel extends StatelessWidget {
       children: [
         Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
         Text(
-          context.tr('debug.armed'),
+          context.tr(armedNoteKey),
           style: Theme.of(context).textTheme.labelSmall
               ?.copyWith(color: context.appColors.armedText),
         ),
