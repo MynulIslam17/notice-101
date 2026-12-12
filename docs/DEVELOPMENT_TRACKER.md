@@ -8,10 +8,11 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21).
 
-_Last updated 2026-12-12 (P36): demo video re-recorded from the final release with the fixed menu. Nothing pushed._
+_Last updated 2026-12-12 (P37): README reorganized for reviewers (preview, adaptive layout, architecture, supplementary tablet screenshots). Documentation only; nothing pushed._
 
 ## 1. Current phase
 
+- **P37 — README refinement: DONE.** Reorganized into overview, features, adaptive layout (600 / 840 dp), stack, setup, architecture, structure, decisions, testing, screenshots (phone required; tablet supplementary), demo video, cuts, future work and AI usage. Content and verified results preserved; links checked. No app change; no tests rerun.
 - **P36 — demo video re-recorded: DONE.** Release build of `f062443` (Flutter 3.50.3) on the Pixel 10 Pro XL emulator, scripted taps, trimmed to 30.0 s; reviewed frame by frame.
 - **P35 — menu width fix (K-27): DONE.** The header menu now has a fixed 280 dp width (D-63). Verified: new widget test (fails without the fix), host 112/112, analyze clean, format 66 files 0 changed, E2E PASS on the phone and tablet emulators; device width measured in all states. iOS not rerun: the change is platform-independent Flutter layout.
 - **P34 — submission finalization: DONE locally.** All work is committed on local `main`. A fresh clone of `2cdfc0d` installed the pinned SDK, needed no tracked changes after `pub get`, analyzed clean, formatted 65 files with 0 changes and passed 111/111 host tests. Test devices and simulators are shut down.
@@ -51,7 +52,7 @@ _Last updated 2026-12-12 (P36): demo video re-recorded from the final release wi
 | **Category filter chips** | O-01, D-49 | DONE | DONE | PASS (widget + phone; P19 combined with All/Unread, EN 9/9 + BN 8/8) | DONE | PASS (widget + tablet AVD; P19 combined, EN 9/9 + BN 8/8) | Filter survives a resize (widget test). P19 run on the release build of `21952af` code. Wraps to 2 rows on ~384 dp phones — intentional (D-59, owner-approved P23). |
 | **Swipe read/unread with Undo** | O-02, D-48, D-51 | DONE | DONE | PASS (widget + phone, restart, slow held swipe P16) | DONE | PASS (P16 tablet: swipe-save failure + Retry, Undo) | Screen-reader action covered by widget tests and owner-reported TalkBack (P23). K-24 swipe sequence fixed and verified (Pixel P32, A54 P33). |
 | **Attachment chips** | O-03, D-50 | DONE | DONE | PASS (widget + phone; device clipboard showed the URL, P16) | DONE | PASS (tablet AVD) | Screen-reader fix K-14 (P16) |
-| README | S-04 | DONE (P16) | n/a | n/a | n/a | n/a | All four required sections. Fresh clone tested at `01a376c`. Current testing and media notes reviewed. |
+| README | S-04 | DONE (P16) | n/a | n/a | n/a | n/a | All four required sections. Fresh clone tested at `01a376c`. Current testing and media notes reviewed. P37: reorganized for reviewers; phone/tablet preview; tablet screenshots as supplementary evidence; 30 local links and 15 anchors checked. |
 | Screenshots / 30 s recording | S-06, S-07 | DONE (screenshots P32; recording re-recorded P36) | — | PASS for screenshot coverage and recording duration | — | n/a | All 18 PNGs recaptured at 1344 × 2992. The updated MP4 is exactly 30.0 s at 672 × 1496 and shows the branded splash and completed refresh. Pixel release with K-24 and K-25 fixes, Flutter 3.50.2 (D-53). P36: recording replaced from the final release (Flutter 3.50.3, fixed menu). |
 
 ## 3. Test results & evidence (actual runs only)
@@ -184,6 +185,7 @@ _Last updated 2026-12-12 (P36): demo video re-recorded from the final release wi
 | 2026-12-12 | P35 menu width, after fix | Same method; EN light, each switch, Dark all armed / none armed, BN dark unarmed / armed; font scale 1.3 (restored to 1.0) | **280 dp in every case**; screenshots checked: no clipping, Bangla "On" note wraps to two lines |
 | 2026-12-12 | P35 host + E2E | `board_menu_test.dart` (new), `analyze`, `dart format`, `flutter test`, `flutter test integration_test` on emulator-5554 and emulator-5556 | New test fails without the fix (`{224, 280}`) and passes with it; analyze clean; 66 files 0 changed; **112/112** (twice); E2E PASS phone 1:10, tablet 1:11 |
 | 2026-12-12 | P36 demo recording | Release APK of `f062443` (53.1 MB, fresh install, `pm clear`) on emulator-5554; `screenrecord --size 672x1496 --bit-rate 6000000`; scripted `input tap`/`swipe`; AVFoundation trim of take 3 from 3.3 s; frames every 1 s and 0.5 s around the refresh | Take 1 discarded (taps before the list loaded, 28.4 s); take 2 discarded (2 s idle gap). Final: **30.0 s**, 672 × 1496, 2.2 MB, SHA-256 prefix `a471ec4b`. Splash; ~5 s skeleton; open, badge 7→6; menu at 280 dp; save fails → unread + Retry snackbar; Retry; Unread (5); Mark all read → caught up; All; refresh indicator clears ~27.8 s; list scrolls |
+| 2026-12-12 | P37 README links | Python check of every relative link and image against `git ls-files`, and of every contents anchor against the headings; domain imports and breakpoint names checked in the source | 30 local links/images all tracked; 15 anchors all match; domain layer has no UI or data imports; `AppBreakpoints` / `WindowSizeClass` in `app_theme.dart` |
 
 
 ### Submission review evidence
@@ -301,7 +303,8 @@ _Last updated 2026-12-12 (P36): demo video re-recorded from the final release wi
 | `2cdfc0d` | 2026-12-12 | Replace screenshots and demo recording with the corrected release | S-06, S-07 (captured P32) |
 | `e28a13a` | 2026-12-12 | Finalize submission documentation and AI usage log | Prompt 34; commits from `bc555ef` on are local only until K-22 is resolved |
 | `f062443` | 2026-12-12 | Keep the header menu at one width | Prompt 35 (K-27, D-63) |
-| (next) | 2026-12-12 | Re-record the demo video with the fixed menu | Prompt 36 (S-07) |
+| `0da0959` | 2026-12-12 | Re-record the demo video with the fixed menu | Prompt 36 (S-07) |
+| (next) | 2026-12-12 | Reorganize the README for reviewers | Prompt 37 (S-04) |
 
 
 ## 8. Remaining work

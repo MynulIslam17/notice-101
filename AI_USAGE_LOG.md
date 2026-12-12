@@ -28,7 +28,8 @@ The owner confirmed in Prompt 3 that ChatGPT helped prepare `MASTER_INSTRUCTIONS
 | 24–32 | Claude Code (24), Codex (25–32) | Independent review and fixes | Review; K-24/K-25 reproduced and fixed; Flutter 3.50.3 pin; media recaptured | committed in P34 |
 | 33–34 | Claude Code | Revalidation, finalization | Fixes rechecked; 111 tests and six-device E2E on 3.50.3; fresh clone; documentation finalized | `bc555ef`, `83db888`, `2cdfc0d`, `e28a13a` |
 | 35 | Claude Code | Owner-reported UI fix | Header menu kept at one width (K-27); 112 tests; E2E on phone and tablet emulators | `f062443` |
-| 36 | Claude Code | Demo video | 30 s recording re-recorded from the final release with the fixed menu | recording commit |
+| 36 | Claude Code | Demo video | 30 s recording re-recorded from the final release with the fixed menu | `0da0959` |
+| 37 | Claude Code | README | Reorganized for reviewers: preview, adaptive layout, architecture, supplementary tablet screenshots | README commit |
 
 The [development tracker](docs/DEVELOPMENT_TRACKER.md) holds the full test evidence; the [decision log](docs/DECISION_LOG.md) records each decision with the prompt that approved it.
 
@@ -945,3 +946,30 @@ Re-record the demo video with the fixed menu
 
 - **Resulting changes:** Replaced `docs/recording/notice_101_demo.mp4` with a new 30.0 s recording from the release build of `f062443` (Flutter 3.50.3) on the Pixel 10 Pro XL emulator, keeping the previous storyboard. README, tracker, matrix and compliance report updated. No app changes.
 - **Verification performed:** Three scripted takes; the first two were discarded (taps landed before the list loaded; an idle gap). The third was trimmed to exactly 30.0 s at 672 × 1496 and checked frame by frame: splash, about 5 s of skeleton, notice opened with the badge going from 7 to 6, the settings menu at its fixed width, save failure rolled back with Retry, Retry, Unread, Mark all read, caught up, and a completed pull to refresh.
+
+## Prompt 37
+
+- **Date:** 2026-12-12 15:21:35
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Make the README professional and easy for a technical reviewer to navigate
+
+```text
+Refine the README.md to make it professional, visually organized and easy for a technical reviewer to navigate.
+
+Add a prominent application preview near the beginning, showing actual mobile and tablet screenshots side by side. Highlight the adaptive layout as an additional feature and explain the existing responsive breakpoints at 600 dp and 840 dp.
+
+Organize the README with clear sections for the project overview, features, adaptive layout, technology stack, setup instructions, architecture, project structure, technical decisions, testing, screenshots, demonstration video, trade-offs, future improvements and AI usage.
+
+Present the project directory structure using a clean code block that accurately reflects the current codebase. Use consistent Markdown formatting, concise explanations, relative image paths and working documentation links.
+
+Preserve all existing assessment requirements, technical decisions and verified results. Ensure that the testing and recording information reflects the latest project state.
+
+Keep the required phone screenshots intact and present the tablet screenshots separately as supplementary evidence. Use existing screenshots where appropriate.
+
+Avoid unnecessary badges, decorative elements, repetitive content and excessive documentation.
+
+Update the AI usage log and development tracker accordingly, and commit the documentation changes locally. Do not modify the application code, repeat completed tests, push or submit anything.
+```
+
+- **Resulting changes:** `README.md` reorganized with a contents list and sections for overview, features, adaptive layout (breakpoint table for 600 and 840 dp), technology stack, getting started, architecture (layer diagram), project structure (tree built from the current `lib/`), key decisions, testing (table), screenshots, demo video, what was cut, future work, AI usage and credits. A phone/tablet preview sits at the top. The 18 phone screenshots are unchanged; four existing tablet and iPad captures that already include the category chips are shown separately as supplementary evidence (older tablet captures without the chips were left out). All decisions and verified results kept; the testing section now notes the Android E2E rerun after the menu fix. Tracker and this log updated. No app code changed.
+- **Verification performed:** Every relative link and image checked against the tracked files (30, none missing) and every contents link against the headings (15, all match). Breakpoint values, layout widths and domain-layer imports checked in the source. No tests rerun, as asked.

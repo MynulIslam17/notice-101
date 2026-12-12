@@ -55,10 +55,10 @@ app.*.map.json
 Assessment Brief.pdf
 
 # Secrets and local credentials (none are used; guard against accidents)
-.env
-.env.*
 *.pem
 *.p12
 *.p8
 *.mobileprovision
 .claude/settings.local.json
+config.bat
+node_modules
