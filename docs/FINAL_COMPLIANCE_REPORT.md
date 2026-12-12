@@ -55,7 +55,7 @@ The end-to-end test runs the real `main()` (real 5 s mock delay, real storage an
 | 34 | Deliverables (p.3) | Git repo, ≥ 3 meaningful commits | PASS | 12+ commits on private `origin/main` |
 | 35 | Deliverables (p.3) | `flutter analyze` clean, formatted | PASS | P17: no issues; 0 changed |
 | 36 | Deliverables (p.3) | README: run, decisions, cuts, more time | PASS | Fresh clone followed it (P16) |
-| 37 | Deliverables (p.3) | AI usage log: all prompts, one by one | **OPEN** | Prompts 1–20 verbatim. The owner's ChatGPT prompts for the instruction files are not yet supplied; the gap is disclosed |
+| 37 | Deliverables (p.3) | AI usage log: all prompts, one by one | **OPEN** | Prompts 1–22 verbatim. The owner's ChatGPT prompts for the instruction files are not yet supplied; the gap is disclosed |
 | 38 | Deliverables (p.3) | Screenshots of every screen on one phone + 30 s recording | PASS | `docs/screenshots/` 01–18; `docs/recording/notice_101_demo.mp4` (30.0 s) |
 | 39 | Scope (p.1) | "You must be able to know about every file and every design choice" | Owner | Decision log, README and tracker explain each choice; the owner should review them before an interview |
 
@@ -70,7 +70,7 @@ Adaptive tablet layout (PO-01), debug "Reload notices" item and armed indicator,
 | Offline (real network loss) on iOS | Simulators share the Mac's network | Verified on Android phone + tablet; iOS error path verified via debug switch. Owner can check on an iPhone or by briefly turning off the Mac's Wi-Fi |
 | TalkBack / VoiceOver by hand | Could not be driven reliably from an emulator (P16) | Semantics covered by widget tests (incl. mutation-checked chip test) |
 | iPad landscape on iOS | Headless simulators cannot rotate (K-09) | Landscape covered on the Android tablet and in widget tests |
-| Real physical devices | None used | All results are emulators/simulators |
+| Real physical devices | One Android phone only (Samsung A54); no physical iPhone/iPad | iOS results are simulators |
 | Release signing | Not configured (assessment scope) | Android release APK runs (debug key); iOS release compiles |
 
 ## Prompt 18 addendum
@@ -83,7 +83,8 @@ Adaptive tablet layout (PO-01), debug "Reload notices" item and armed indicator,
 - Combined status + category filters retested on the Android phone and tablet in English and Bangla: 34 of 34 checks pass (`docs/evidence/combined_filters/`).
 - Splash verified on the Android tablet, iPad 11" and 13" (light + dark) and the Android phone in dark mode; Android launcher label now "Notice 101" (owner's change), verified on a fresh release build.
 - Fixed: the unread badge's Bangla screen-reader label used Western digits (D-58); a misplaced doc comment from Prompt 18.
-- **Pending:** the full end-to-end rerun on all 5 devices after these changes (owner's plan: at the end).
+- Final run (Prompt 21, `0bbead1`): end-to-end PASS on 6 devices including a physical Samsung Galaxy A54 (Android 17); release build checked on the A54 (`docs/evidence/physical_device/`).
+- **Open:** K-22 (compromised remote; security blocker), K-23 (category chips wrap to two rows on ~384 dp phones; owner decision).
 
 ## Result
 

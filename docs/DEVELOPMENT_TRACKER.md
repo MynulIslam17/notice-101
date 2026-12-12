@@ -8,7 +8,7 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21).
 
-_Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher name and phone dark splash verified on a fresh release build; evidence saved; full cross-platform run deferred to the end by the owner)_
+_Last updated: 2026-12-12 (Prompt 21: final test run — host 109/109; end-to-end PASS on 6 devices incl. the physical Samsung Galaxy A54; release build checked on the A54; finding K-23; blocker K-22 still open, nothing pushed)_
 
 ---
 
@@ -16,6 +16,7 @@ _Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher na
 
 **Final audit (CLAUDE.md §12): DONE** (`docs/FINAL_COMPLIANCE_REPORT.md`, 39 items, P17). Host tests now 109 (P18–P20); end-to-end test last run on all 5 devices in P18; Flutter 3.50.2 latest stable (checked P17).
 **Prompt 18 (refinements): DONE, owner review pending.** Folders per D-55, splash + icon (D-56), Android release fix (D-57, K-17). 109 host tests; E2E PASS on all 5 devices again.
+**Prompt 21 (final test run): DONE.** At `0bbead1`: format/analyze clean, 109/109 host; E2E PASS on Android phone + tablet emulators, iPhone 18 Pro, iPad 11" + 13" sims and the **physical Samsung Galaxy A54 (Android 17)**. Release APK on the A54: fresh install loads, splash light + dark, launcher "Notice 101", combined filters EN 9/9 + BN 8/8, offline → Retry, restart keeps state. R-09 closed. New: K-23 (chips wrap to 2 rows on ~384 dp phones).
 **Prompt 20: DONE.** K-18 + K-19 fixed (`cae9196`), label committed (`fee071b`), launcher name + phone dark splash PASS on a fresh release build, evidence saved. **Full cross-platform E2E deferred to the end (owner); RETEST NEEDED after P19–P20 changes.**
 **Prompt 19 (verification only, no code changes by Claude): DONE.** Combined status + category filters 34 of 34 checks PASS (phone + tablet, EN + BN); tablet splash PASS on Android tablet, iPad 11", iPad 13" (light + dark). Label: merged manifest PASS, launcher check pending (K-21).
 **Open before submission:** S-05 AI log (owner's ChatGPT prompts); K-03 Android Studio SDK setting (owner); owner's go-ahead. Limitations listed in the report (iOS offline, manual screen reader, iPad landscape on iOS, no physical devices).
@@ -36,8 +37,8 @@ _Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher na
 | Theme mode (persisted) | M-29, D-12 | DONE | — | PASS | — | PASS | |
 | Localization EN/BN | M-26, D-39 | DONE | — | PASS | — | PASS | Parity test covers the 13 new keys; P20: badge screen-reader label uses Bangla digits (K-19) — widget test + device |
 | Router (single route) | M-01, M-23 | DONE | — | PASS | — | PASS | Both layouts boot to the board in tests and on devices |
-| End-to-end device test (`integration_test/app_flow_test.dart`) | all M-, O- flows | DONE | PASS (Android phone AVD) | — | PASS (Android tablet AVD) | — | Also PASS on iPhone 18 Pro, iPad Pro 11" and 13" simulators (P17). Real `main()`, real 5 s delay, UI-driven. |
-| Release builds | — | DONE | PASS (P18: fresh install + cleared-data launches load, after K-17 fix) | — | PASS (APK on tablet AVD, P16; manifest change covered by tablet E2E P18) | — | Android APK 53.1 MB (debug-key signed); iOS `--no-codesign` 18.0 MB built (P18), not run (no signing) |
+| End-to-end device test (`integration_test/app_flow_test.dart`) | all M-, O- flows | DONE | PASS (Android phone AVD; **physical Samsung A54**, P21) | — | PASS (Android tablet AVD) | — | Also PASS on iPhone 18 Pro, iPad Pro 11" and 13" simulators. Last full run P21 at `0bbead1` (6 devices). Real `main()`, real 5 s delay, UI-driven. |
+| Release builds | — | DONE | PASS (phone AVD; **physical A54, P21**: fresh install, first launch 631 ms, loads) | — | PASS (APK on tablet AVD, P16; manifest change covered by tablet E2E) | — | Android APK 53.1 MB (debug-key signed, versionName 1.0.0, P21 build at `0bbead1`); iOS `--no-codesign` 18.0 MB built (P18), not run (no signing) |
 | Native splash + app icon | D-56 | DONE | DONE | PASS (Android phone: light splash + launcher icon P18; dark splash P20) | DONE | PASS (P19: Android tablet light + dark; iPad 11" + 13" light + dark) | iPhone sim splash light + dark PASS (P18). Splash follows the system appearance, not the in-app theme (K-20, by design) |
 | Android launcher label "Notice 101" | D-56 (owner change, P19) | DONE (`fee071b`) | DONE | PASS (P20: fresh release APK `application-label:'Notice 101'`; launcher search shows "Notice 101") | DONE | Same APK (not separately installed on the tablet) | iOS shows "Notice 101" (iPad home screen, P19) |
 | Board screen + menu (language, theme, debug, armed indicator) | M-01, M-20, D-12, D-37, D-43 | DONE | DONE | PASS | DONE | PASS | |
@@ -155,6 +156,15 @@ _Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher na
 | 2026-12-10 | P18: K-17 fix verified | `INTERNET` in main manifest; release APK | Uninstall + fresh install: loads; 4 cleared-data launches: all load (some still in the 5 s skeleton at 3 s, all loaded at 7 s); airplane mode → error; airplane off + Retry → loads |
 | 2026-12-10 | P18: splash + icon on devices | release APK on phone AVD; iPhone 18 Pro sim | Android 12+ splash (brand circle on light surface) seen on first launch; launcher icon in dock + app search; iPhone launch screen light + dark. Warm starts show no splash (no delay) |
 | 2026-12-10 | P18: E2E regression | `fvm flutter test integration_test` | Android phone **PASS** (1:16 before the manifest change, 1:27 after); Android tablet **PASS** (1:26); iPhone **PASS** (1:05); iPad 11" **PASS** (1:06); iPad 13" **PASS** (1:07) — iOS relaunch screenshots refreshed in `final_checks/` |
+| 2026-12-12 | P21: build-input check (after K-22) | repo Gradle files, `~/.gradle` init scripts, pub + Gradle caches changed since 09:00, malware processes | Clean: no exec tasks, no init scripts; only CMake fingerprints of `jni` (build output); no `node -i/-e` processes or connections to 95.135.181.103 |
+| 2026-12-12 | P21: host | format / analyze / test at `0bbead1` | 65 files 0 changed; no issues; **109/109** |
+| 2026-12-12 | P21: E2E, 6 devices | `fvm flutter test integration_test -d …` (iOS `--no-uninstall`) | Android phone AVD **PASS** (1:15); iPhone 18 Pro **PASS** (1:06); iPad 11" **PASS** (1:06); iPad 13" **PASS** (1:06); Android tablet AVD **PASS** (1:26); **Samsung Galaxy A54 SM-A546E, Android 17, physical: PASS (1:11)**. Owner's two `flutter run` sessions on the A54 stopped first (owner approval) |
+| 2026-12-12 | P21: A54 release build | `build apk --release` at `0bbead1` (label "Notice 101", sha256 32fae1d3…); fresh install (first-install = last-update 10:15:54) | First launch: splash (One UI masks the icon to its squircle), skeleton, list loaded, `am start -W` 631 ms — K-17 fix holds on real hardware |
+| 2026-12-12 | P21: A54 combined filters | same adb script as P19 | EN **9/9 PASS**, BN **8/8 PASS**; badge screen-reader label `৫টি অপঠিত` (K-19 fix on device) |
+| 2026-12-12 | P21: A54 restart / offline / recovery | force-stop + relaunch; `cmd connectivity airplane-mode enable`; cold start; disable; Retry | Restart keeps Bangla + 5 unread; offline cold start → "নোটিশ লোড করা যায়নি" + Retry; network back → Retry loads (`physical_device/a54_offline_error_bn.png`) |
+| 2026-12-12 | P21: A54 dark splash + launcher | `cmd uimode night yes` → cold start (raw frame loop) → `night no`; One UI app drawer text | Icon on `#0F2530`, then dark skeleton; app drawer label "Notice 101" (text only; no home-screen screenshots kept for privacy) |
+| 2026-12-12 | P21: A54 settings restored | recorded before: airplane 0, night no | After: airplane 0, night no; app data cleared (`pm clear`) for the owner's manual checks |
+| 2026-12-12 | P21: K-23 found | A54 screenshots (1080 px @ 450 dpi ≈ 384 dp) | Filter `Wrap`: General (EN) / সাধারণ (BN) drops to a 2nd row. Emulator phone (wider) fits 1 row. Works; layout differs from D-49's "same chip row" on narrow phones |
 | 2026-12-12 | P20: K-18 + K-19 fix | `notice_filter_bar.dart`: doc comment back on `UnreadCountBadge`; label built from the same `formatDecimal` as the visible count | Analyze + format clean; Bangla widget test extended (semantics: "7 unread" in EN, "৭টি অপঠিত" in BN, no Western digit); **mutation check:** old `'$count'` → test fails; restored → passes |
 | 2026-12-12 | P20: host suite | `fvm flutter test` | **109 of 109 PASS** (count unchanged: an existing test was extended). First attempts waited on the Flutter lock held by the owner's terminal `flutter run`; the owner stopped it |
 | 2026-12-12 | P20: fresh release build | `fvm flutter build apk --release` (HEAD code + label); `aapt2 dump badging`; uninstall + install on phone AVD | 53.1 MB; `application-label:'Notice 101'`; `INTERNET` present |
@@ -182,15 +192,16 @@ _Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher na
 | K-12 | Note | Held adb swipe did not toggle (P15) | **RESOLVED** (P16): slow and held swipes toggle; the earlier MOVEs were too fast |
 | K-09 | Info | iPad simulators headless, no rotation | iPad landscape covered by the Pixel Tablet AVD + widget tests |
 | K-10 | Info | Local AVD `Pixel_Tablet_Notice` created | Owner may delete: `avdmanager delete avd -n Pixel_Tablet_Notice` |
-| K-16 | Info | A physical Android device (`RRCW804KEGB`) appears in `adb devices` (P16, again P19) | Not used (no approval); all device results are emulators; every adb command pinned to an emulator serial |
+| K-16 | Info | Physical Samsung Galaxy A54 (`RRCW804KEGB`, Android 17) | **Used in P21 with owner approval** (E2E + release checks; settings restored). Earlier results are emulators only |
 | K-08, R-04 | Notes | 6 s snackbars; immediate offline error | APPROVED (Prompt 14) |
 | K-22 | **BLOCKER — security** | `origin/main` was rewritten: `21952af` replaced by `6c276a1` (same message, parent and author time; unsigned) adding an auto-run VS Code task (`.vscode/tasks.json` → `node .vscode/ini`), a Gradle `startApi` task (`node service` before every Android build), obfuscated payloads (`.vscode/ini`, `android/service`), and removing `.env` from `.gitignore`. Same infection found in the owner's other local project `elite_trading`; 3 `node` processes from it held HTTPS connections to 95.135.181.103 (stopped with owner approval, P20). Local `notice_101` tree, hooks and history are clean; nothing pulled or run from `6c276a1` | **Open — owner:** secure the machine + GitHub account, then decide how to restore `origin/main` (force-push the clean local `main` needs approval). P20 commits are local only, not pushed |
+| K-23 | Design note (owner decision) | On ~384 dp phones (Samsung A54) the five chips wrap to two rows in EN and BN; D-49 describes one row (wireframe 1). Pre-existing since P15; functional, touch targets fine | **Open — owner decides:** accept and document, or change layout (owner asked to keep the filter design unchanged, so not changed) |
 | K-18 | Code quality (P18 slip) | `notice_filter_bar.dart`: `BoardFilterBar` was inserted between `UnreadCountBadge`'s doc comment and its class | **FIXED** (P20, `cae9196`); comment only |
 | K-19 | Localization (a11y, pre-existing since `4e0c3fc`) | Unread badge's screen-reader label uses `'$count'` → Bangla label "6টি অপঠিত" (Western digit) while the visible badge shows "৬" | **FIXED** (P20, `cae9196`, D-58); widget test + mutation check + device |
 | K-20 | Note (splash) | Native splash follows the system appearance; it cannot read the in-app theme. In-app Dark on a light-mode device → light splash, then dark app | Inherent to native splash; informational |
 | K-21 | Verification pending | Launcher label "Notice 101" on a device needs a new APK; was blocked by the Flutter lock | **RESOLVED** (P20): fresh release APK, launcher shows "Notice 101" |
 | K-17 | Bug (Android release) | Release APK could not see the network after a fresh install / cleared data on Android 17 → error screen with the network on (pre-existing; found P18) | **FIXED** (D-57, P18); verified on the phone AVD. Earlier P16 release checks passed, likely because of the emulator's install history; not investigated further |
-| R-09 | Regression | P19–P20: label (manifest) and the badge label | Host 109/109; device checks on the phone (label, splash, badge label). **RETEST NEEDED:** full E2E on 5 devices — deferred by the owner to the final cross-platform run |
+| R-09 | Regression | P19–P20: label (manifest) and the badge label | Host 109/109; device checks on the phone (label, splash, badge label). **DONE (P21):** E2E PASS on 6 devices incl. the physical A54 |
 | R-08 | Regression | P18 moved files and changed the manifest | Retested: 109 host; E2E on 5 devices; release APK on phone |
 | R-07 | Regression | P16 fixes touched the menu, chip and translations | Retested: 107 of 107; phone + tablet on the rebuilt release APK; fresh clone |
 | — | Resolved | B-01, K-01, K-02, K-04–K-07, R-01–R-03, R-05, R-06 | Closed (see git history of this file for details) |
@@ -203,14 +214,14 @@ _Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher na
 | Real network loss on iOS | Android phone + tablet (airplane mode); iOS error path via debug switch (E2E) | Not possible on simulators; owner may check on an iPhone or by turning off the Mac's Wi-Fi briefly |
 | Screen reader by hand (TalkBack / VoiceOver) | Widget tests (semantics, actions, mutation-checked chip) | Owner manual check requested (optional) |
 | iPad landscape on iOS | Android tablet landscape (E2E + manual); widget tests | Not possible (K-09) |
-| Physical devices | — | None used; all results on emulators/simulators |
+| Physical devices | Samsung Galaxy A54 (Android 17): E2E + release checks (P21) | No physical iPhone/iPad (iOS results are simulators) |
 
 
 ## 6. Final verification checklist (submission gate, CLAUDE.md §12)
 
 - [x] Fresh clone test (P16, `01a376c`).
 - [x] `flutter analyze` clean, `dart format` unchanged (P18).
-- [x] All tests pass: 109 host (P20) + end-to-end on 5 devices (P18; rerun pending, R-09).
+- [x] All tests pass: 109 host + end-to-end on 6 devices incl. a physical phone (P21, `0bbead1`).
 - [x] Brief p.2 manual checks on one phone (P13–P16) + E2E on Android, iPhone, iPad.
 - [x] Release builds (P16; Android fresh-install fix and iOS rebuild P18).
 - [x] README complete (P16; testing section P17).
@@ -222,7 +233,9 @@ _Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher na
 - [ ] Owner's final review and go-ahead.
 - [x] Owner's label change committed (`fee071b`); launcher label checked on a device (P20).
 - [x] K-18 / K-19 fixed (`cae9196`).
-- [ ] Final cross-platform E2E run after P19–P20 changes (R-09; owner's plan: at the end).
+- [x] Final cross-platform E2E run (P21).
+- [ ] K-22 security blocker resolved (account/machine secured; `origin/main` restored).
+- [ ] Owner's manual checks on the physical phone (list in P21 hand-off).
 
 
 ## 7. Commit history (origin/main, private)
@@ -248,14 +261,17 @@ _Last updated: 2026-12-12 (Prompt 20: K-18 + K-19 fixed with a test; launcher na
 | `21952af` | 2026-12-10 | Document Prompt 18 refinements and regression results | Prompt 18 docs |
 | `fee071b` | 2026-12-12 | Rename Android launcher label to Notice 101 (owner's change) | Prompt 19–20 |
 | `cae9196` | 2026-12-12 | Localize unread badge screen-reader digits and fix its doc comment | Prompt 20 |
-| (this docs commit) | 2026-12-12 | Record Prompt 19–20 checks, evidence and commit IDs | Prompt 20 docs; see `git log` |
+| `f5c9774` | 2026-12-12 | Record Prompt 19-20 checks, evidence and commit IDs | Prompt 20 docs |
+| `0bbead1` | 2026-12-12 | Record compromised remote as a blocker | Prompt 20 (K-22) |
+| (this docs commit) | 2026-12-12 | Record final test run on six devices | Prompt 21; local only until K-22 is resolved |
 
 
 ## 8. Last relevant change & next steps
 
 - **Prompt 20:** K-18 + K-19 fixed (`cae9196`), label committed (`fee071b`), launcher name + phone dark splash verified, evidence saved, stale doc references corrected.
+- **Prompt 21:** final test run PASS on 6 devices incl. physical A54; release checks on the A54; K-23 found (owner decision).
 - **BLOCKER K-22:** remote compromised; nothing pushed since. Owner secures account/machine and approves how to restore `origin/main` before any push.
-- **Next:** final cross-platform run (owner's plan): E2E on Android phone + tablet, iPhone, iPad 11" + 13" (R-09) → owner supplies ChatGPT prompts (S-05), sets K-03 → final review → submission (owner's go-ahead only).
+- **Next:** owner secures machine/account and approves restoring `origin/main` (K-22) → owner's manual checks on the A54 → decide K-23 → ChatGPT prompts (S-05), K-03 → final review → submission (owner's go-ahead only).
 - **Prompt 19 (verification):** label verified in the merged manifest; combined filters PASS on phone + tablet in EN + BN; tablet splash PASS (Android tablet, iPad 11"/13", light + dark). No code changed by Claude. Open: K-18, K-19 (await approval), K-21 (launcher check), owner's label change uncommitted.
 - **Prompt 18 (refinements):** folders per D-55 + cleanups; splash + icon (D-56); K-17 Android release fix (D-57); 109 host tests + E2E on 5 devices PASS. Owner review pending.
 - **Prompt 17 (final audit):** brief reread; 39-item audit (`docs/FINAL_COMPLIANCE_REPORT.md`); end-to-end test on Android phone/tablet, iPhone, iPad 11"/13" (all PASS); iOS persistence verified; README testing section.

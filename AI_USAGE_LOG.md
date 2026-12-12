@@ -496,3 +496,28 @@ Verification performed:
 - format, analyze clean; 109 of 109 host tests; the new label checks fail with the old code (mutation check).
 - Fresh release APK: label "Notice 101" (APK and launcher); dark splash on the phone emulator; badge label read on the device in English and Bangla.
 - Full end-to-end run on all devices deferred to the end, as the owner asked.
+
+## Prompt 21
+
+```text
+My physical Android device is connected, so include it in the final testing alongside the emulators and iOS simulators. Test the release build on the actual phone, record the results in the tracker, and let me know which checks I should perform manually.
+```
+
+Resulting changes:
+- None to the app. Build inputs checked for tampering first (after the K-22 finding). Host checks and the end-to-end test run on the five emulators/simulators; physical-device work paused for the owner's approval to stop the running `flutter run` sessions and change device settings.
+
+## Prompt 22
+
+```text
+Go ahead with the physical device testing. You can stop both Flutter sessions, uninstall and reinstall Notice 101, and temporarily change airplane mode and system appearance for testing. Restore the original device settings afterwards.
+
+Complete the remaining checks, update the tracker and let me know what I should test manually.
+```
+
+Resulting changes:
+- No app changes. Tracker updated (final test run, K-23); evidence saved in `docs/evidence/physical_device/`.
+
+Verification performed:
+- format, analyze clean; 109 of 109 host tests at `0bbead1`.
+- End-to-end test PASS on six devices: Android phone and tablet emulators, iPhone 18 Pro, iPad 11" and 13" simulators, and the physical Samsung Galaxy A54 (Android 17).
+- Release APK on the A54: fresh install loads; splash light and dark; launcher "Notice 101"; combined filters EN 9/9 and BN 8/8; offline error and Retry; restart keeps state. Device settings restored (airplane off, light mode).

@@ -2,7 +2,7 @@
 
 An internal development control set by the project owner. It is **not** a company deliverable.
 Source: `Assessment Brief.pdf`. Wording is quoted from the PDF. Statuses: NOT STARTED · IN PROGRESS · IMPLEMENTED — NOT VERIFIED · VERIFIED · BLOCKED · NON-COMPLIANT · OPTIONAL — OMITTED.
-Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-12 (Prompt 20; Bangla screen-reader digits for the unread badge D-58; Android label "Notice 101"; combined filters EN + BN and tablet splash verified in Prompt 19; full end-to-end rerun pending at the end). Final audit: `docs/FINAL_COMPLIANCE_REPORT.md`. Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
+Columns *Files / Tests / Evidence* are filled in during implementation. Last updated: 2026-12-12 (Prompt 21; final test run: 109 host tests; end-to-end PASS on 6 devices incl. a physical Samsung Galaxy A54; release build checked on the A54). Final audit: `docs/FINAL_COMPLIANCE_REPORT.md`. Progress dashboard: `docs/DEVELOPMENT_TRACKER.md`.
 
 ## Mandatory — functional, states, UI/UX, data
 
@@ -54,7 +54,7 @@ Columns *Files / Tests / Evidence* are filled in during implementation. Last upd
 | S-02 | "flutter analyze clean" | VERIFIED (P16) | `flutter analyze`: no issues, in the working copy and in a fresh clone of `01a376c` |
 | S-03 | "code formatted" | VERIFIED (P16) | `dart format --set-exit-if-changed .`: 0 changed, working copy and fresh clone |
 | S-04 | "README: how to run, key decisions, what you cut, and what you would do with more time." | p.3 | IMPLEMENTED (P16), owner review pending | All four sections written; run steps verified by the fresh clone test; links checked |
-| S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | IN PROGRESS | `AI_USAGE_LOG.md` has Prompts 1–20 verbatim; README links it and discloses the gap. **Open:** ChatGPT prompts for the instruction files (owner). |
+| S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | IN PROGRESS | `AI_USAGE_LOG.md` has Prompts 1–22 verbatim; README links it and discloses the gap. **Open:** ChatGPT prompts for the instruction files (owner). |
 | S-06 | "Screenshots of every screen on one phone" | p.3 | VERIFIED (P16), owner review pending | `docs/screenshots/` 01–18, one phone (Pixel 10 Pro XL AVD, release build): every wireframe screen and state, bonus features, dark, Bangla; shown in the README |
 | S-07 | "plus a 30-second screen recording." | p.3 | VERIFIED (P16), owner review pending | `docs/recording/notice_101_demo.mp4`, 30.0 s, 672×1496 (screen aspect), same phone; frames checked |
 
