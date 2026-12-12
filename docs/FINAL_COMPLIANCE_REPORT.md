@@ -55,7 +55,7 @@ The end-to-end test runs the real `main()` (real 5 s mock delay, real storage an
 | 34 | Deliverables (p.3) | Git repo, ≥ 3 meaningful commits | PASS | 12+ commits on private `origin/main` |
 | 35 | Deliverables (p.3) | `flutter analyze` clean, formatted | PASS | P17: no issues; 0 changed |
 | 36 | Deliverables (p.3) | README: run, decisions, cuts, more time | PASS | Fresh clone followed it (P16) |
-| 37 | Deliverables (p.3) | AI usage log: all prompts, one by one | **OPEN** | Prompts 1–17 verbatim. The owner's ChatGPT prompts for the instruction files are not yet supplied; the gap is disclosed |
+| 37 | Deliverables (p.3) | AI usage log: all prompts, one by one | **OPEN** | Prompts 1–20 verbatim. The owner's ChatGPT prompts for the instruction files are not yet supplied; the gap is disclosed |
 | 38 | Deliverables (p.3) | Screenshots of every screen on one phone + 30 s recording | PASS | `docs/screenshots/` 01–18; `docs/recording/notice_101_demo.mp4` (30.0 s) |
 | 39 | Scope (p.1) | "You must be able to know about every file and every design choice" | Owner | Decision log, README and tracker explain each choice; the owner should review them before an interview |
 
@@ -77,6 +77,13 @@ Adaptive tablet layout (PO-01), debug "Reload notices" item and armed indicator,
 
 - Folder organization (D-55) and native splash + icon (D-56): moves and cleanups only; 109 host tests and the end-to-end test pass again on all 5 devices.
 - **K-17 (found and fixed):** on Android 17 the release APK showed "Couldn't load notices" after a fresh install or cleared data, with the network on, because it lacked the `INTERNET` permission and so could not see the network. Pre-existing (same on the previous commit). Fixed by declaring the permission (D-57); verified with a fresh install, cleared-data launches and airplane mode.
+
+## Prompt 19–20 addendum
+
+- Combined status + category filters retested on the Android phone and tablet in English and Bangla: 34 of 34 checks pass (`docs/evidence/combined_filters/`).
+- Splash verified on the Android tablet, iPad 11" and 13" (light + dark) and the Android phone in dark mode; Android launcher label now "Notice 101" (owner's change), verified on a fresh release build.
+- Fixed: the unread badge's Bangla screen-reader label used Western digits (D-58); a misplaced doc comment from Prompt 18.
+- **Pending:** the full end-to-end rerun on all 5 devices after these changes (owner's plan: at the end).
 
 ## Result
 

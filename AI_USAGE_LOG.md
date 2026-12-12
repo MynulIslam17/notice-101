@@ -456,3 +456,43 @@ Verification performed:
 - format, analyze: clean; 109 of 109 host tests; `build_runner` produced no unexpected diff.
 - End-to-end test PASS on Android phone and tablet emulators, iPhone 18 Pro, iPad Pro 11" and 13" simulators.
 - Release APK: fresh install, cleared-data launches and airplane mode checked on the phone emulator; iOS release build compiled; splash and icon checked by screenshots (Android phone, iPhone).
+
+## Prompt 19
+
+```text
+I've manually changed the Android app label to "Notice 101".
+
+Please verify the change, retest the combined status and category filters in English and Bangla, and complete the remaining splash screen checks on tablets.
+
+Review the existing test evidence first and avoid repeating completed tests unnecessarily. Don't make any further changes without my approval. Update the tracker and report any remaining issues before submission.
+```
+
+Resulting changes:
+- No application or project changes by Claude. Only `docs/DEVELOPMENT_TRACKER.md` and this log were updated; the owner's label edit is left uncommitted.
+
+Verification performed:
+- Label: merged release manifest shows "Notice 101" (Gradle manifest step); launcher check pending (K-21).
+- Combined status + category filters on the Android phone and tablet emulators, English and Bangla: 34 of 34 checks pass.
+- Splash on the Android tablet, iPad 11" and iPad 13", light and dark: pass.
+- Findings reported, not fixed: K-18 (misplaced doc comment from Prompt 18), K-19 (Bangla screen-reader label digits), K-20 (splash follows system appearance).
+
+## Prompt 20
+
+```text
+Yes, fix the misplaced doc comment and the Bangla screen-reader count digits, and add the relevant tests. Save the screenshots and verify the Android launcher name and dark-mode splash with a fresh release build.
+
+Review the latest tracker and complete the remaining approved tasks. Correct any outdated documentation or missing commit references, and avoid repeating tests that are already covered.
+
+Keep the existing filter design and splash behaviour unchanged. Run the relevant regression tests, update the tracker, commit and push the changes, and let me know if anything is still pending.
+
+We'll do the full cross-platform testing at the end. Don't submit yet.
+```
+
+Resulting changes:
+- Unread badge: doc comment restored to `UnreadCountBadge`; screen-reader label uses the locale's digits (D-58). Bangla widget test extended. Filter design and splash unchanged.
+- Owner's Android label change committed; Prompt 19 screenshots saved under `docs/evidence/`; stale prompt ranges, test counts and commit references corrected in the tracker, matrix, decision log and compliance report.
+
+Verification performed:
+- format, analyze clean; 109 of 109 host tests; the new label checks fail with the old code (mutation check).
+- Fresh release APK: label "Notice 101" (APK and launcher); dark splash on the phone emulator; badge label read on the device in English and Bangla.
+- Full end-to-end run on all devices deferred to the end, as the owner asked.
