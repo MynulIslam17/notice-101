@@ -8,14 +8,15 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21).
 
-_Last updated 2026-12-12 (P35): header menu keeps one width (K-27, D-63); host 112/112, E2E PASS on the Android phone and tablet emulators. Nothing pushed._
+_Last updated 2026-12-12 (P36): demo video re-recorded from the final release with the fixed menu. Nothing pushed._
 
 ## 1. Current phase
 
+- **P36 — demo video re-recorded: DONE.** Release build of `f062443` (Flutter 3.50.3) on the Pixel 10 Pro XL emulator, scripted taps, trimmed to 30.0 s; reviewed frame by frame.
 - **P35 — menu width fix (K-27): DONE.** The header menu now has a fixed 280 dp width (D-63). Verified: new widget test (fails without the fix), host 112/112, analyze clean, format 66 files 0 changed, E2E PASS on the phone and tablet emulators; device width measured in all states. iOS not rerun: the change is platform-independent Flutter layout.
 - **P34 — submission finalization: DONE locally.** All work is committed on local `main`. A fresh clone of `2cdfc0d` installed the pinned SDK, needed no tracked changes after `pub get`, analyzed clean, formatted 65 files with 0 changes and passed 111/111 host tests. Test devices and simulators are shut down.
 - **Tested application:** `2cdfc0d` on Flutter 3.50.3 / Dart 3.14.3 (P33–P34): host 111/111, E2E PASS on all six devices, Android release and iOS `--no-codesign` builds, A54 release fresh install and the exact K-24 sequence. The documentation commit after it changes no app code.
-- **Submission media:** 18 screenshots and the 30 s recording from the Pixel release containing both fixes, built with Flutter 3.50.2 (P32). App source is unchanged since then apart from the regenerated provider hash; reviewed in P33.
+- **Submission media:** 18 screenshots from the Pixel release containing both fixes, built with Flutter 3.50.2 (P32; screenshot 18 already shows the final menu width). The 30 s recording was re-recorded in P36 from the final release on Flutter 3.50.3.
 - **Open, owner action:** repository delivery (K-22) and the original ChatGPT prompts (S-05). Owner go-ahead before any push or submission.
 
 ## 2. Feature status
@@ -51,7 +52,7 @@ _Last updated 2026-12-12 (P35): header menu keeps one width (K-27, D-63); host 1
 | **Swipe read/unread with Undo** | O-02, D-48, D-51 | DONE | DONE | PASS (widget + phone, restart, slow held swipe P16) | DONE | PASS (P16 tablet: swipe-save failure + Retry, Undo) | Screen-reader action covered by widget tests and owner-reported TalkBack (P23). K-24 swipe sequence fixed and verified (Pixel P32, A54 P33). |
 | **Attachment chips** | O-03, D-50 | DONE | DONE | PASS (widget + phone; device clipboard showed the URL, P16) | DONE | PASS (tablet AVD) | Screen-reader fix K-14 (P16) |
 | README | S-04 | DONE (P16) | n/a | n/a | n/a | n/a | All four required sections. Fresh clone tested at `01a376c`. Current testing and media notes reviewed. |
-| Screenshots / 30 s recording | S-06, S-07 | DONE (recaptured P32, reviewed P33) | — | PASS for screenshot coverage and recording duration | — | n/a | All 18 PNGs recaptured at 1344 × 2992. The updated MP4 is exactly 30.0 s at 672 × 1496 and shows the branded splash and completed refresh. Pixel release with K-24 and K-25 fixes, Flutter 3.50.2 (D-53). |
+| Screenshots / 30 s recording | S-06, S-07 | DONE (screenshots P32; recording re-recorded P36) | — | PASS for screenshot coverage and recording duration | — | n/a | All 18 PNGs recaptured at 1344 × 2992. The updated MP4 is exactly 30.0 s at 672 × 1496 and shows the branded splash and completed refresh. Pixel release with K-24 and K-25 fixes, Flutter 3.50.2 (D-53). P36: recording replaced from the final release (Flutter 3.50.3, fixed menu). |
 
 ## 3. Test results & evidence (actual runs only)
 
@@ -182,6 +183,7 @@ _Last updated 2026-12-12 (P35): header menu keeps one width (K-27, D-63); host 1
 | 2026-12-12 | P35 menu width, before fix | Debug APK on the phone emulator; uiautomator bounds of the open menu | EN: 224 dp unarmed → 280 dp with any switch armed → 224 dp after disarming; BN: 224 → 280 dp. Cause: Material popup sizes to intrinsic width in 56 dp steps (max 280) |
 | 2026-12-12 | P35 menu width, after fix | Same method; EN light, each switch, Dark all armed / none armed, BN dark unarmed / armed; font scale 1.3 (restored to 1.0) | **280 dp in every case**; screenshots checked: no clipping, Bangla "On" note wraps to two lines |
 | 2026-12-12 | P35 host + E2E | `board_menu_test.dart` (new), `analyze`, `dart format`, `flutter test`, `flutter test integration_test` on emulator-5554 and emulator-5556 | New test fails without the fix (`{224, 280}`) and passes with it; analyze clean; 66 files 0 changed; **112/112** (twice); E2E PASS phone 1:10, tablet 1:11 |
+| 2026-12-12 | P36 demo recording | Release APK of `f062443` (53.1 MB, fresh install, `pm clear`) on emulator-5554; `screenrecord --size 672x1496 --bit-rate 6000000`; scripted `input tap`/`swipe`; AVFoundation trim of take 3 from 3.3 s; frames every 1 s and 0.5 s around the refresh | Take 1 discarded (taps before the list loaded, 28.4 s); take 2 discarded (2 s idle gap). Final: **30.0 s**, 672 × 1496, 2.2 MB, SHA-256 prefix `a471ec4b`. Splash; ~5 s skeleton; open, badge 7→6; menu at 280 dp; save fails → unread + Retry snackbar; Retry; Unread (5); Mark all read → caught up; All; refresh indicator clears ~27.8 s; list scrolls |
 
 
 ### Submission review evidence
@@ -218,7 +220,7 @@ _Last updated 2026-12-12 (P35): header menu keeps one width (K-27, D-63); host 1
 | K-22 | Open repository delivery blocker | Cached `origin/main` has diverged. Local `main` is 7 commits ahead and 1 behind the cached ref. | Owner to designate a verified reviewer-accessible repository. Live remote state was outside scope. See local history for internal incident details. |
 | K-23 | Design note (owner decision) | On ~384 dp phones (Samsung A54) the five chips wrap to two rows in EN and BN; D-49 describes one row (wireframe 1). Pre-existing since P15; functional, touch targets fine | **RESOLVED (P23):** accepted by the owner as intentional responsive behaviour (D-59); no layout change |
 | K-24 | **Fixed; verified on 3.50.2 and 3.50.3** | Open a card in Unread, swipe it unread, then swipe it read. A retained visibility entry may keep the read card in Unread. | Baseline widget and Pixel release reproduced the lingering card. The swipe-to-read now clears its retained visibility. Widget and Pixel release retest passed. |
-| K-27 | **Fixed (P35)** | Header menu width changed when a debug switch was armed (224 → 280 dp on the phone, EN and BN): the menu sized itself to its widest label in 56 dp steps, and the armed note made it wider | Fixed width 280 dp from the theme (`AppSizes.menuWidth`, D-63), the width the armed state already used. Widget test fails without the fix. Device: 280 dp in every state, language and theme; long Bangla notes wrap, no clipping at 1.3× text. The demo recording (captured before the fix) briefly shows the narrower menu before a switch is armed; screenshot 18 (armed) already shows 280 dp |
+| K-27 | **Fixed (P35)** | Header menu width changed when a debug switch was armed (224 → 280 dp on the phone, EN and BN): the menu sized itself to its widest label in 56 dp steps, and the armed note made it wider | Fixed width 280 dp from the theme (`AppSizes.menuWidth`, D-63), the width the armed state already used. Widget test fails without the fix. Device: 280 dp in every state, language and theme; long Bangla notes wrap, no clipping at 1.3× text. Screenshot 18 (armed) already shows 280 dp; the demo recording was re-recorded with the fix (P36) |
 | K-25 | **Fixed; verified on 3.50.2 and 3.50.3** | An overlapping successful save may capture another write's provisional read flag when that first write later fails. | Baseline test found `n_001` unread in memory but read after restart. Saving now serializes writes and publishes the persisted map after success. The controlled storage test passed after the fix. |
 | K-18 | Code quality (P18 slip) | `notice_filter_bar.dart`: `BoardFilterBar` was inserted between `UnreadCountBadge`'s doc comment and its class | **FIXED** (P20, `cae9196`); comment only |
 | K-19 | Localization (a11y, pre-existing since `4e0c3fc`) | Unread badge's screen-reader label uses `'$count'` → Bangla label "6টি অপঠিত" (Western digit) while the visible badge shows "৬" | **FIXED** (P20, `cae9196`, D-58); widget test + mutation check + device |
@@ -298,7 +300,8 @@ _Last updated 2026-12-12 (P35): header menu keeps one width (K-27, D-63); host 1
 | `83db888` | 2026-12-12 | Pin the project to Flutter 3.50.3 through FVM | D-61 |
 | `2cdfc0d` | 2026-12-12 | Replace screenshots and demo recording with the corrected release | S-06, S-07 (captured P32) |
 | `e28a13a` | 2026-12-12 | Finalize submission documentation and AI usage log | Prompt 34; commits from `bc555ef` on are local only until K-22 is resolved |
-| (next) | 2026-12-12 | Keep the header menu at one width | Prompt 35 (K-27, D-63) |
+| `f062443` | 2026-12-12 | Keep the header menu at one width | Prompt 35 (K-27, D-63) |
+| (next) | 2026-12-12 | Re-record the demo video with the fixed menu | Prompt 36 (S-07) |
 
 
 ## 8. Remaining work

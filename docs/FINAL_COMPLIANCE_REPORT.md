@@ -62,7 +62,7 @@ The E2E test drives the real app UI with the 5-second mock load and local storag
 | 36 | Deliverables (p.3) | README with how to run, decisions, cuts, and more time | PASS | All four sections present. Fresh clone of the final code on Flutter 3.50.3 (P34). |
 | 37 | Deliverables (p.3) | README links a log with all AI prompts recorded individually | **Partial** | Link and available prompt texts verified. The original ChatGPT prompts are outstanding. |
 | 38a | Deliverables (p.3) | Screenshots of every screen on one phone | PASS | 18 reviewed 1344 × 2992 PNGs from one Pixel 10 Pro XL emulator on the corrected release (Flutter 3.50.2; app code unchanged since, P33 review). |
-| 38b | Deliverables (p.3) | 30-second screen recording | PASS | Exact 30.0 s. Branded splash, required core flows, and completed refresh on the corrected release. |
+| 38b | Deliverables (p.3) | 30-second screen recording | PASS | Exact 30.0 s, re-recorded from the final release (P36). Branded splash, required core flows, fixed-width menu and completed refresh. |
 | 39 | Scope (p.1) | Owner can explain submitted files and design choices | Not Verified | README and decision log support interview preparation. |
 
 ## Additions beyond the brief (not company requirements)
@@ -100,7 +100,9 @@ All 18 replacement PNGs opened at 1344 × 2992. The state coverage is complete a
 | 11–14 | Exams filter, swipe, Undo result, attachment |
 | 15–18 | English dark, Bangla dark, retained state after relaunch, debug menu |
 
-The 672 × 1496 MP4 was decoded at 19 timestamps across exactly 30 seconds. It shows the branded splash, skeleton, notice expansion and badge countdown, save failure and Retry, Unread, Mark all read, caught up, and completed refresh. The progress indicator is gone at 27.7 seconds and the refreshed list scrolls in the last seconds. The media was captured from the Android release containing K-24 and K-25 on Flutter 3.50.2. Since then only the SDK pin and one regenerated provider hash changed; the app was retested on 3.50.3 (P33), so the media still represents the final app. One small difference after P35: before a debug switch is armed, the recording shows the menu 56 dp narrower than the final fixed width (K-27); screenshot 18 already shows the final width. [Screen captures](screenshots) · [Recording](recording/notice_101_demo.mp4)
+The 18 screenshots were captured from the Android release containing K-24 and K-25 on Flutter 3.50.2. Since then only the SDK pin, one regenerated provider hash and the fixed menu width changed; screenshot 18 already shows the final menu width, and the app was retested on 3.50.3 (P33, P35), so the screenshots still represent the final app.
+
+The recording was re-recorded in P36 from the release build of the final code (`f062443`, Flutter 3.50.3) on the same Pixel 10 Pro XL emulator, then trimmed to exactly 30.0 s at 672 × 1496. Frames checked every second, and every 0.5 s around the refresh: launch and branded splash, about 5 s of skeleton, notice expansion with the badge going from 7 to 6, the settings menu at its fixed width, the armed save failing with the notice back to unread and a Retry snackbar, Retry, Unread (5 left), Mark all read, caught up, All, and a pull to refresh whose indicator clears at about 27.8 s before the list scrolls. [Screen captures](screenshots) · [Recording](recording/notice_101_demo.mp4)
 
 ## Submission handoff
 
@@ -111,7 +113,7 @@ The 672 × 1496 MP4 was decoded at 19 timestamps across exactly 30 seconds. It s
 | README | [README.md](../README.md) | Complete. |
 | Prompt log linked from README | [AI_USAGE_LOG.md](../AI_USAGE_LOG.md) | Partial. Original ChatGPT prompts outstanding. |
 | One-phone screenshots | [docs/screenshots](screenshots) | Ready. P32 recaptured the corrected release; reviewed P33. |
-| 30-second screen recording | [docs/recording/notice_101_demo.mp4](recording/notice_101_demo.mp4) | Ready. 30.0 s, with the branded splash and completed refresh. |
+| 30-second screen recording | [docs/recording/notice_101_demo.mp4](recording/notice_101_demo.mp4) | Ready. 30.0 s, re-recorded from the final release (P36). |
 
 Tests, selected device evidence and the traceability matrix can support the submission. The assessment PDF, agent instructions, initial analysis, working tracker and full decision log are internal materials. Signed installables and a separate audit report are outside the brief's deliverable list.
 

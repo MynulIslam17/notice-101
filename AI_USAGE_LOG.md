@@ -27,7 +27,8 @@ The owner confirmed in Prompt 3 that ChatGPT helped prepare `MASTER_INSTRUCTIONS
 | 19–23 | Claude Code | Owner changes, device testing, acceptance | Launcher label, badge label fix, six-device E2E, physical A54, owner manual acceptance | `fee071b`–`64d9939` |
 | 24–32 | Claude Code (24), Codex (25–32) | Independent review and fixes | Review; K-24/K-25 reproduced and fixed; Flutter 3.50.3 pin; media recaptured | committed in P34 |
 | 33–34 | Claude Code | Revalidation, finalization | Fixes rechecked; 111 tests and six-device E2E on 3.50.3; fresh clone; documentation finalized | `bc555ef`, `83db888`, `2cdfc0d`, `e28a13a` |
-| 35 | Claude Code | Owner-reported UI fix | Header menu kept at one width (K-27); 112 tests; E2E on phone and tablet emulators | menu-width commit |
+| 35 | Claude Code | Owner-reported UI fix | Header menu kept at one width (K-27); 112 tests; E2E on phone and tablet emulators | `f062443` |
+| 36 | Claude Code | Demo video | 30 s recording re-recorded from the final release with the fixed menu | recording commit |
 
 The [development tracker](docs/DEVELOPMENT_TRACKER.md) holds the full test evidence; the [decision log](docs/DECISION_LOG.md) records each decision with the prompt that approved it.
 
@@ -932,3 +933,15 @@ Investigate the cause and ensure the menu maintains a consistent width across al
 - **Cause:** Material's popup menu sizes itself to its widest label in 56 dp steps (112–280 dp). An armed switch shows a bold label and a note line, which widened the menu from 224 to 280 dp, in English and Bangla (K-27).
 - **Resulting changes:** The menu now uses a fixed 280 dp width from the theme (`AppSizes.menuWidth`, D-63), the width the armed state already had. New widget test `test/features/notices/presentation/board_menu_test.dart`. No other app change; the copy and the layout are unchanged.
 - **Verification performed:** Reproduced on the phone emulator before the fix (224 → 280 dp). The new test fails without the fix and passes with it. After the fix: 280 dp on the emulator in every switch state, in English and Bangla, light and dark, and at 1.3× text (font scale restored to 1.0); screenshots show no clipping. Analyze clean, format unchanged (66 files), 112/112 host tests (twice), E2E PASS on the Android phone and tablet emulators. iOS not rerun (platform-independent layout change). The demo recording predates the fix and briefly shows the narrower menu before a switch is armed.
+
+## Prompt 36
+
+- **Date:** 2026-12-12 15:10:07
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+
+```text
+Re-record the demo video with the fixed menu
+```
+
+- **Resulting changes:** Replaced `docs/recording/notice_101_demo.mp4` with a new 30.0 s recording from the release build of `f062443` (Flutter 3.50.3) on the Pixel 10 Pro XL emulator, keeping the previous storyboard. README, tracker, matrix and compliance report updated. No app changes.
+- **Verification performed:** Three scripted takes; the first two were discarded (taps landed before the list loaded; an idle gap). The third was trimmed to exactly 30.0 s at 672 × 1496 and checked frame by frame: splash, about 5 s of skeleton, notice opened with the badge going from 7 to 6, the settings menu at its fixed width, save failure rolled back with Retry, Retry, Unread, Mark all read, caught up, and a completed pull to refresh.

@@ -56,7 +56,7 @@ Updated 2026-12-12 against the original four-page brief, source and existing evi
 | S-04 | "README: how to run, key decisions, what you cut, and what you would do with more time." | p.3 | VERIFIED | All four sections present. Run workflow tested at `01a376c` and on the final code (P34). Current README records coverage, provenance and limitations. |
 | S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | **PARTIAL** | README links to the log. Available prompts recorded individually. Original ChatGPT prompts for the instruction files are outstanding. |
 | S-06 | "Screenshots of every screen on one phone" | p.3 | VERIFIED for coverage | `docs/screenshots/` 01–18 cover all six wireframes on one Pixel 10 Pro XL emulator. P32 recaptured the release containing both fixes, built on Flutter 3.50.2. The 18 PNGs are 1344 × 2992. |
-| S-07 | "plus a 30-second screen recording." | p.3 | VERIFIED | `docs/recording/notice_101_demo.mp4`, 30.0 s, 672 × 1496. The P32 release capture shows the current splash and the completed refresh. |
+| S-07 | "plus a 30-second screen recording." | p.3 | VERIFIED | `docs/recording/notice_101_demo.mp4`, 30.0 s, 672 × 1496. Re-recorded in P36 from the final release (`f062443`, Flutter 3.50.3): splash, core flows, fixed-width menu and completed refresh. |
 
 ## Optional (Bonus)
 

@@ -172,7 +172,7 @@ The 18 screenshots were captured on one Pixel 10 Pro XL Android emulator from th
 | ![Undo](docs/screenshots/13_after_undo.png) After Undo | ![Attachment](docs/screenshots/14_attachment_chip.png) Attachment chip (bonus) | ![Dark](docs/screenshots/15_dark.png) Dark mode |
 | ![Bangla](docs/screenshots/16_bangla_dark.png) Bangla | ![Restart](docs/screenshots/17_bangla_dark_after_restart.png) After a restart (read state, language and theme kept) | ![Menu](docs/screenshots/18_menu_debug_switches.png) Menu with debug switches |
 
-The 30-second recording shows the branded splash, loading skeleton, in-place reading, save rollback and Retry, the Unread filter, Mark all read, the caught-up view, and the refreshed list after the progress indicator clears. [Demo recording](docs/recording/notice_101_demo.mp4)
+The 30-second recording (release build of the final code, Flutter 3.50.3, same emulator) shows the branded splash, loading skeleton, in-place reading with the badge counting down, the settings menu, save rollback and Retry, the Unread filter, Mark all read, the caught-up view, and the refreshed list after the progress indicator clears. [Demo recording](docs/recording/notice_101_demo.mp4)
 
 ## AI usage
 
