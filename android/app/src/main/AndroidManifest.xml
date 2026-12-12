@@ -5,7 +5,7 @@
          (D-57). The mock API itself sends no network traffic. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="notice_101"
+        android:label="Notice 101"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
