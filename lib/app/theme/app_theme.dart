@@ -137,6 +137,7 @@ class AppSizes extends ThemeExtension<AppSizes> {
     this.mediumContentMaxWidth = 720,
     this.listMaxWidth = 760,
     this.sidePanelWidth = 300,
+    this.menuWidth = 280,
   });
 
   final double categoryIcon;
@@ -158,6 +159,11 @@ class AppSizes extends ThemeExtension<AppSizes> {
 
   /// Expanded windows: the side panel with heading, summary and filters.
   final double sidePanelWidth;
+
+  /// Header menu width, fixed so the menu does not resize when an armed
+  /// debug switch adds its note or the language changes. Material's widest
+  /// automatic menu (5 × 56 dp), which the armed state already used.
+  final double menuWidth;
 
   @override
   AppSizes copyWith() => this;

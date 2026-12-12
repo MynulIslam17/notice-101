@@ -8,10 +8,11 @@ Working rules: see `CLAUDE.md` §13.
 Status keys. **Impl:** NOT STARTED · IN PROGRESS · DONE. **Test:** NOT TESTED · PASS · FAIL · RETEST NEEDED · BLOCKED · n/a.
 **Mobile** = compact layout (< 600 dp, the wireframe layout). **Tablet** = layout at ≥ 600 dp (PO-01, D-19–D-21).
 
-_Last updated 2026-12-12 (P34): submission finalization. Fixes, SDK pin and media committed locally (`bc555ef`, `83db888`, `2cdfc0d`); fresh clone verified on Flutter 3.50.3; documentation finalized. Nothing pushed._
+_Last updated 2026-12-12 (P35): header menu keeps one width (K-27, D-63); host 112/112, E2E PASS on the Android phone and tablet emulators. Nothing pushed._
 
 ## 1. Current phase
 
+- **P35 — menu width fix (K-27): DONE.** The header menu now has a fixed 280 dp width (D-63). Verified: new widget test (fails without the fix), host 112/112, analyze clean, format 66 files 0 changed, E2E PASS on the phone and tablet emulators; device width measured in all states. iOS not rerun: the change is platform-independent Flutter layout.
 - **P34 — submission finalization: DONE locally.** All work is committed on local `main`. A fresh clone of `2cdfc0d` installed the pinned SDK, needed no tracked changes after `pub get`, analyzed clean, formatted 65 files with 0 changes and passed 111/111 host tests. Test devices and simulators are shut down.
 - **Tested application:** `2cdfc0d` on Flutter 3.50.3 / Dart 3.14.3 (P33–P34): host 111/111, E2E PASS on all six devices, Android release and iOS `--no-codesign` builds, A54 release fresh install and the exact K-24 sequence. The documentation commit after it changes no app code.
 - **Submission media:** 18 screenshots and the 30 s recording from the Pixel release containing both fixes, built with Flutter 3.50.2 (P32). App source is unchanged since then apart from the regenerated provider hash; reviewed in P33.
@@ -36,7 +37,7 @@ _Last updated 2026-12-12 (P34): submission finalization. Fixes, SDK pin and medi
 | Release builds | — | DONE | PASS on 3.50.3 (**physical A54, P33**: fresh install, first launch 696 ms, loads; exact K-24 sequence passes) | — | PASS (APK on tablet AVD, P16; current build covered by tablet E2E) | — | P33: Android APK 53.1 MB (debug key, label "Notice 101", `INTERNET` present, SHA-256 prefix `729375ac`); iOS `--no-codesign` 18.0 MB built, not run (no signing) |
 | Native splash + app icon | D-56 | DONE | DONE | PASS (Android phone: light splash + launcher icon P18; dark splash P20) | DONE | PASS (P19: Android tablet light + dark; iPad 11" + 13" light + dark) | iPhone sim splash light + dark PASS (P18). Splash follows the system appearance, not the in-app theme (K-20, by design) |
 | Android launcher label "Notice 101" | D-56 (owner change, P19) | DONE (`fee071b`) | DONE | PASS (P20: fresh release APK `application-label:'Notice 101'`; launcher search shows "Notice 101") | DONE | Same APK (not separately installed on the tablet) | iOS shows "Notice 101" (iPad home screen, P19) |
-| Board screen + menu (language, theme, debug, armed indicator) | M-01, M-20, D-12, D-37, D-43 | DONE | DONE | PASS | DONE | PASS | |
+| Board screen + menu (language, theme, debug, armed indicator) | M-01, M-20, D-12, D-37, D-43, D-63 | DONE | DONE | PASS (P35: fixed width on the phone emulator, EN/BN, light/dark, all switch states, 1.3× text) | DONE | PASS (P35: tablet emulator E2E) | Fixed 280 dp width (K-27) |
 | Mock data (12 notices) | M-19, M-32, D-50 | DONE | n/a | PASS | n/a | PASS | Starter n_001–n_005 unchanged (seed test); links added to n_006, n_009, n_011 (link test) |
 | Mock API, persistence, debug switches, offline | M-02, M-04, M-05, M-17, M-18, M-20, M-31, D-48 | DONE | n/a | PASS | n/a | PASS | Server 15 + repository 15 tests; device checks §3. Adds `POST /notices/{id}/unread` (D-48). |
 | Repository + controller state | M-02, M-14–M-16, D-08, D-13, D-22, D-30, D-33 | DONE | n/a | n/a | n/a | n/a | PASS: controller 20 tests. Shared by both layouts. |
@@ -178,6 +179,9 @@ _Last updated 2026-12-12 (P34): submission finalization. Fixes, SDK pin and medi
 | 2026-12-10 | P18: iOS release build | `fvm flutter build ios --release --no-codesign` | Built (18.0 MB) with the new icon + launch assets |
 | 2026-12-12 | P34 E2E logs | All six Flutter 3.50.3 E2E logs (P33) saved to `docs/evidence/final_checks/e2e_flutter_3.50.3/` (colour codes and local paths removed) | Each ends `All tests passed!` |
 | 2026-12-12 | P34 fresh clone, Flutter 3.50.3 | `git clone` of local `main` at `2cdfc0d` → `fvm install`, `fvm flutter pub get`, `git status`, `analyze`, `dart format --output=none --set-exit-if-changed lib test integration_test`, `flutter test` | PDF absent from the clone; SDK 3.50.3 (`493b58a7f9`); no tracked changes after `pub get`; **No issues found**; 65 files, 0 changed; **111/111 passed** |
+| 2026-12-12 | P35 menu width, before fix | Debug APK on the phone emulator; uiautomator bounds of the open menu | EN: 224 dp unarmed → 280 dp with any switch armed → 224 dp after disarming; BN: 224 → 280 dp. Cause: Material popup sizes to intrinsic width in 56 dp steps (max 280) |
+| 2026-12-12 | P35 menu width, after fix | Same method; EN light, each switch, Dark all armed / none armed, BN dark unarmed / armed; font scale 1.3 (restored to 1.0) | **280 dp in every case**; screenshots checked: no clipping, Bangla "On" note wraps to two lines |
+| 2026-12-12 | P35 host + E2E | `board_menu_test.dart` (new), `analyze`, `dart format`, `flutter test`, `flutter test integration_test` on emulator-5554 and emulator-5556 | New test fails without the fix (`{224, 280}`) and passes with it; analyze clean; 66 files 0 changed; **112/112** (twice); E2E PASS phone 1:10, tablet 1:11 |
 
 
 ### Submission review evidence
@@ -214,6 +218,7 @@ _Last updated 2026-12-12 (P34): submission finalization. Fixes, SDK pin and medi
 | K-22 | Open repository delivery blocker | Cached `origin/main` has diverged. Local `main` is 7 commits ahead and 1 behind the cached ref. | Owner to designate a verified reviewer-accessible repository. Live remote state was outside scope. See local history for internal incident details. |
 | K-23 | Design note (owner decision) | On ~384 dp phones (Samsung A54) the five chips wrap to two rows in EN and BN; D-49 describes one row (wireframe 1). Pre-existing since P15; functional, touch targets fine | **RESOLVED (P23):** accepted by the owner as intentional responsive behaviour (D-59); no layout change |
 | K-24 | **Fixed; verified on 3.50.2 and 3.50.3** | Open a card in Unread, swipe it unread, then swipe it read. A retained visibility entry may keep the read card in Unread. | Baseline widget and Pixel release reproduced the lingering card. The swipe-to-read now clears its retained visibility. Widget and Pixel release retest passed. |
+| K-27 | **Fixed (P35)** | Header menu width changed when a debug switch was armed (224 → 280 dp on the phone, EN and BN): the menu sized itself to its widest label in 56 dp steps, and the armed note made it wider | Fixed width 280 dp from the theme (`AppSizes.menuWidth`, D-63), the width the armed state already used. Widget test fails without the fix. Device: 280 dp in every state, language and theme; long Bangla notes wrap, no clipping at 1.3× text. The demo recording (captured before the fix) briefly shows the narrower menu before a switch is armed; screenshot 18 (armed) already shows 280 dp |
 | K-25 | **Fixed; verified on 3.50.2 and 3.50.3** | An overlapping successful save may capture another write's provisional read flag when that first write later fails. | Baseline test found `n_001` unread in memory but read after restart. Saving now serializes writes and publishes the persisted map after success. The controlled storage test passed after the fix. |
 | K-18 | Code quality (P18 slip) | `notice_filter_bar.dart`: `BoardFilterBar` was inserted between `UnreadCountBadge`'s doc comment and its class | **FIXED** (P20, `cae9196`); comment only |
 | K-19 | Localization (a11y, pre-existing since `4e0c3fc`) | Unread badge's screen-reader label uses `'$count'` → Bangla label "6টি অপঠিত" (Western digit) while the visible badge shows "৬" | **FIXED** (P20, `cae9196`, D-58); widget test + mutation check + device |
@@ -292,7 +297,8 @@ _Last updated 2026-12-12 (P34): submission finalization. Fixes, SDK pin and medi
 | `bc555ef` | 2026-12-12 | Fix unread swipe visibility and overlapping read-state saves | K-24/K-25 (fixes by Codex, P32; verified P33) |
 | `83db888` | 2026-12-12 | Pin the project to Flutter 3.50.3 through FVM | D-61 |
 | `2cdfc0d` | 2026-12-12 | Replace screenshots and demo recording with the corrected release | S-06, S-07 (captured P32) |
-| (next) | 2026-12-12 | Finalize submission documentation and AI usage log | Prompt 34; commits from `bc555ef` on are local only until K-22 is resolved |
+| `e28a13a` | 2026-12-12 | Finalize submission documentation and AI usage log | Prompt 34; commits from `bc555ef` on are local only until K-22 is resolved |
+| (next) | 2026-12-12 | Keep the header menu at one width | Prompt 35 (K-27, D-63) |
 
 
 ## 8. Remaining work

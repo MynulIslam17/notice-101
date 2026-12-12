@@ -32,6 +32,9 @@ class BoardMenu extends ConsumerWidget {
         backgroundColor: context.appColors.errorIcon,
         child: const Icon(Icons.more_vert),
       ),
+      // A fixed width: otherwise the menu sizes itself to its labels and
+      // widens when an armed switch adds its note.
+      constraints: BoxConstraints.tightFor(width: context.sizes.menuWidth),
       onSelected: (action) => action(),
       // The builder's own context belongs to the popup route, which is gone
       // by the time onSelected runs, so actions use the screen's [context].

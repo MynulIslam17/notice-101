@@ -89,10 +89,10 @@ A red dot on the ⋮ button shows that a debug switch is armed.
 Results on the final code with the pinned Flutter 3.50.3:
 
 - **Static checks:** `flutter analyze` reports no issues and `dart format` changes no files.
-- **Host tests:** 111 unit, widget and architecture tests pass, including a regression test for each of the two late fixes (swipe under the Unread filter; overlapping saves).
+- **Host tests:** 112 unit, widget and architecture tests pass, including regression tests for the late fixes (swipe under the Unread filter; overlapping saves; a fixed-width header menu).
 - **End-to-end** (`integration_test/app_flow_test.dart`): passed on six devices: Android phone and tablet emulators, the iPhone 18 Pro simulator, iPad Pro 11-inch and 13-inch simulators, and a physical Samsung Galaxy A54. The test drives the real app through the 5-second mock API and local storage.
 - **Release builds:** the Android release APK and the iOS release build (without signing) both build. On the Galaxy A54, the release app installs fresh, loads, and passes the Unread swipe check.
-- **Fresh clone:** a clean clone installs the pinned SDK, needs no changes after `pub get`, and passes analysis, the format check and all 111 tests.
+- **Fresh clone:** a clean clone installs the pinned SDK, needs no changes after `pub get`, and passes analysis, the format check and all tests (111 at that check, before the menu-width test was added).
 - **Manual acceptance:** the owner reported passing TalkBack, offline recovery, gesture, zoom, rotation and attachment-copy checks on the A54 release build.
 
 The same suite also passed on Flutter 3.50.2 before the SDK update. Details and history: [compliance report](docs/FINAL_COMPLIANCE_REPORT.md).

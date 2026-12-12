@@ -51,7 +51,7 @@ Updated 2026-12-12 against the original four-page brief, source and existing evi
 | ID | Original wording | Ref | Status | Notes |
 |---|---|---|---|---|
 | S-01 | "Git repo with at least 3 meaningful commits." | p.3 Deliverables | VERIFIED locally | 27 local commits. Reviewer-accessible destination pending (owner, K-22). Fresh clone tested at `01a376c` (P16) and `2cdfc0d` on Flutter 3.50.3 (P34). |
-| S-02 | "flutter analyze clean" | p.3 | VERIFIED | Flutter 3.50.3 (P33, P34 fresh clone): no issues, 111 host tests passed. Also P32 on 3.50.2. |
+| S-02 | "flutter analyze clean" | p.3 | VERIFIED | Flutter 3.50.3 (P33, P34 fresh clone): no issues, 111 host tests passed. Also P32 on 3.50.2. P35 (menu-width fix): no issues, 112 host tests. |
 | S-03 | "code formatted" | p.3 | VERIFIED | 65 files, zero changes on Flutter 3.50.3 (P33, P34) and 3.50.2 (P32). |
 | S-04 | "README: how to run, key decisions, what you cut, and what you would do with more time." | p.3 | VERIFIED | All four sections present. Run workflow tested at `01a376c` and on the final code (P34). Current README records coverage, provenance and limitations. |
 | S-05 | "AI usage log in the README: All prompts in a file one by one." | p.3 | **PARTIAL** | README links to the log. Available prompts recorded individually. Original ChatGPT prompts for the instruction files are outstanding. |

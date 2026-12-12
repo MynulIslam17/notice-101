@@ -26,7 +26,8 @@ The owner confirmed in Prompt 3 that ChatGPT helped prepare `MASTER_INSTRUCTIONS
 | 16–18b | Claude Code | Verification, E2E, refinements | README, screenshots, recording, E2E test, folder cleanup, splash and icon | `01a376c`–`21952af` |
 | 19–23 | Claude Code | Owner changes, device testing, acceptance | Launcher label, badge label fix, six-device E2E, physical A54, owner manual acceptance | `fee071b`–`64d9939` |
 | 24–32 | Claude Code (24), Codex (25–32) | Independent review and fixes | Review; K-24/K-25 reproduced and fixed; Flutter 3.50.3 pin; media recaptured | committed in P34 |
-| 33–34 | Claude Code | Revalidation, finalization | Fixes rechecked; 111 tests and six-device E2E on 3.50.3; fresh clone; documentation finalized | `bc555ef`, `83db888`, `2cdfc0d`, docs |
+| 33–34 | Claude Code | Revalidation, finalization | Fixes rechecked; 111 tests and six-device E2E on 3.50.3; fresh clone; documentation finalized | `bc555ef`, `83db888`, `2cdfc0d`, `e28a13a` |
+| 35 | Claude Code | Owner-reported UI fix | Header menu kept at one width (K-27); 112 tests; E2E on phone and tablet emulators | menu-width commit |
 
 The [development tracker](docs/DEVELOPMENT_TRACKER.md) holds the full test evidence; the [decision log](docs/DECISION_LOG.md) records each decision with the prompt that approved it.
 
@@ -916,3 +917,18 @@ Do not push or submit anything without my approval.
 
 - **Resulting changes:** No app code changes. Committed locally: K-24/K-25 fixes with their tests (`bc555ef`), the Flutter 3.50.3 pin (`83db888`), the recaptured media (`2cdfc0d`), then the finalized documentation. README testing section rewritten for the final state; tracker, matrix, decision log and compliance report brought up to date; this log gained an overview table, the owner's answers to questions in Prompts 20 and 33, and Prompt 33's exact message split (checked against the session transcript). Emulators and simulators shut down; temporary files removed. Nothing pushed.
 - **Verification performed:** Reread the original four-page brief. Fresh clone of `2cdfc0d` on Flutter 3.50.3: pinned SDK installed, no tracked changes after `pub get`, analyze clean, 65 files 0 changed, 111/111 tests. Completed device tests were not repeated.
+
+## Prompt 35
+
+- **Date:** 2026-12-12 14:40:53
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Owner-reported UI inconsistency: overflow menu width changes
+
+```text
+I noticed a minor UI inconsistency in the overflow menu. After selecting a debug option and reopening the menu, its width changes.
+Investigate the cause and ensure the menu maintains a consistent width across all option states, languages and themes, without clipping content or affecting the existing functionality. Preserve the current design and avoid unnecessary changes.
+```
+
+- **Cause:** Material's popup menu sizes itself to its widest label in 56 dp steps (112–280 dp). An armed switch shows a bold label and a note line, which widened the menu from 224 to 280 dp, in English and Bangla (K-27).
+- **Resulting changes:** The menu now uses a fixed 280 dp width from the theme (`AppSizes.menuWidth`, D-63), the width the armed state already had. New widget test `test/features/notices/presentation/board_menu_test.dart`. No other app change; the copy and the layout are unchanged.
+- **Verification performed:** Reproduced on the phone emulator before the fix (224 → 280 dp). The new test fails without the fix and passes with it. After the fix: 280 dp on the emulator in every switch state, in English and Bangla, light and dark, and at 1.3× text (font scale restored to 1.0); screenshots show no clipping. Analyze clean, format unchanged (66 files), 112/112 host tests (twice), E2E PASS on the Android phone and tablet emulators. iOS not rerun (platform-independent layout change). The demo recording predates the fix and briefly shows the narrower menu before a switch is armed.
