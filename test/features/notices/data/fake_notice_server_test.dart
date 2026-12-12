@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -157,6 +158,41 @@ void main() {
     expect(ids, isNot(contains('n_003')));
   });
 
+  test(
+    'a successful overlapping save excludes a failed read after restart',
+    () async {
+      final store = _FailFirstStore(preferences);
+      final overlapping = FakeNoticeServer.fromJson(_seedJson, store: store);
+      final failedSave = expectLater(
+        overlapping.handle('POST', _uri('/notices/n_001/read')),
+        throwsStateError,
+      );
+      await store.firstWriteStarted.future;
+
+      final successfulSave = overlapping.handle(
+        'POST',
+        _uri('/notices/n_003/read'),
+      );
+      store.failFirstWrite.complete();
+      await failedSave;
+      expect((await successfulSave).statusCode, 200);
+
+      final live = await overlapping.handle(
+        'GET',
+        _uri('/notices?filter=unread'),
+      );
+      final restarted = await newServer().handle(
+        'GET',
+        _uri('/notices?filter=unread'),
+      );
+      final liveIds = noticesOf(live).map((notice) => notice['id']);
+      final restartedIds = noticesOf(restarted).map((notice) => notice['id']);
+      expect(liveIds, contains('n_001'));
+      expect(liveIds, isNot(contains('n_003')));
+      expect(restartedIds, unorderedEquals(liveIds));
+    },
+  );
+
   test('a failed storage write reverts the in-memory change', () async {
     final failing = FakeNoticeServer.fromJson(
       _seedJson,
@@ -202,4 +238,21 @@ class _FailingStore extends ReadStateStore {
   @override
   Future<void> save(Map<String, bool> flags) async =>
       throw StateError('disk full');
+}
+
+class _FailFirstStore extends ReadStateStore {
+  _FailFirstStore(super.preferences);
+
+  final firstWriteStarted = Completer<void>();
+  final failFirstWrite = Completer<void>();
+
+  @override
+  Future<void> save(Map<String, bool> flags) async {
+    if (!firstWriteStarted.isCompleted) {
+      firstWriteStarted.complete();
+      await failFirstWrite.future;
+      throw StateError('first storage write failed');
+    }
+    await super.save(flags);
+  }
 }

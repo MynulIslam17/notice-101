@@ -172,6 +172,26 @@ void main() {
       expect(find.text(_unreadTitle), findsOneWidget);
     });
 
+    testWidgets('an opened notice leaves Unread after swiping unread and '
+        'then read', (tester) async {
+      await pumpNoticeApp(tester);
+      await tester.tap(_chip('Unread'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_unreadTitle));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Chapter 5'), findsOneWidget);
+      expect(_isUnread(tester, _unreadTitle), isFalse);
+
+      await _swipe(tester, _unreadTitle);
+      expect(_isUnread(tester, _unreadTitle), isTrue);
+      expect(find.textContaining('Chapter 5'), findsNothing);
+
+      await _swipe(tester, _unreadTitle);
+      expect(find.text('Marked as read'), findsOneWidget);
+      expect(find.text(_unreadTitle), findsNothing);
+    });
+
     testWidgets('screen readers get the same action', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpNoticeApp(tester);

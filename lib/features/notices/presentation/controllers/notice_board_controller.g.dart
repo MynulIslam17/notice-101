@@ -46,7 +46,7 @@ final class NoticeBoardControllerProvider
 }
 
 String _$noticeBoardControllerHash() =>
-    r'f0950a5856956571f7449df72f26a018d9b5a1a1';
+    r'239be0d851dd993fbe401746383b0a06f21804d0';
 
 /// State and actions of the notice board.
 ///

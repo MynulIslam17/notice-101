@@ -103,9 +103,12 @@ class NoticeBoardController extends _$NoticeBoardController {
       current.copyWith(
         notices: _withRead(current.notices, {id}, isRead: true),
         pendingIds: {...current.pendingIds, id},
-        keepVisibleIds: keepVisible && current.filter == NoticeFilter.unread
-            ? {...current.keepVisibleIds, id}
-            : current.keepVisibleIds,
+        keepVisibleIds: keepVisible
+            ? {
+                ...current.keepVisibleIds,
+                if (current.filter == NoticeFilter.unread) id,
+              }
+            : ({...current.keepVisibleIds}..remove(id)),
       ),
     );
 

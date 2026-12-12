@@ -55,6 +55,7 @@ class FakeNoticeServer implements NoticeDebugControls {
   final List<NoticeDto> _seed;
   final ReadStateStore _store;
   final Map<String, bool> _isRead;
+  Future<void> _pendingSave = Future<void>.value();
 
   static final _markOnePath = RegExp(r'^/notices/([^/]+)/(read|unread)$');
 
@@ -97,13 +98,15 @@ class FakeNoticeServer implements NoticeDebugControls {
       return _getNotices(unreadOnly: uri.queryParameters['filter'] == 'unread');
     }
     if (method == 'POST' && path == '/notices/read-all') {
-      return _markAllAsRead();
+      return _queueSave(_markAllAsRead);
     }
     final markOne = _markOnePath.firstMatch(path);
     if (method == 'POST' && markOne != null) {
-      return _markOne(
-        Uri.decodeComponent(markOne.group(1)!),
-        isRead: markOne.group(2) == 'read',
+      return _queueSave(
+        () => _markOne(
+          Uri.decodeComponent(markOne.group(1)!),
+          isRead: markOne.group(2) == 'read',
+        ),
       );
     }
     return const MockResponse(404, {'error': 'not_found'});
@@ -157,21 +160,21 @@ class FakeNoticeServer implements NoticeDebugControls {
     return MockResponse(200, {'updated': unread.length});
   }
 
-  /// Sets [ids] to [isRead] in memory, then saves the full flag map.
-  ///
-  /// Memory is updated before the await, so overlapping saves always persist
-  /// the latest flags. If saving fails, only these ids are reverted and the
-  /// error propagates (the adapter answers 500).
+  /// Runs each save against the state committed by earlier successful saves.
+  /// A failure reaches that caller while the next queued save can still run.
+  Future<MockResponse> _queueSave(Future<MockResponse> Function() save) {
+    final result = _pendingSave.then((_) => save());
+    _pendingSave = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return result;
+  }
+
+  /// Commits the full flag map to storage before publishing it in memory.
   Future<void> _update(Set<String> ids, {required bool isRead}) async {
-    final previous = {for (final id in ids) id: _isRead[id]!};
-    for (final id in ids) {
-      _isRead[id] = isRead;
-    }
-    try {
-      await _store.save(Map.of(_isRead));
-    } catch (_) {
-      _isRead.addAll(previous);
-      rethrow;
-    }
+    final flags = {..._isRead, for (final id in ids) id: isRead};
+    await _store.save(flags);
+    _isRead.addAll(flags);
   }
 }
