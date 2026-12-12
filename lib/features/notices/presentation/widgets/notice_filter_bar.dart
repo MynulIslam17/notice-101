@@ -80,7 +80,6 @@ class NoticeFilterBar extends StatelessWidget {
   }
 }
 
-/// Unread count bubble. Digits follow the locale (Bangla digits in Bangla).
 /// The filter bar connected to the board: the same chips in the mobile
 /// header and the tablet side panel.
 class BoardFilterBar extends ConsumerWidget {
@@ -101,6 +100,8 @@ class BoardFilterBar extends ConsumerWidget {
   }
 }
 
+/// Unread count bubble. Digits follow the locale (Bangla digits in Bangla),
+/// on screen and in the screen-reader label.
 class UnreadCountBadge extends StatelessWidget {
   const UnreadCountBadge({
     super.key,
@@ -119,8 +120,9 @@ class UnreadCountBadge extends StatelessWidget {
     final spacing = context.spacing;
     final background = inverted ? scheme.onPrimary : scheme.primary;
     final foreground = inverted ? scheme.primary : scheme.onPrimary;
+    final digits = MaterialLocalizations.of(context).formatDecimal(count);
     return Semantics(
-      label: context.tr('filter.unread_count', args: ['$count']),
+      label: context.tr('filter.unread_count', args: [digits]),
       excludeSemantics: true,
       child: AnimatedContainer(
         duration: AppMotion.short,
@@ -131,7 +133,7 @@ class UnreadCountBadge extends StatelessWidget {
           shape: const StadiumBorder(),
         ),
         child: Text(
-          MaterialLocalizations.of(context).formatDecimal(count),
+          digits,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.labelMedium
               ?.copyWith(color: foreground, fontWeight: FontWeight.w700),

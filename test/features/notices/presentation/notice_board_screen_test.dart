@@ -279,7 +279,10 @@ void main() {
     testWidgets('Bangla shows Bangla notices, categories and digits', (
       tester,
     ) async {
+      final semantics = tester.ensureSemantics();
       await pumpNoticeApp(tester);
+      // The unread count's screen-reader label uses the locale's digits (K-19).
+      expect(find.bySemanticsLabel(RegExp(r'\b7 unread')), findsOneWidget);
       await openMenu(tester);
       await tapMenuItem(tester, 'বাংলা');
       await settleLocalization(tester);
@@ -294,6 +297,9 @@ void main() {
       expect(find.text('সন্ধ্যা ৭:০০ · ক্লাস'), findsOneWidget);
       expect(find.textContaining('পরীক্ষা'), findsWidgets);
       expect(find.text('নতুন'), findsWidgets);
+      expect(find.bySemanticsLabel(RegExp('৭টি অপঠিত')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('[0-9]টি অপঠিত')), findsNothing);
+      semantics.dispose();
     });
 
     testWidgets('an armed debug switch is shown in the menu and on the '
