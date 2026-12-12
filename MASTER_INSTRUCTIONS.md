@@ -1,5 +1,11 @@
 # NOTICE 101 — MASTER DEVELOPMENT & REQUIREMENT COMPLIANCE INSTRUCTIONS
 
+## Current handoff
+
+Development and the recorded baseline test runs are complete. The [tracker](docs/DEVELOPMENT_TRACKER.md) and [compliance report](docs/FINAL_COMPLIANCE_REPORT.md) record the current work, including capture provenance, the prompt-history gap and repository delivery status. The original PDF remains authoritative for company requirements.
+
+The project is pinned to Flutter 3.50.3 (the verified latest stable release on December 12, 2026) and was revalidated on it. All work is committed locally. Use the tracker for the current SDK, test and media results. Follow the active session’s permissions for tests, builds and device work. Pushing, repository delivery and submission remain separate owner decisions.
+
 ## 1. Your Role and Primary Objective
 
 Act as a Senior Flutter Engineer, Software Architect, UI/UX Engineer, QA Engineer, and Requirements Compliance Auditor.
@@ -1523,7 +1529,9 @@ These rules remain active throughout the entire assessment:
 
 ---
 
-# YOUR IMMEDIATE TASK
+# ORIGINAL PROJECT KICKOFF
+
+This section records the initial analysis and planning request. The current handoff and tracker contain the active submission work.
 
 Do not begin application development yet.
 

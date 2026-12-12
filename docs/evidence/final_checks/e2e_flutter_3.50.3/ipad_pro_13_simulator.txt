@@ -1,0 +1,25 @@
+00:00 +0: loading <project>/integration_test/app_flow_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           11.9s
+00:00 +0: core flows, error recovery and persistence
+[🌎 Easy Localization] [DEBUG] Localization initialized
+[🌎 Easy Localization] [DEBUG] Start
+[🌎 Easy Localization] [DEBUG] Init state
+[🌎 Easy Localization] [INFO] Start locale loaded en
+[🌎 Easy Localization] [DEBUG] Build
+[🌎 Easy Localization] [DEBUG] Init Localization Delegate
+[🌎 Easy Localization] [DEBUG] Init provider
+[🌎 Easy Localization] [DEBUG] Load Localization Delegate
+[🌎 Easy Localization] [DEBUG] Load asset from assets/translations
+[🌎 Easy Localization] [DEBUG] Build
+[🌎 Easy Localization] [DEBUG] Init Localization Delegate
+[🌎 Easy Localization] [DEBUG] Init provider
+[🌎 Easy Localization] [DEBUG] Load asset from assets/translations
+[🌎 Easy Localization] [INFO] Locale bn changed
+[🌎 Easy Localization] [INFO] Locale bn saved
+[🌎 Easy Localization] [DEBUG] Build
+[🌎 Easy Localization] [DEBUG] Init Localization Delegate
+[🌎 Easy Localization] [DEBUG] Init provider
+[🌎 Easy Localization] [DEBUG] Load Localization Delegate
+01:06 +1: (tearDownAll)
+01:06 +1: All tests passed!

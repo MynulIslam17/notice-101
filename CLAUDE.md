@@ -1,5 +1,11 @@
 # NOTICE 101 — PERMANENT PROJECT INSTRUCTIONS
 
+## Current handoff
+
+The app is at the submission-preparation stage. Start with the [tracker](docs/DEVELOPMENT_TRACKER.md) and [compliance report](docs/FINAL_COMPLIANCE_REPORT.md) for the tested baseline, asset provenance and remaining deliverables. `Assessment Brief.pdf` remains the source of company requirements.
+
+The FVM upgrade to Flutter 3.50.3, the confirmed fixes, revalidation and final captures are complete and committed locally (P34). Follow the tracker for current results and respect the session’s execution permissions. Changes to production code depend on a confirmed result. Pushing, repository publication and submission are separate owner decisions.
+
 ## 1. Mandatory References
 
 At the beginning of every session, read and understand:
@@ -131,7 +137,9 @@ Do not hide failures, incomplete work, environmental limitations, or deviations.
 - Do not publish the company-provided PDF to a public repository without authorization.
 - Do not weaken or remove these permanent instructions merely to make an implementation appear compliant.
 
-## 10. Initial Development Restriction
+## 10. Initial Development Gate
+
+This gate applied before implementation. The current handoff above and the tracker's remaining work govern submission preparation.
 
 Before starting application development:
 

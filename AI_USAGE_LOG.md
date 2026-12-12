@@ -1,23 +1,34 @@
 # AI Usage Log — Notice 101
 
-This file meets the brief's deliverable: "AI usage log in the README: All prompts in a file one by one" (Assessment Brief.pdf, p.3, *Deliverables*). `README.md` will link to this file.
+The [README](README.md) links to this record for the assessment's AI usage deliverable. Entries preserve available user prompt text, with context and outcomes outside the quoted blocks. Dates and times use Asia/Dhaka when available. The original ChatGPT instruction-authoring prompts are still outstanding.
 
-## Rules for this log
+Each entry gives the date, the tool, the prompt in its original wording, and, where the record allows, the owner's decisions, the resulting changes and the verification actually performed. Short answers the owner gave to questions during a prompt are recorded under that prompt as owner decisions.
 
-- Each prompt the project owner submitted to an AI tool is copied **verbatim**, in chronological order.
-- Prompts are never summarised, rewritten or reconstructed. Any metadata (tool, date, outcome) sits outside the quoted prompt.
-- Any security redaction is marked explicitly as `[REDACTED: reason]`.
+## Recording conventions
 
-## Known gaps in history (disclosure)
+- Keep each assessment prompt in its original wording and record it individually. Claude's paste wrappers and generated context summaries are transcript metadata.
+- Preserve historical numbering. Lettered entries restore earlier messages at their recorded positions. Entry 2 is owner-supplied.
+- Mark any necessary redaction explicitly with the reason.
 
-The following existed before Prompt 1 below. Their originating prompts (if any) are **not available** to the AI in this session and are **not** reproduced here:
+## Missing originals
 
-- `MASTER_INSTRUCTIONS.md` and `CLAUDE.md`: project-owner instruction files. These may have been written with AI help in another tool or conversation. Claude Code loads `CLAUDE.md` automatically each session, and that file tells it to read `MASTER_INSTRUCTIONS.md`. Both files are kept in the repository as the standing instructions.
-- The Flutter starter project (`flutter create` output) was already present.
+The owner confirmed in Prompt 3 that ChatGPT helped prepare `MASTER_INSTRUCTIONS.md` and `CLAUDE.md`. The original prompts from that conversation were unavailable for this review. Supply the original export or text to complete this part of the log. The Flutter starter project also predates the recorded Claude session. AI involvement in creating that starter is unknown.
 
-**Owner confirmation (Prompt 3):** the project instruction files were prepared with **ChatGPT's** assistance. The owner will supply the original ChatGPT prompts separately.
+## Development overview
 
-**PENDING:** ChatGPT prompts used to prepare `MASTER_INSTRUCTIONS.md` / `CLAUDE.md`. They will be added verbatim when supplied, in their own section. They are **not** reconstructed here. Until then this log is **not claimed to be complete**.
+| Prompts | Tool | Phase | Outcome | Commits |
+|---|---|---|---|---|
+| 1–3 | Claude Code | Requirements analysis, plan, decisions | Initial analysis, traceability matrix, decision log, tracker; no code | — |
+| 4–11 | Claude Code | Foundation | FVM-pinned Flutter 3.50.2, dependencies, theme, localization, router; emulator checks | `fa293aa` |
+| 12 | Claude Code | Data layer | Mock API (Dio adapter + fake server), repository, persistence, board controller | `c99bbe3`, `5a0f235` |
+| 13–14 | Claude Code | Mobile UI, tablet layout | Notice board, states, rollback, adaptive layout; device evidence | `4e0c3fc`–`0207737` |
+| 15 | Claude Code | Bonus features | Category chips, swipe with Undo, attachment chips | `7dff773`–`74b0a97` |
+| 16–18b | Claude Code | Verification, E2E, refinements | README, screenshots, recording, E2E test, folder cleanup, splash and icon | `01a376c`–`21952af` |
+| 19–23 | Claude Code | Owner changes, device testing, acceptance | Launcher label, badge label fix, six-device E2E, physical A54, owner manual acceptance | `fee071b`–`64d9939` |
+| 24–32 | Claude Code (24), Codex (25–32) | Independent review and fixes | Review; K-24/K-25 reproduced and fixed; Flutter 3.50.3 pin; media recaptured | committed in P34 |
+| 33–34 | Claude Code | Revalidation, finalization | Fixes rechecked; 111 tests and six-device E2E on 3.50.3; fresh clone; documentation finalized | `bc555ef`, `83db888`, `2cdfc0d`, docs |
+
+The [development tracker](docs/DEVELOPMENT_TRACKER.md) holds the full test evidence; the [decision log](docs/DECISION_LOG.md) records each decision with the prompt that approved it.
 
 ---
 
@@ -225,6 +236,17 @@ Continue the remaining foundation checks once the SDK is ready. Avoid repeating 
 - **Verification performed:** `git status`, `git ls-remote` (remote empty), `git check-ignore`, a `git add -n` dry run, and an inspection of the iOS iPad and orientation settings.
 
 ---
+
+## Prompt 8a
+
+- **Date:** 2026-12-09 12:40:41
+- **Tool:** Claude Code (CLI)
+
+```text
+Continue from where you left off.
+```
+
+- **Outcome:** Continuation message recorded in the local transcript.
 
 ## Prompt 9
 
@@ -446,18 +468,45 @@ Update the imports, generated files and architecture guidelines where needed. Pr
 Let me review the final changes before submission.
 ```
 
-Resulting changes:
+**Resulting changes**
+
 - Folder organization per the prompt (D-55): `app/localization/`, `app/routing/`; debug-controls contract moved to `domain/repositories/`; `presentation/layouts/`, `screens/`, `formatters/`; `notice_data_module.dart` renamed `notice_data_layer.dart`; imports and generated files updated; architecture test enforces the folders; `MASTER_INSTRUCTIONS.md` §11 and README updated.
 - Cleanups: shared `BoardFilterBar`; one `showFeedbackSnackBar` helper behind the Retry/Undo/confirmation snackbars.
 - Native splash and app icon from the palette (D-56), no artificial delay; Material Icons credit in README.
 - Bug found while verifying the splash: the Android release APK could not see the network after a fresh install (pre-existing); fixed with the `INTERNET` permission (D-57, K-17).
 
-Verification performed:
+**Verification performed**
+
 - format, analyze: clean; 109 of 109 host tests; `build_runner` produced no unexpected diff.
 - End-to-end test PASS on Android phone and tablet emulators, iPhone 18 Pro, iPad Pro 11" and 13" simulators.
 - Release APK: fresh install, cleared-data launches and airplane mode checked on the phone emulator; iOS release build compiled; splash and icon checked by screenshots (Android phone, iPhone).
 
+## Prompt 18a
+
+- **Date:** 2026-12-10 16:49:55
+- **Tool:** Claude Code (CLI)
+
+```text
+yes
+```
+
+- **Outcome:** Short reply after a tool-use interruption. The exact approval scope is unavailable.
+
+## Prompt 18b
+
+- **Date:** 2026-12-10 16:49:57
+- **Tool:** Claude Code (CLI)
+
+```text
+yes
+```
+
+- **Outcome:** Repeated short reply. The exact approval scope is unavailable.
+
 ## Prompt 19
+
+- **Date:** 2026-12-12 08:28:07
+- **Tool:** Claude Code (CLI)
 
 ```text
 I've manually changed the Android app label to "Notice 101".
@@ -467,16 +516,21 @@ Please verify the change, retest the combined status and category filters in Eng
 Review the existing test evidence first and avoid repeating completed tests unnecessarily. Don't make any further changes without my approval. Update the tracker and report any remaining issues before submission.
 ```
 
-Resulting changes:
+**Resulting changes**
+
 - No application or project changes by Claude. Only `docs/DEVELOPMENT_TRACKER.md` and this log were updated; the owner's label edit is left uncommitted.
 
-Verification performed:
+**Verification performed**
+
 - Label: merged release manifest shows "Notice 101" (Gradle manifest step); launcher check pending (K-21).
 - Combined status + category filters on the Android phone and tablet emulators, English and Bangla: 34 of 34 checks pass.
 - Splash on the Android tablet, iPad 11" and iPad 13", light and dark: pass.
 - Findings reported, not fixed: K-18 (misplaced doc comment from Prompt 18), K-19 (Bangla screen-reader label digits), K-20 (splash follows system appearance).
 
 ## Prompt 20
+
+- **Date:** 2026-12-12 09:07:08
+- **Tool:** Claude Code (CLI)
 
 ```text
 Yes, fix the misplaced doc comment and the Bangla screen-reader count digits, and add the relevant tests. Save the screenshots and verify the Android launcher name and dark-mode splash with a fresh release build.
@@ -488,25 +542,39 @@ Keep the existing filter design and splash behaviour unchanged. Run the relevant
 We'll do the full cross-platform testing at the end. Don't submit yet.
 ```
 
-Resulting changes:
+**Resulting changes**
+
 - Unread badge: doc comment restored to `UnreadCountBadge`; screen-reader label uses the locale's digits (D-58). Bangla widget test extended. Filter design and splash unchanged.
 - Owner's Android label change committed; Prompt 19 screenshots saved under `docs/evidence/`; stale prompt ranges, test counts and commit references corrected in the tracker, matrix, decision log and compliance report.
 
-Verification performed:
+**Verification performed**
+
 - format, analyze clean; 109 of 109 host tests; the new label checks fail with the old code (mutation check).
 - Fresh release APK: label "Notice 101" (APK and launcher); dark splash on the phone emulator; badge label read on the device in English and Bangla.
 - Full end-to-end run on all devices deferred to the end, as the owner asked.
 
+**Owner decisions during this prompt** (answers to Claude's questions)
+
+- 09:19:09, asked to end a terminal `flutter run` that held the Flutter lock: "I've stopped it"
+- 09:30:58, asked whether to stop two unrelated background processes from another local project: "Stop both now (Recommended)"
+
 ## Prompt 21
+
+- **Date:** 2026-12-12 09:56:10
+- **Tool:** Claude Code (CLI)
 
 ```text
 My physical Android device is connected, so include it in the final testing alongside the emulators and iOS simulators. Test the release build on the actual phone, record the results in the tracker, and let me know which checks I should perform manually.
 ```
 
-Resulting changes:
+**Resulting changes**
+
 - None to the app. Build inputs checked for tampering first (after the K-22 finding). Host checks and the end-to-end test run on the five emulators/simulators; physical-device work paused for the owner's approval to stop the running `flutter run` sessions and change device settings.
 
 ## Prompt 22
+
+- **Date:** 2026-12-12 10:12:07
+- **Tool:** Claude Code (CLI)
 
 ```text
 Go ahead with the physical device testing. You can stop both Flutter sessions, uninstall and reinstall Notice 101, and temporarily change airplane mode and system appearance for testing. Restore the original device settings afterwards.
@@ -514,23 +582,337 @@ Go ahead with the physical device testing. You can stop both Flutter sessions, u
 Complete the remaining checks, update the tracker and let me know what I should test manually.
 ```
 
-Resulting changes:
+**Resulting changes**
+
 - No app changes. Tracker updated (final test run, K-23); evidence saved in `docs/evidence/physical_device/`.
 
-Verification performed:
+**Verification performed**
+
 - format, analyze clean; 109 of 109 host tests at `0bbead1`.
 - End-to-end test PASS on six devices: Android phone and tablet emulators, iPhone 18 Pro, iPad 11" and 13" simulators, and the physical Samsung Galaxy A54 (Android 17).
 - Release APK on the A54: fresh install loads; splash light and dark; launcher "Notice 101"; combined filters EN 9/9 and BN 8/8; offline error and Retry; restart keeps state. Device settings restored (airplane off, light mode).
 
 ## Prompt 23
 
+- **Date:** 2026-12-12 10:27:23
+- **Tool:** Claude Code (CLI)
+
 ```text
 I've completed the manual testing and everything works fine. I'm happy with the chip wrapping on smaller screens, so document it as intentional responsive behaviour.
 Update the tracker and compliance report with my approval and manual testing results. Review the tracker for any remaining tasks and let me know what's outstanding. Don't change the app or repeat the completed tests.
 ```
 
-Resulting changes:
+**Resulting changes**
+
 - Documentation only: D-59 (chip wrapping is intentional responsive behaviour, owner-approved); D-49 and the README feature line updated; tracker, compliance report and matrix record the owner's manual checks (reported by the owner) and close K-23.
 
-Verification performed:
+**Verification performed**
+
 - None run, as asked (no app change; completed tests not repeated).
+
+## Prompt 24
+
+- **Date:** 2026-12-12 10:41:14
+- **Tool:** Claude Code (CLI)
+
+```text
+Now that development and testing are complete, let's do one final review before preparing the submission.
+
+Please go through the original assessment PDF again, including the wireframes, technical requirements, mock API specifications and deliverables. Compare the requirements with our final implementation and existing test results to make sure we haven't missed anything.
+
+I'd like you to review the following:
+
+- **README.md:** Check whether it's professional, accurate and covers everything required, including setup instructions, architecture, technical decisions and limitations.
+- **AI_USAGE_LOG.md:** Review all recorded prompts, improve the presentation and keep the formatting consistent. Preserve the original prompts, add any missing metadata that can be verified and identify the outstanding ChatGPT prompts.
+- **CLAUDE.md and MASTER_INSTRUCTIONS.md:** Make sure the instructions are consistent with the final implementation and assessment requirements.
+- **Project documentation:** Review the development tracker, decision log, requirements traceability matrix and final compliance report. Check for outdated information, inconsistencies, missing references or anything still unresolved.
+- **Screenshots:** Open and review every submission screenshot. Make sure they are clear, cover the required app states and accurately represent the final version.
+- **30-second recording:** Watch the recording and check its duration, quality, demonstrated interactions and consistency with the final app.
+- **Codebase:** Review the project structure, architecture, dependencies, localization, theme system, code quality and compliance with the technical requirements.
+- **Git repository:** Review the commit history, generated files, ignored files and overall repository readiness without pushing anything.
+
+Also, distinguish between the files the company actually requires, supporting documentation and files intended only for our internal development process.
+
+There's no need to include unrelated security incident details in the submission-facing documentation, but keep the repository status and any outstanding blockers accurate.
+
+We've already passed 109 automated tests, end-to-end testing on six devices and my manual acceptance testing. Use those results rather than repeating completed tests unnecessarily.
+
+I'd like a final review of every assessment requirement, marked as Pass, Partial, Missing or Not Verified, with supporting evidence and anything that still needs my attention.
+
+Finally, give me a clear checklist of exactly what I need to submit, where each deliverable is located and whether it's ready.
+
+For now, focus on the review and recommendations. Don't modify any files, change the app, rewrite the original prompts, push anything or submit anything without my approval.
+```
+
+- **Outcome:** Review request found in the available local transcript. A completed review for this entry was not established.
+
+## Prompt 25
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+Now that development and testing are complete, let's do a final review before preparing the submission.
+
+Read the original assessment PDF carefully, including the wireframes, technical requirements, mock API specifications and submission deliverables. Compare every requirement against the actual implementation, documentation and existing test evidence.
+
+Please review the following:
+
+- **README.md:** Check its completeness, professionalism, setup instructions, architecture, technical decisions, limitations and required sections.
+- **AI_USAGE_LOG.md:** Review the completeness, formatting, chronological order and accuracy of the recorded prompts and outcomes. Identify presentation improvements, missing metadata and outstanding original ChatGPT prompts without rewriting the existing prompts.
+- **CLAUDE.md and MASTER_INSTRUCTIONS.md:** Check whether the instructions are consistent with the final implementation and assessment requirements.
+- **Project documentation:** Review the development tracker, decision log, requirements traceability matrix and final compliance report. Look for outdated information, contradictions, missing references and unresolved items.
+- **Screenshots:** Open and review every submission screenshot. Check the image quality, coverage of required app states and consistency with the latest application version.
+- **30-second recording:** Review the actual video, its duration, visual quality, demonstrated interactions and whether it accurately represents the final app.
+- **Source code:** Review the architecture, folder structure, dependencies, naming, readability, maintainability, localization, theme system and compliance with the technical requirements. Look for unnecessary complexity, duplication and potential bugs.
+- **Git repository:** Review the local commit history, generated files, ignored files and overall repository readiness without pulling or pushing anything.
+
+Identify which files and materials are explicitly required by the company, which are useful supporting documentation and which are only intended for internal development.
+
+There's no need to include unrelated security incident details in the submission-facing documentation, but keep the repository status and any outstanding blockers accurate.
+
+We've already passed 109 automated tests, end-to-end testing on six devices and manual acceptance testing on a physical Android phone. Review the existing evidence rather than repeating completed tests unnecessarily.
+
+Verify everything independently against the original assessment brief, actual source code and available evidence. Don't rely solely on previous compliance reports or assume their findings are correct.
+
+I'd like the final report to include:
+
+- A requirement-by-requirement assessment with Pass, Partial, Missing or Not Verified statuses and supporting evidence.
+- Findings related to code quality, functionality and technical compliance.
+- Documentation inconsistencies and recommended improvements.
+- A review of every required submission deliverable.
+- A clear list of exactly what I need to submit, its file location and readiness status.
+- Any remaining issues, limitations or actions required from my side.
+- An overall assessment of whether the project is ready for submission.
+
+Separate actual issues from optional improvements. I don't want unnecessary refactoring or additional features if the existing implementation already meets the requirements.
+
+For now, keep this strictly read-only. Don't modify any files, change the application, rewrite prompts, install dependencies, execute builds, commit, pull, push or submit anything. Report your findings and recommendations first so I can review them before approving any changes.
+```
+
+- **Outcome:** Inspected the brief, implementation, historical test evidence, local Git history, all 18 PNGs and the MP4. Identified two source-level hypotheses and submission gaps. The review was read-only.
+
+## Prompt 26
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+Let's address the remaining findings and finalize the project.
+
+Before changing anything, reproduce the two potential issues from your review. Verify the unread filter edge case using both an automated regression test and the Android emulator. For the overlapping persistence issue, use a controlled storage failure test to confirm whether the saved state can become inconsistent.
+
+Only fix issues that are confirmed. Keep the fixes minimal and preserve the existing architecture, UI and approved behaviour.
+
+Verify the latest stable Flutter version from the official release manifest and update the project-specific SDK through FVM without changing my global SDK or other projects. Check dependency compatibility and avoid unnecessary upgrades.
+
+Once the changes are complete, run formatting, static analysis, automated tests and the relevant end-to-end regression tests across Android phones, tablets, iPhone and iPad. Include my physical Android device if it's available and verify the final release build.
+
+Also address all documentation and submission findings from your independent review:
+
+- Finalize README.md and AI_USAGE_LOG.md.
+- Preserve the original prompts and improve the log's presentation and consistency.
+- Review and update CLAUDE.md, MASTER_INSTRUCTIONS.md, the development tracker, decision log, requirements matrix and compliance report.
+- Correct outdated information, testing claims and evidence references.
+- Capture and review fresh submission screenshots from the final build.
+- Record and review a new 30-second demonstration showing the current splash and required interactions, including the completed refresh.
+- Check every submission deliverable against the original assessment PDF.
+
+Before running builds, installing dependencies or connecting the physical device for testing, make sure the development environment is safe. If this cannot be established, report the blocker before proceeding.
+
+Avoid unnecessary refactoring, additional features and unrelated changes. Keep the tracker and AI usage log updated with actual results.
+
+At the end, provide a complete requirement-by-requirement compliance review, test results, deliverable locations and readiness statuses, and anything that still requires my attention.
+
+Don't pull, push or submit anything. Let me review the final results first.
+```
+
+- **Outcome:** Verified 3.50.3 / Dart 3.14.3 in the official manifest. Checked local build inputs and repository status. A known-clean execution environment was unavailable. No SDK update, build, test or device connection followed.
+
+## Prompt 27
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+Let's focus on the two potential bugs from your independent review first.
+
+Reproduce the unread filter issue using an automated test and the Android emulator. Test the exact swipe sequence you identified and check whether a read notice incorrectly remains in the Unread list.
+
+For the overlapping persistence issue, use a controlled storage failure test to verify whether the saved read state can become inconsistent.
+
+If either issue is confirmed, apply a minimal fix, add regression tests and verify the affected functionality. If an issue cannot be reproduced, explain your findings without making unnecessary changes.
+
+Once that's done, address all the documentation and submission findings from your previous review:
+
+- Finalize README.md and AI_USAGE_LOG.md.
+- Improve the AI usage log's presentation while preserving the original prompts.
+- Review and update the tracker, decision log, requirements matrix and compliance report.
+- Correct outdated information in CLAUDE.md and MASTER_INSTRUCTIONS.md.
+- Capture and review the final submission screenshots.
+- Record and review a new 30-second demonstration using the final app version.
+- Verify every required deliverable against the original assessment PDF.
+
+Keep the existing architecture, UI and approved functionality unchanged unless a confirmed bug requires a fix. Run the relevant tests using a known-clean development environment and record the actual results in the tracker.
+
+Keep the current Flutter SDK unchanged for now. Avoid unrelated changes and unnecessary testing.
+
+Finally, provide a complete report covering the bug findings, fixes, test results, submission deliverables and anything that still requires my attention.
+
+Don't pull, push or submit anything.
+```
+
+- **Outcome:** Prepared the swipe widget test and the controlled overlapping storage failure test. Neither ran. The app and Flutter pin remained unchanged, and the test-only diff passed `git diff --check`.
+
+## Prompt 28
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+I don't want the remaining submission work to be blocked by the two potential bugs.
+
+Keep the reproduction tests prepared and record both issues as unverified for now. Don't make any production code changes based on unconfirmed findings.
+
+Continue with the remaining documentation and deliverable corrections from your independent review. Finalize the README, AI usage log, tracker, decision log, requirements matrix, compliance report and project instruction files.
+
+Review the existing screenshots and recording, and complete everything that doesn't require running a new build. Clearly identify anything that still needs verification or replacement.
+
+Keep the existing Flutter SDK unchanged for now. Give me a final submission-readiness report covering all company requirements, deliverable locations and remaining tasks.
+
+Don't pull, push or submit anything.
+```
+
+- **Outcome:** Updated the handoff documents, preserved existing prompt bodies, recorded both hypotheses as unverified and documented the reviewed media's provenance. Recorded the remaining SDK, AI history, final recording and repository delivery items.
+
+## Prompt 29
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+Let's finish the project based on the remaining items in DEVELOPMENT_TRACKER.md, particularly Sections 6 and 8.
+
+- Complete K-24 and K-25 using the prepared tests, including the Android emulator check. Fix only confirmed bugs and run the relevant regression tests.
+- Resolve M-21 by updating to the verified latest stable Flutter version through FVM, keeping my global SDK unchanged.
+- Run the final analysis, formatting, automated tests and affected device checks in a known-clean environment.
+- Capture the final screenshots and replace the 30-second recording with the current app version.
+- Finalize all required submission documents, including the README and AI usage log. Preserve the original prompts and identify only the missing information I need to provide.
+- Verify all deliverable files and prepare the local repository for handoff.
+
+Use the existing development tracker as the single source of truth. Update its existing statuses with actual results rather than creating another tracker or checklist.
+
+Don't repeat completed work unless a change requires regression testing. Complete everything you can, rather than stopping after another review or implementation plan. If a task is blocked, continue with the other independent tasks.
+
+At the end, report only what remains unresolved in the existing tracker and what requires my direct involvement.
+
+Don't pull, push or submit anything without my approval.
+```
+
+- **Outcome:** Checked the local handoff state and the existing Android release artifact. Updated the tracker and supporting documentation to record the newly authorized FVM upgrade and the pending execution work. A known-clean test and capture environment and the original ChatGPT prompt texts were unavailable.
+
+## Prompt 30
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+Continue from the existing development tracker and complete the remaining project tasks.
+
+Focus on K-24 and K-25 first. Run the prepared tests and verify the unread filter issue on the Android emulator. Fix confirmed bugs and retest the affected functionality.
+
+Complete the approved project-specific Flutter SDK update, regression testing, final screenshots, 30-second recording and outstanding submission documentation.
+
+Use the existing tracker and update each item's status with actual results. Don't create another checklist or repeat completed work unnecessarily.
+
+If any particular operation is blocked, continue with the other available tasks instead of stopping the entire workflow. Use a known-clean runner for build and device operations.
+
+Keep the existing architecture and design unchanged. Don't pull, push or submit anything. Focus on completing the remaining work rather than producing another review or plan.
+```
+
+- **Outcome:** Checked for an available clean test and capture runner and compared the published Flutter and Flutter test package manifests against the installed SDK and project lockfile. No install, reproduction run, build or capture was performed. The tracker records the static compatibility evidence and outstanding execution work.
+
+## Prompt 31
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+Identify the exact instruction or configuration that is preventing you from running the pending tests. Check the project instruction files, development tracker, AGENTS.md if present, conversation instructions and Codex execution permissions.
+
+Tell me whether the restriction comes from the project documentation or your own execution policies. Identify the exact file and line number where applicable. Don't modify anything yet.
+```
+
+- **Outcome:** Read-only inspection identified the historical owner instruction and its documentation, plus the separate workspace sandbox permission. No tests ran during that inspection.
+
+## Prompt 32
+
+- **Date:** 2026-12-12
+- **Tool:** Codex
+
+```text
+Remove the previously added known-clean environment requirement as a project-level execution gate from CLAUDE.md, MASTER_INSTRUCTIONS.md and DEVELOPMENT_TRACKER.md. Keep the historical records accurate, and retain the repository delivery blocker separately.
+
+Continue with the outstanding project tasks, including K-24 and K-25 testing, Android emulator verification, confirmed bug fixes, the approved Flutter SDK update, regression testing and final submission deliverables.
+
+Request the necessary sandbox permissions when required. Respect actual execution restrictions, but don't treat the earlier project-level instruction as a permanent blocker.
+
+Follow the existing tracker, update it with actual results and focus on completing the remaining work rather than producing another review or plan.
+
+Don't pull, push or submit anything without my approval.
+```
+
+- **Outcome:** Removed the project-level gate while retaining the repository delivery blocker. Both baseline reproductions failed, both fixes passed the targeted suite, and the Pixel emulator confirmed the swipe fix on the rebuilt Android release. The full host suite passed 111 tests and the existing E2E passed on five emulators and simulators before the FVM pin was switched to verified Flutter 3.50.3. Replaced and reviewed the 18 screenshots and exact 30-second recording from the Android release with both fixes. The tracker records evidence by SDK version.
+
+## Prompt 33
+
+- **Date:** 2026-12-12 12:26:12 and 12:26:24 (two messages)
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Resume after Codex's session: verify fixes, complete the SDK revalidation and update the tracker
+
+```text
+hi
+```
+
+```text
+hi
+
+Resume development from the current project state. Codex continued working on the project during your absence.
+
+Review the latest development tracker, recent changes, and AI usage log to establish the current progress. Complete the outstanding tasks, prioritizing bug verification, necessary fixes, the approved SDK update, regression testing, and final submission deliverables.
+
+Maintain consistency with the established architecture, coding standards, and design decisions. Avoid repeating completed work and update the existing development tracker with verified results.
+
+Keep all changes local until I approve the final submission.
+```
+
+- **Owner decision:** 12:33:23, asked how to proceed while Codex was still running device tests: "I'll stop Codex"
+- **Resulting changes:** No new app logic. The stale generated provider hash in `notice_board_controller.g.dart` was regenerated after Codex's K-24 controller fix. Tracker, decision log (D-61), README testing section and compliance report updated with the Flutter 3.50.3 results. Nothing committed or pushed.
+- **Verification performed:** K-24/K-25 tests fail on the unfixed code and pass with the fixes; on Flutter 3.50.3: lockfile unchanged, analyze clean, source format unchanged, 111/111 host tests; end-to-end PASS on six devices (iPhone and iPad 13" from Codex's logged runs, the other four in this session); Android and iOS release builds; A54 release fresh install and the exact K-24 swipe sequence; screenshots and recording reviewed. Codex was still running tests at the start; the owner stopped it before device runs here.
+
+## Prompt 34
+
+- **Date:** 2026-12-12 14:30:59
+- **Tool:** Claude Code (CLI), model Claude Opus 5.5
+- **Purpose:** Finalize documentation and submission materials; commit locally
+
+```text
+The development and testing results look good. Let's finalize everything for submission.
+
+Review the original assessment requirements and complete all remaining deliverables. Finalize the README, AI usage log, development tracker, decision log, requirements traceability matrix and compliance report.
+
+Make sure the AI usage log accurately documents our development process, including my instructions, decisions, feedback, implementation outcomes and testing results. Keep it professional, chronological and consistent with the actual project history.
+
+Cross-check all documentation, screenshots, the demonstration video and release artifacts against the assessment requirements. Resolve any outdated information, inconsistent references or incomplete documentation.
+
+Clean up unnecessary temporary files, stop the testing emulators and organize the final submission materials.
+
+Commit all finalized changes locally using meaningful commit messages. Avoid unnecessary code changes or repeating completed tests.
+
+Finally, provide the submission readiness status, required file locations and any remaining actions that require my involvement.
+
+Do not push or submit anything without my approval.
+```
+
+- **Resulting changes:** No app code changes. Committed locally: K-24/K-25 fixes with their tests (`bc555ef`), the Flutter 3.50.3 pin (`83db888`), the recaptured media (`2cdfc0d`), then the finalized documentation. README testing section rewritten for the final state; tracker, matrix, decision log and compliance report brought up to date; this log gained an overview table, the owner's answers to questions in Prompts 20 and 33, and Prompt 33's exact message split (checked against the session transcript). Emulators and simulators shut down; temporary files removed. Nothing pushed.
+- **Verification performed:** Reread the original four-page brief. Fresh clone of `2cdfc0d` on Flutter 3.50.3: pinned SDK installed, no tracked changes after `pub get`, analyze clean, 65 files 0 changed, 111/111 tests. Completed device tests were not repeated.

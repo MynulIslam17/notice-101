@@ -31,8 +31,12 @@ The Flutter version is pinned with [FVM](https://fvm.app), so the project neithe
 
 | Tool | Version |
 |---|---|
-| Flutter | 3.50.2 (stable), pinned in `.fvmrc` |
-| Dart | 3.14.2 (bundled with Flutter 3.50.2) |
+| Flutter | 3.50.3 (stable release), pinned in `.fvmrc` |
+| Dart | 3.14.3 (bundled with Flutter 3.50.3) |
+
+The pin matches the stable release verified on December 12, 2026. The capture notes and test results below identify their SDK versions. [Official Flutter release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_macos.json)
+
+Run the following from the repository root. Install the Android SDK and create an emulator or enable USB debugging for Android. For iOS, use macOS with Xcode and an installed simulator runtime.
 
 ```bash
 # 1. Install FVM (macOS, Homebrew)
@@ -56,9 +60,10 @@ Checks and builds:
 
 ```bash
 fvm flutter analyze
-fvm dart format --set-exit-if-changed .
+fvm dart format --output=none --set-exit-if-changed .
 fvm flutter test
-fvm flutter test integration_test -d <device-id>   # end-to-end on a phone, tablet or simulator
+fvm flutter devices
+fvm flutter test integration_test -d DEVICE_ID     # replace DEVICE_ID with the target's ID
 fvm flutter build apk --release          # Android
 fvm flutter build ios --release --no-codesign   # iOS (signing needs your own team)
 ```
@@ -81,9 +86,16 @@ A red dot on the ⋮ button shows that a debug switch is armed.
 
 ## Testing
 
-- **109 host tests:** unit, widget and architecture tests (`test/`).
-- **End-to-end (`integration_test/app_flow_test.dart`):** runs the real app with the real 5-second mock API and storage, driven through the UI. It passes on an Android phone and tablet emulator, an iPhone simulator, and iPad 11" and 13" simulators.
-- **Full results:** see `docs/FINAL_COMPLIANCE_REPORT.md`.
+Results on the final code with the pinned Flutter 3.50.3:
+
+- **Static checks:** `flutter analyze` reports no issues and `dart format` changes no files.
+- **Host tests:** 111 unit, widget and architecture tests pass, including a regression test for each of the two late fixes (swipe under the Unread filter; overlapping saves).
+- **End-to-end** (`integration_test/app_flow_test.dart`): passed on six devices: Android phone and tablet emulators, the iPhone 18 Pro simulator, iPad Pro 11-inch and 13-inch simulators, and a physical Samsung Galaxy A54. The test drives the real app through the 5-second mock API and local storage.
+- **Release builds:** the Android release APK and the iOS release build (without signing) both build. On the Galaxy A54, the release app installs fresh, loads, and passes the Unread swipe check.
+- **Fresh clone:** a clean clone installs the pinned SDK, needs no changes after `pub get`, and passes analysis, the format check and all 111 tests.
+- **Manual acceptance:** the owner reported passing TalkBack, offline recovery, gesture, zoom, rotation and attachment-copy checks on the A54 release build.
+
+The same suite also passed on Flutter 3.50.2 before the SDK update. Details and history: [compliance report](docs/FINAL_COMPLIANCE_REPORT.md).
 
 ## Project structure
 
@@ -117,15 +129,15 @@ The architecture test also checks that these folders stay as listed.
 
 Every decision, with its reason and the requirement it serves, is recorded in [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md). The main ones:
 
-- **Mock API: Dio with a custom adapter** that forwards to an in-memory fake server (D-02). The app talks to the specified endpoints through real Dio requests, so the repository is the same code that would call a real server. The fake server keeps the read flags in memory and saves them to `shared_preferences` only after a successful save, so the next GET and an app restart both reflect it (D-07, D-34).
+- **Mock API with a custom Dio adapter (D-02).** The adapter routes the specified requests to an in-memory fake server. The server runs saves in order and publishes each flag map in memory after its `shared_preferences` write succeeds. A failed write leaves the last saved state available to the next GET and to app startup (D-07, D-34, D-62).
 - **Delays (D-03):**
   - **Load: 5 s.** The brief gives both "5 sec" and "about half a second"; I chose 5 s, as stated twice on pages 2–3.
   - **Save: 0.5 s.** Short enough to stay responsive, long enough to show the in-progress state.
   - Both live in one config object.
-- **Offline detection (D-05):** the device's connectivity state is checked in a Dio interceptor, so turning the connection off gives a real error state without any network traffic.
+- **Offline detection (D-05):** a Dio interceptor checks the device's network interfaces. Turning Wi-Fi and mobile data off triggers the error state. The check uses OS connectivity and cannot detect an upstream internet outage while the interface stays connected.
 - **Data (D-04):** the brief's five starter notices are kept exactly as given. I added seven fictional notices to reach 12. Fictional links in three of the added notices drive the attachment chip (D-50).
 - **Optimistic updates in one Riverpod controller (D-08, D-30):** a set of in-flight ids and a mark-all flag guard against double taps. Mark-all rollback restores the exact earlier state, and Retry re-sends the same request. Riverpod's automatic retry is off, so a failure always reaches the user (D-33).
-- **An opened notice never disappears while it is being read (D-13).** Under the Unread filter it stays visible until the filter changes.
+- **In-place reading (D-13).** Opening a notice under Unread keeps it visible while the student reads it. Changing the status or category filter, or refreshing, clears that retained visibility.
 - **Unread is obvious without colour (D-40):** unread notices are bold, have a "New" label and an accent border. Read notices fade to a muted (still AA-contrast) colour.
 - **Accessible colours (D-25, D-35):** `#0891B2` is 3.68:1 on white, below AA for small text. Small text and filled controls in light mode therefore use `#0E7490` (5.36:1), keeping the suggested palette's hue.
 - **One debug menu (D-12, D-37, D-43):** language, theme and debug switches live in the header menu. A **Reload notices** item demonstrates the full loading, empty and error states.
@@ -141,15 +153,15 @@ Every decision, with its reason and the requirement it serves, is recorded in [`
 
 ## What I would do with more time
 
-- A manual TalkBack and VoiceOver pass on real phones. Screen-reader labels, headers and the swipe action are covered by widget tests, but driving TalkBack from an emulator was not reliable.
+- Manual VoiceOver testing on an iPhone or iPad. Android TalkBack already has owner-reported acceptance on the Galaxy A54.
 - Show *when* a notice arrived (dates, "Today / Yesterday" groups) once the API provides dates.
 - A real backend behind the same repository contract, with pagination and push notifications for new notices.
-- Real-device testing (everything was verified on emulators and simulators), including iPad landscape and losing the network on iOS, which a simulator cannot do.
+- Physical iOS testing for network loss and iPad landscape.
 - Release signing.
 
 ## Screenshots and recording
 
-All on one phone (Pixel 10 Pro XL emulator, Android, release build). Full set: [`docs/screenshots/`](docs/screenshots).
+The 18 screenshots were captured on one Pixel 10 Pro XL Android emulator from the release build with the final swipe and storage fixes, built with Flutter 3.50.2 (the app code is unchanged apart from the SDK pin, which was retested). They cover all six wireframes and the supplementary states below. [Screenshot set](docs/screenshots)
 
 | | | |
 |---|---|---|
@@ -160,15 +172,11 @@ All on one phone (Pixel 10 Pro XL emulator, Android, release build). Full set: [
 | ![Undo](docs/screenshots/13_after_undo.png) After Undo | ![Attachment](docs/screenshots/14_attachment_chip.png) Attachment chip (bonus) | ![Dark](docs/screenshots/15_dark.png) Dark mode |
 | ![Bangla](docs/screenshots/16_bangla_dark.png) Bangla | ![Restart](docs/screenshots/17_bangla_dark_after_restart.png) After a restart (read state, language and theme kept) | ![Menu](docs/screenshots/18_menu_debug_switches.png) Menu with debug switches |
 
-**30-second recording:** [`docs/recording/notice_101_demo.mp4`](docs/recording/notice_101_demo.mp4). It shows: launch → skeleton → list → open in place → failed save, rollback and Retry → Unread filter → swipe and Undo → Mark all read → caught up → pull to refresh.
+The 30-second recording shows the branded splash, loading skeleton, in-place reading, save rollback and Retry, the Unread filter, Mark all read, the caught-up view, and the refreshed list after the progress indicator clears. [Demo recording](docs/recording/notice_101_demo.mp4)
 
 ## AI usage
 
-AI tools were used throughout this assessment (Claude Code for analysis, implementation, testing and documentation). Every prompt is recorded verbatim, one by one and in order, in [`AI_USAGE_LOG.md`](AI_USAGE_LOG.md).
-
-That file also discloses one gap. The project instruction files (`CLAUDE.md`, `MASTER_INSTRUCTIONS.md`) were prepared with ChatGPT, and those prompts are not yet in the log.
-
-Development records: [`docs/DEVELOPMENT_TRACKER.md`](docs/DEVELOPMENT_TRACKER.md) holds progress and actual test results, [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md) maps requirements to evidence, and [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) records the decisions.
+Claude Code assisted with planning, implementation, testing and documentation. Codex assisted with independent review and submission preparation. The log records available prompts individually and preserves their wording. The original ChatGPT prompts used to prepare the project instructions are still outstanding. [AI usage log](AI_USAGE_LOG.md)
 
 ## Credits
 
