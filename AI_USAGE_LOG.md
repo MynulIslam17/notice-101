@@ -521,3 +521,16 @@ Verification performed:
 - format, analyze clean; 109 of 109 host tests at `0bbead1`.
 - End-to-end test PASS on six devices: Android phone and tablet emulators, iPhone 18 Pro, iPad 11" and 13" simulators, and the physical Samsung Galaxy A54 (Android 17).
 - Release APK on the A54: fresh install loads; splash light and dark; launcher "Notice 101"; combined filters EN 9/9 and BN 8/8; offline error and Retry; restart keeps state. Device settings restored (airplane off, light mode).
+
+## Prompt 23
+
+```text
+I've completed the manual testing and everything works fine. I'm happy with the chip wrapping on smaller screens, so document it as intentional responsive behaviour.
+Update the tracker and compliance report with my approval and manual testing results. Review the tracker for any remaining tasks and let me know what's outstanding. Don't change the app or repeat the completed tests.
+```
+
+Resulting changes:
+- Documentation only: D-59 (chip wrapping is intentional responsive behaviour, owner-approved); D-49 and the README feature line updated; tracker, compliance report and matrix record the owner's manual checks (reported by the owner) and close K-23.
+
+Verification performed:
+- None run, as asked (no app change; completed tests not repeated).

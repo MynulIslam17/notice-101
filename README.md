@@ -19,7 +19,7 @@ Students see the school's notices, and unread ones stand out. Tapping a notice o
 - A debug menu that makes the next load or save fail once, or returns an empty list.
 
 **Bonus (optional)**
-- Category filter chips (Exams, Classes, General) in the same row as All / Unread.
+- Category filter chips (Exams, Classes, General) in the same chip group as All / Unread. On narrow phones they wrap to a second row (intentional, D-59).
 - Swipe a notice either way to mark it read or unread, with **Undo**.
 - An attachment chip when a notice's text contains a link. Tapping it copies the link.
 
